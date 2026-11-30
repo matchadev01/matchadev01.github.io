@@ -25,6 +25,10 @@ a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* 開頭 */
+.langs{position:absolute;top:12px;right:12px;z-index:20;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 24px)}
+.langs a{font-family:system-ui,sans-serif;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid rgba(243,234,255,.35);background:rgba(0,0,0,.5);color:#f3eaff;text-decoration:none}
+.langs a[aria-current]{background:#ff4fa8;border-color:#ff4fa8;color:#fff}
+.langs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:min(78vh,760px);min-height:460px}
 .trio a{position:relative;display:block;overflow:hidden;text-decoration:none}
@@ -165,6 +169,7 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
 <body>
 
 <header class="hero">
+  <nav class="langs" aria-label="Language"><a href="birthday.html" lang="zh-Hant" aria-current="page">繁中</a><a href="birthday.ko.html" lang="ko">한국어</a></nav>
   <div class="trio">
     <a class="tb" href="#botan"><img src="botan3.webp" width="616" height="900" alt="牡丹"><span class="tag">牡丹<small>5月22日</small></span></a>
     <a class="tr" href="#ren"><img src="ren2.webp" width="616" height="900" alt="蓮"><span class="tag">蓮<small>12月22日</small></span></a>

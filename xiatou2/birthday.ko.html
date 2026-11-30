@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생일 작전｜연애 영업 중</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE 跟劇透頁同一套夜店黑底，換成生日的亮色
+IDEA 每個壽星都有一個他不在裡面的群組
+PICTURE 三人並排的開頭，加上每區一支手機群組畫面
+COLOUR 黑底，牡丹金、蓮淺藍、真央粉
+TYPE Noto Serif JP 標題，Noto Serif TC 內文，群組用系統字
+*/
+:root{--ink:#000;--paper:#f3eaff;--muted:#a493b4;--line:rgba(243,234,255,.14);--gold:#e8c27a;--blue:#93cdfc;--pink:#f47aa5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Noto Serif KR','Noto Serif TC','Noto Serif JP',serif;font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* 開頭 */
+.langs{position:absolute;top:12px;right:12px;z-index:20;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 24px)}
+.langs a{font-family:system-ui,sans-serif;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid rgba(243,234,255,.35);background:rgba(0,0,0,.5);color:#f3eaff;text-decoration:none}
+.langs a[aria-current]{background:#ff4fa8;border-color:#ff4fa8;color:#fff}
+.langs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:min(78vh,760px);min-height:460px}
+.trio a{position:relative;display:block;overflow:hidden;text-decoration:none}
+.trio img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .6s}
+.trio a:hover img{transform:scale(1.03)}
+.trio a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.92) 92%)}
+.trio .tag{position:absolute;left:0;right:0;bottom:150px;z-index:2;text-align:center;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:.1em;line-height:1.2}
+.trio .tag small{display:block;margin-top:6px;font-family:'Noto Serif TC',serif;font-weight:600;font-size:14px;letter-spacing:.08em;color:rgba(243,234,255,.82)}
+.tb .tag{color:var(--gold)}.tr .tag{color:var(--blue)}.tm .tag{color:var(--pink)}
+.hero-text{position:relative;z-index:3;text-align:center;margin:-120px auto 0;padding:0 20px 60px;max-width:640px}
+.hero h1{margin:0;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:900;font-size:clamp(46px,7vw,80px);letter-spacing:.14em;line-height:1.15;text-shadow:0 0 30px rgba(244,122,165,.6),0 0 2px #fff}
+.hero .sub{margin:8px 0 0;color:#ffc2dc;font-size:15px;letter-spacing:.3em}
+.hero .lede{margin:22px auto 0;max-width:24em;font-size:16px;color:rgba(243,234,255,.86)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:980px;margin:0 auto;padding:40px 20px 8px}
+.chips a{text-decoration:none;font-size:15px;padding:6px 16px;border:1px solid var(--line);border-radius:999px}
+.chips a span{color:var(--muted);font-size:13px;margin-left:6px}
+.chips .cb:hover{border-color:var(--gold)}.chips .cr:hover{border-color:var(--blue)}.chips .cm:hover{border-color:var(--pink)}
+
+/* 一人一區，底圖不動、內容往上蓋 */
+section.person{position:relative;margin-top:56px}
+.p-bg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
+.p-bg img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.p-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 36%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.06) 82%)}
+.p-body{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.p-head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;max-width:1180px;margin:0 auto;padding:0 6vw 14vh}
+.p-head h2{margin:0;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:900;font-size:clamp(84px,12vw,150px);line-height:1;letter-spacing:.06em}
+.p-meta{margin:16px 0 0;font-size:15px;letter-spacing:.12em;color:rgba(243,234,255,.85)}
+.p-story{max-width:1180px;margin:0 auto;padding:0 6vw 22vh}
+.ch{max-width:31em;margin:0 0 72px}
+.ch h3{margin:0 0 14px;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:700;font-size:22px;letter-spacing:.08em}
+.ch p{margin:0 0 16px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+.botan h2,.botan .ch h3{color:var(--gold)}
+.botan h2{text-shadow:0 0 40px rgba(232,194,122,.45)}
+.botan .ren h2,.ren .ch h3{color:var(--blue)}
+.ren h2{text-shadow:0 0 40px rgba(147,205,252,.45)}
+.ren .mao h2,.mao .ch h3{color:var(--pink)}
+.mao h2{text-shadow:0 0 40px rgba(244,122,165,.5)}
+.mao .botan .p-bg img{object-position:50% 12%}
+.ren .p-bg img{width:68%;object-position:50% 38%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.ren .p-bg::after{background:linear-gradient(90deg,#000 30%,rgba(0,0,0,.45) 46%,rgba(0,0,0,0) 62%)}
+.mao .p-bg img{object-position:50% 14%}
+
+/* 群組畫面 */
+.chat{max-width:380px;border-radius:26px;background:#111014;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;font-size:14px;line-height:1.55}
+.chat-top{display:flex;align-items:center;gap:8px;padding:14px 16px 12px;background:#1b1a20;border-bottom:1px solid rgba(255,255,255,.06)}
+.chat-top .back{font-size:22px;line-height:1;color:rgba(255,255,255,.55)}
+.chat-top b{font-size:15px;color:#fff}
+.chat-top .n{color:rgba(255,255,255,.45);font-size:13px}
+.chat-body{padding:12px 12px 16px}
+.day{display:block;width:max-content;margin:2px auto 12px;padding:2px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);font-size:12px}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:8px;margin-top:6px}
+.ln{display:flex;align-items:flex-end;gap:6px}
+.msg .av{grid-row:1 / 3;align-self:start;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 16%}
+.msg .nm{grid-column:2;font-size:12px;color:rgba(255,255,255,.55);margin:0 0 2px 2px}
+.msg.cont{margin-top:3px}
+.msg.cont .av{visibility:hidden;height:0}
+.msg.cont .nm{display:none}
+.chat .bb{margin:0;padding:7px 12px;border-radius:4px 16px 16px 16px;background:#2a2930;color:#f2f0f5;max-width:236px;overflow-wrap:anywhere}
+.msg.cont .bb{border-radius:16px}
+.msg time{font-size:10px;color:rgba(255,255,255,.38);white-space:nowrap;padding-bottom:2px}
+.bb.s-b{background:#3a2f1a;color:#fbe7bd}
+.bb.s-r{background:#1f3344;color:#d9eeff}
+.bb.s-m{background:#4a2233;color:#ffe0ec}
+.msg .nm{grid-row:1}
+.msg .ln{grid-row:2;grid-column:2}
+.photo{width:180px;height:132px;border-radius:12px;background:radial-gradient(120% 90% at 50% 100%,#3b2a12,#0c0906 70%);display:flex;align-items:flex-end;justify-content:center;gap:10px;padding-bottom:14px}
+.photo span{position:relative;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:900;font-size:62px;line-height:.9;color:#ffd77a;text-shadow:0 0 14px rgba(255,190,80,.55)}
+.photo span::before{content:"";position:absolute;left:50%;top:-24px;width:10px;height:16px;margin-left:-5px;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb52e 60%,rgba(255,120,0,0) 72%);animation:flick 1.4s ease-in-out infinite alternate}
+.photo span::after{content:"";position:absolute;left:50%;top:-9px;width:2px;height:8px;margin-left:-1px;background:#2b2116}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.12,1.2) rotate(3deg)}}
+.chat-in{display:flex;align-items:center;gap:8px;padding:10px 12px 14px;border-top:1px solid rgba(255,255,255,.06)}
+.chat-in span{flex:1;padding:7px 14px;border-radius:999px;background:#222127;color:rgba(255,255,255,.32);font-size:13px}
+
+/* 當天流程 */
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;position:relative;padding:0 0 22px 44px}
+.flow li::before{content:counter(f);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:700;font-size:14px}
+.flow li::after{content:"";position:absolute;left:14px;top:36px;bottom:4px;width:1px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.botan .flow li::before{color:var(--gold)}.ren .flow li::before{color:var(--blue)}.mao .flow li::before{color:var(--pink)}
+.flow b{display:block;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:700;font-size:18px;color:#fff}
+.flow span{display:block;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* 指令 */
+.cmd{max-width:380px;padding:18px;border-radius:16px;background:rgba(10,8,12,.82);border:1.5px solid currentColor}
+.botan .cmd{color:var(--gold)}.ren .cmd{color:var(--blue)}.mao .cmd{color:var(--pink)}
+.cmd .lab{margin:0 0 8px;font-size:14px;color:rgba(243,234,255,.75)}
+.cmd .row{display:flex;gap:10px;align-items:center}
+.cmd code{flex:1;padding:8px 14px;border-radius:10px;background:currentColor;font-family:system-ui,-apple-system,sans-serif;font-weight:900;font-size:20px;letter-spacing:.04em;text-align:center}
+.cmd code i{font-style:normal;color:#111}
+.cmd button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font:600 14px/1 'Noto Serif TC',serif;cursor:pointer}
+.cmd .wid{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;border:1px solid currentColor;font-weight:600;font-size:15px;text-decoration:none}
+.cmd .wid:hover,.cmd button:hover{background:rgba(255,255,255,.06)}
+
+/* 玩法 */
+.how{max-width:680px;margin:0 auto;padding:72px 20px 24px;text-align:center}
+.how h2{margin:0 0 18px;font-family:'Noto Serif KR','Noto Serif JP',serif;font-weight:900;font-size:30px;letter-spacing:.08em;color:#ffc2dc}
+.how p{margin:0 0 12px}
+.how .note{color:var(--muted);font-size:15px}
+.how .to-story{display:inline-block;margin-top:18px;padding:8px 22px;border-radius:999px;border:1px solid #ffc2dc;color:#ffc2dc;text-decoration:none;font-weight:600}
+footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .trio{height:auto;min-height:0;aspect-ratio:1 / 1}
+  .trio .tag{bottom:80px;font-size:22px}
+  .trio .tag small{font-size:12px;letter-spacing:0}
+  .hero-text{margin-top:-60px;padding-bottom:44px}
+  .chips{padding-top:28px}
+  .p-bg img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:62% 12%}
+  .p-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+  .botan .p-bg img{object-position:62% 20%}
+  .ren .p-bg img{width:100%;object-position:42% 40%;-webkit-mask-image:none;mask-image:none}
+  .ren .p-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+  .mao .p-bg img{object-position:56% 20%}
+  .p-head{padding:0 20px 10vh}
+  .p-head h2{font-size:96px}
+  .p-meta{font-size:13px;letter-spacing:.06em}
+  .p-story{padding:0 14px 30vh}
+  .ch{margin:0 0 30vh;padding:22px 18px 10px;background:rgba(0,0,0,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px}
+  .ch.bare{padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ch:last-child{margin-bottom:0}
+  .chat,.cmd{margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .trio img{transition:none}
+  .photo span::before{animation:none}
+}
+</style>
+<!-- 流量統計 -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<script data-goatcounter="https://matcha1642.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="langs" aria-label="Language"><a href="birthday.html" lang="zh-Hant">繁中</a><a href="birthday.ko.html" lang="ko" aria-current="page">한국어</a></nav>
+  <div class="trio">
+    <a class="tb" href="#botan"><img src="botan3.webp" width="616" height="900" alt="보탄"><span class="tag">보탄<small>5월 22일</small></span></a>
+    <a class="tr" href="#ren"><img src="ren2.webp" width="616" height="900" alt="렌"><span class="tag">렌<small>12월 22일</small></span></a>
+    <a class="tm" href="#mao"><img src="mao2.webp" width="616" height="900" alt="마오"><span class="tag">마오<small>3월 3일</small></span></a>
+  </div>
+  <div class="hero-text">
+    <h1>생일 작전</h1>
+    <p class="sub">HAPPY BIRTHDAY</p>
+    <p class="lede">세 사람의 생일마다 비밀 단톡방이 하나씩 있고, 생일 주인공만 그 방에 없다. 단톡방에서 세운 계획은 당신이 함께해야 완성된다.</p>
+  </div>
+</header>
+
+<main>
+  <nav class="chips" aria-label="바로 가기">
+    <a class="cb" href="#botan">보탄<span>5/22</span></a>
+    <a class="cr" href="#ren">렌<span>12/22</span></a>
+    <a class="cm" href="#mao">마오<span>3/3</span></a>
+  </nav>
+
+  <!-- 牡丹 -->
+  <section class="person botan" id="botan" aria-labelledby="n-botan">
+    <div class="p-bg" aria-hidden="true"><img src="hb_botan.webp" width="832" height="1216" alt=""></div>
+    <div class="p-body">
+      <div class="p-head">
+        <h2 id="n-botan">보탄</h2>
+        <p class="p-meta">5월 22일｜쌍둥이자리｜Club MIRAGE No.1</p>
+      </div>
+      <div class="p-story">
+        <article class="ch">
+          <h3>소원 경매</h3>
+          <p>5월 22일은 보탄의 생일이다. Club MIRAGE는 해마다 그렇듯 이 넘버원을 위해 생일 이벤트를 연다. 올해 렌과 마오는 몰래 의논한 끝에 밤새 이어질 샴페인 타워를 소원 경매로 바꾸었다. 타워를 가장 높이 쌓은 사람이 생일 주인공의 소원을 하나 이루어 줄 수 있다.</p>
+          <p>그러나 렌에게는 따로 꿍꿍이가 있었다. 지난겨울 보탄이 그의 생일 초를 몰래 예순두 살로 바꿔 놓았고, 렌은 그 빚을 아직 잊지 않았다. 개점 세 시간 전, 단톡방에서는 벌써 오늘 밤의 임무가 나뉘고 있었다.</p>
+        </article>
+        <article class="ch bare">
+          <div class="chat cb-m" role="img" aria-label="단톡방 대화: 보탄 생일 작전">
+            <div class="chat-top"><span class="back">‹</span><b>보탄 생일 작전</b><span class="n">(3)</span></div>
+            <div class="chat-body">
+              <span class="day">5월 22일</span>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">다들 있어?~ 오늘 생일 이벤트 기획 확정됐어!</p><time>17:42</time></div></div>
+              <div class="msg cont"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">바로 소원 경매! 샴페인 타워 제일 높이 쌓는 사람이 보탄 생일 소원 하나 들어주는 거야</p><time>17:42</time></div></div>
+              <div class="msg cont"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">1등은 무조건 내 거야~ 아무도 나랑 경쟁하기 없기!</p><time>17:43</time></div></div>
+              <div class="msg"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">……난 안 해.</p><time>17:51</time></div></div>
+              <div class="msg cont"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">따로 할 일 있어.</p><time>17:51</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">무슨 일?</p><time>17:52</time></div></div>
+              <div class="msg"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><div class="photo" aria-label="숫자 초 92"><span>9</span><span>2</span></div><time>17:55</time></div></div>
+              <div class="msg cont"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">작년에 그 인간이 내 초를 62로 바꿨어.</p><time>17:55</time></div></div>
+              <div class="msg cont"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">가라아게 도시락도. 한 무더기.</p><time>17:56</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">한 무더기가 몇 개야ㅋㅋㅋ</p><time>17:56</time></div></div>
+              <div class="msg"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">다 못 먹을 만큼.</p><time>17:58</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">너 오늘 꼭 와야 해! 한 명만 빠져도 타워 높이 못 쌓는단 말이야</p><time>18:03</time></div></div>
+            </div>
+            <div class="chat-in"><span>메시지 입력</span></div>
+          </div>
+        </article>
+        <article class="ch">
+          <h3>오늘 밤의 흐름</h3>
+          <ol class="flow">
+            <li><b>소원 경매</b><span>샴페인 타워를 가장 높이 쌓은 사람이 첫 번째 소원을 이루어 준다.</span></li>
+            <li><b>렌의 복수</b><span>아흔두 살짜리 숫자 초, 그리고 한 무더기의 가라아게 도시락.</span></li>
+            <li><b>생일 내기</b><span>주사위 내기에서 먼저 두 판을 이겨야 퇴근할 수 있고, 이긴 쪽이 두 번째 소원을 가져간다.</span></li>
+            <li><b>라멘 포장마차</b><span>퇴근 후 그의 곁에는 당신만 남는다. 마지막 소원은 이곳에서 입 밖으로 나온다.</span></li>
+          </ol>
+        </article>
+        <article class="ch bare">
+          <div class="cmd">
+            <p class="lab">채팅창에 직접 입력</p>
+            <div class="row"><code><i>@BOTANHB</i></code><button type="button" data-copy="@BOTANHB">복사</button></div>
+            <a class="wid" href="https://caveduck.io/zh-hant/widgets/share/35b180ed-a888-4cde-9dd8-05b1f15b6307">보탄의 생일 위젯</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 蓮 -->
+  <section class="person ren" id="ren" aria-labelledby="n-ren">
+    <div class="p-bg" aria-hidden="true"><img src="hb_ren.webp" width="832" height="1216" alt=""></div>
+    <div class="p-body">
+      <div class="p-head">
+        <h2 id="n-ren">렌</h2>
+        <p class="p-meta">12월 22일｜동지｜염소자리｜Club MIRAGE No.2</p>
+      </div>
+      <div class="p-story">
+        <article class="ch">
+          <h3>동지</h3>
+          <p>12월 22일은 동지이자 렌의 생일이다. 가게의 생일 이벤트는 언제나 떠들썩하고, 그 역시 평소처럼 무표정한 얼굴로 술잔을 하나하나 받아 든다. 그런데 해마다 퇴근 시간만 되면 생일 주인공은 말없이 사라졌다가, 다음 날 아무 일 없었다는 듯 다시 나타난다.</p>
+          <p>올해 보탄은 그를 그냥 보내 줄 생각이 없다. 가게 불이 꺼지기도 전에 그는 마오와 당신을 단톡방에 불러들였고, 여벌 열쇠까지 챙겨 두었다.</p>
+        </article>
+        <article class="ch bare">
+          <div class="chat cb-r" role="img" aria-label="단톡방 대화: 렌 생일 작전">
+            <div class="chat-top"><span class="back">‹</span><b>렌 생일 작전</b><span class="n">(3)</span></div>
+            <div class="chat-body">
+              <span class="day">12월 22일</span>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">새벽 두 시, 렌네 집 앞에서 집합.</p><time>23:12</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">선물 하나씩, 그리고 유자 한 알씩. 동지엔 유자탕이야. 이건 규칙이고.</p><time>23:12</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">케이크 예약 완료! 꾸미기는 나한테 맡겨~ 풍선은 핑크 맞지?</p><time>23:14</time></div></div>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">핑크일수록 좋아. 못 본 척하다가 몰래 사진 찍을 거거든.</p><time>23:15</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">여벌 열쇠는 나한테 있어.</p><time>23:15</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">핵심은 너야. 그 녀석 퇴근하면 무조건 먼저 튀거든. 매년 그래.</p><time>23:17</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">가서 찾아와. 두 시 전에 집으로 데려오고, 우리가 뭐 하는지는 눈치채게 하지 마.</p><time>23:17</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">렌 찾기 진짜 어렵단 말이야…… 어디서 찾아~</p><time>23:18</time></div></div>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">고양이 있는 데를 찾아봐.</p><time>23:20</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">그리고 초 또 마음대로 바꾸기 없기야!</p><time>23:21</time></div></div>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">내가 언제 마음대로 바꿨다고.</p><time>23:21</time></div></div>
+              <div class="msg"><img class="av" src="mao2.webp" alt=""><span class="nm">마오</span><div class="ln"><p class="bb s-m">매번 그랬잖아!</p><time>23:21</time></div></div>
+            </div>
+            <div class="chat-in"><span>메시지 입력</span></div>
+          </div>
+        </article>
+        <article class="ch">
+          <h3>오늘 밤의 흐름</h3>
+          <ol class="flow">
+            <li><b>가게 생일 이벤트</b><span>여전히 무표정한 얼굴로 술잔을 받아 든다. 오늘이 그의 생일이라는 건 전혀 티가 나지 않는다.</span></li>
+            <li><b>사람 찾기</b><span>퇴근 후 생일 주인공이 사라졌다. 두 시 전에 그를 찾아 데려와야 한다.</span></li>
+            <li><b>깜짝 파티</b><span>방 안을 가득 채운 핑크 풍선, 그리고 보탄이 직접 준비한 초.</span></li>
+            <li><b>유자탕</b><span>동짓날 밤의 마지막 순서.</span></li>
+          </ol>
+        </article>
+        <article class="ch bare">
+          <div class="cmd">
+            <p class="lab">채팅창에 직접 입력</p>
+            <div class="row"><code><i>@RENHB</i></code><button type="button" data-copy="@RENHB">복사</button></div>
+            <a class="wid" href="https://caveduck.io/zh-hant/widgets/share/38655399-21d9-4349-aa65-920a5e71fcc9">렌의 생일 위젯</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 真央 -->
+  <section class="person mao" id="mao" aria-labelledby="n-mao">
+    <div class="p-bg" aria-hidden="true"><img src="hb_mao.webp" width="832" height="1216" alt=""></div>
+    <div class="p-body">
+      <div class="p-head">
+        <h2 id="n-mao">마오</h2>
+        <p class="p-meta">3월 3일｜히나마쓰리｜물고기자리</p>
+      </div>
+      <div class="p-story">
+        <article class="ch">
+          <h3>히나마쓰리</h3>
+          <p>3월 3일은 히나마쓰리이자 마오의 생일이다. 어릴 적 그녀가 열었던 생일 파티는 늘 쓸쓸하게 끝났고, 보탄과 렌도 그 사실을 알고 있다. 그래서 두 사람은 일주일 전부터 지바 바닷가의 놀이공원과 공원 안 호텔을 예약해 두었다. 아침부터 밤까지 그녀를 주인공으로 만들어 줄 생각이다.</p>
+          <p>출발 전날 밤, 보탄은 단톡방에서 일정을 처음부터 다시 짚었고, 렌은 옮겨야 할 짐을 맡았다.</p>
+        </article>
+        <article class="ch bare">
+          <div class="chat cb-p" role="img" aria-label="단톡방 대화: 3월 3일 작전">
+            <div class="chat-top"><span class="back">‹</span><b>3월 3일 작전</b><span class="n">(3)</span></div>
+            <div class="chat-body">
+              <span class="day">3월 2일</span>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">내일 일정 마지막으로 확인할게.</p><time>22:30</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">지바의 호시우미 랜드. 넷이서 파크 호텔에서 하룻밤.</p><time>22:30</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">낮에는 네가 그 애랑 「생일에 하고 싶은 일」 리스트대로 놀아 줘. 며칠이나 걸려서 쓴 거니까 하나도 빼먹지 말고.</p><time>22:31</time></div></div>
+              <div class="msg cont"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">저녁엔 어떻게든 그 애를 붙잡아 둬. 나랑 렌은 먼저 호텔로 가서 히나마쓰리 파티 준비할 테니까.</p><time>22:33</time></div></div>
+              <div class="msg"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">……히나 인형 도착했어.</p><time>22:34</time></div></div>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">그리고 이번 여행에선 아무도 그 애가 카드 긁게 하지 마. 이번엔 영업 아니니까.</p><time>22:35</time></div></div>
+              <div class="msg"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">응.</p><time>22:35</time></div></div>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">방은 잡아 놨어. 너는 마오랑 같은 방이야.</p><time>22:36</time></div></div>
+              <div class="msg"><img class="av" src="ren2.webp" alt=""><span class="nm">렌</span><div class="ln"><p class="bb s-r">초.</p><time>22:38</time></div></div>
+              <div class="msg"><img class="av" src="botan3.webp" alt=""><span class="nm">보탄</span><div class="ln"><p class="bb s-b">24. 이번엔 제대로 꽂을게.</p><time>22:38</time></div></div>
+            </div>
+            <div class="chat-in"><span>메시지 입력</span></div>
+          </div>
+        </article>
+        <article class="ch">
+          <h3>그날의 흐름</h3>
+          <ol class="flow">
+            <li><b>생일 리스트</b><span>똑같은 머리띠, 관람차, 단체 사진. 하나하나 그녀가 오래 고민해서 적은 것들이다.</span></li>
+            <li><b>그녀를 붙잡아 두기</b><span>저녁의 임무. 호텔 쪽은 아직 시간이 조금 더 필요하다.</span></li>
+            <li><b>히나마쓰리 파티</b><span>히나 인형, 지라시즈시, 대합국, 그리고 스물네 살의 초.</span></li>
+            <li><b>한밤의 수다</b><span>불을 끈 뒤, 같은 방에서 나누는 속삭임.</span></li>
+          </ol>
+        </article>
+        <article class="ch bare">
+          <div class="cmd">
+            <p class="lab">채팅창에 직접 입력</p>
+            <div class="row"><code><i>@MAOHB</i></code><button type="button" data-copy="@MAOHB">복사</button></div>
+            <a class="wid" href="https://caveduck.io/zh-hant/widgets/share/ed541e6d-dafb-4262-b76a-315c5036d5d7">마오의 생일 위젯</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="t-how">
+    <h2 id="t-how">시작하는 법</h2>
+    <p>연애 영업 중 채팅창에 생일 주인공의 명령어를 직접 입력하면, 단톡방 메시지로 이야기가 시작된다. 단축 명령어가 아니니 직접 입력해야 한다.</p>
+    <p>명령어는 한 번만 입력하면 된다. 위젯을 장착했다면 이벤트가 끝날 때까지 자동으로 이어진다. 두 번째 턴에서 이야기가 이어지지 않으면 명령어를 한 번 더 입력하자.</p>
+    <p class="note">한국어 위젯은 준비 중이다. 다른 언어가 필요하면 댓글로 남겨 주세요.</p>
+    <a class="to-story" href="story.ko.html">아직 이들이 낯설다면, 스포일러 페이지부터</a>
+  </section>
+</main>
+
+<footer>연애 영업 중｜by Matcha_</footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; }
+      catch (e) { b.textContent = '길게 눌러 복사'; }
+      setTimeout(() => { b.textContent = '복사'; }, 1600);
+    });
+  }
+}
+</script>
+
+<!--matcha-home--><a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style>
+</body>
+</html>
