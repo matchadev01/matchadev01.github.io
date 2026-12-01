@@ -25,6 +25,11 @@ a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
 
+/* 語言 */
+.pick{position:absolute;top:12px;right:12px;z-index:20;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 24px)}
+.pick a{font-family:system-ui,sans-serif;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid rgba(246,238,223,.35);background:rgba(0,0,0,.5);color:var(--paper);text-decoration:none}
+.pick a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1a0408}
+
 /* 開頭 */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .trio{display:flex;height:min(80vh,780px);min-height:460px}
@@ -158,6 +163,7 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
 <body>
 
 <header class="hero">
+  <nav class="pick" aria-label="Language"><a href="christmas.html" lang="zh-Hant" aria-current="page">繁中</a><a href="christmas.ko.html" lang="ko">한국어</a><a href="christmas.ja.html" lang="ja">日本語</a><a href="christmas.en.html" lang="en">English</a><a href="christmas.es.html" lang="es">Español</a></nav>
   <div class="trio">
     <figure class="tb"><img src="xmas_botan.webp" width="832" height="1216" alt="牡丹，紅格紋西裝與聖誕帽"><span class="tag">牡丹<small>Club MIRAGE No.1</small></span></figure>
     <figure class="tr"><img src="xmas_ren.webp" width="832" height="1216" alt="蓮，麋鹿角與草莓"><span class="tag">蓮<small>Club MIRAGE No.2</small></span></figure>
@@ -276,7 +282,7 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
     <h2 id="t-how">開始之前</h2>
     <p>在對話裡輸入一次 @XMAS 就好。只要掛著聖誕夜小工具，整晚的規則會自己接下去。</p>
     <p>狀態欄的觸發會慢一回合。如果第二回合劇情沒接上，輸入 @SUITE4501 補一次。</p>
-    <p class="note">小工具另有韓文、日文、英文、西文版，按鈕在上方指令框裡。</p>
+    <p class="note">小工具另有韓文、日文、英文、西文版，按鈕在上方指令框裡。網頁右上角可以切換語言。</p>
     <a class="to-story" href="story.html">還不認識他們？先看劇透頁</a>
   </section>
 </main>

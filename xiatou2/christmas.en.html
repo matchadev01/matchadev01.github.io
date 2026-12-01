@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Eve | Open for Romance</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+TC:wght@400;600;900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE 跟生日頁同一套夜店黑底，換成聖誕的酒紅、香檳金、冬青綠
+IDEA 一晚的總統套房，從 20:00 走到午夜
+PICTURE 三人聖誕正常版並排開頭，午夜之後放床上版
+COLOUR 黑底，香檳金主色，酒紅與冬青綠點綴；角色名沿用牡丹金、蓮淺藍、真央粉
+TYPE Noto Serif JP 標題，Noto Serif TC 內文，英文斜體用 Cormorant Garamond
+*/
+:root{--ink:#000;--paper:#f6eedf;--muted:#ad9f8c;--line:rgba(246,238,223,.14);--gold:#e8c66c;--red:#d82645;--green:#3fae78;--blue:#93cdfc;--pink:#f47aa5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Noto Serif TC','Noto Serif JP',serif;font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.en{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+
+/* 語言 */
+.pick{position:absolute;top:12px;right:12px;z-index:20;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 24px)}
+.pick a{font-family:system-ui,sans-serif;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid rgba(246,238,223,.35);background:rgba(0,0,0,.5);color:var(--paper);text-decoration:none}
+.pick a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1a0408}
+
+/* 開頭 */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.trio{display:flex;height:min(80vh,780px);min-height:460px}
+.trio figure{position:relative;flex:1 1 0;margin:0 -3%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.trio figure:first-child{margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
+.trio figure:last-child{margin-right:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+.trio img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.trio figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.92) 85%,#000 100%)}
+.trio .tag{position:absolute;left:0;right:0;bottom:150px;z-index:2;text-align:center;font-family:'Noto Serif JP',serif;font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:.1em;line-height:1.2}
+.trio .tag small{display:block;margin-top:6px;font-family:'Noto Serif TC',serif;font-weight:600;font-size:14px;letter-spacing:.08em;color:rgba(246,238,223,.82)}
+.tb .tag{color:var(--gold)}.tr .tag{color:var(--blue)}.tm .tag{color:var(--pink)}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 80px,rgba(255,255,255,.8),transparent),radial-gradient(3px 3px at 260px 160px,rgba(255,255,255,.9),transparent),radial-gradient(1.5px 1.5px at 330px 40px,#fff,transparent),radial-gradient(2.5px 2.5px at 80px 220px,rgba(255,255,255,.85),transparent);background-size:360px 260px;animation:fall 14s linear infinite;opacity:.7}
+@keyframes fall{from{background-position:0 -260px}to{background-position:60px 260px}}
+.hero-text{position:relative;z-index:3;text-align:center;margin:-120px auto 0;padding:0 20px 60px;max-width:660px}
+.hero h1{margin:0;font-family:'Noto Serif JP',serif;font-weight:900;font-size:clamp(46px,7vw,80px);letter-spacing:.14em;line-height:1.15;color:#fff4cf;text-shadow:0 0 30px rgba(232,198,108,.6),0 0 2px #fff}
+.hero .sub{margin:6px 0 0;color:var(--gold);font-size:clamp(20px,2.6vw,26px);letter-spacing:.08em}
+.hero .lede{margin:20px auto 0;max-width:25em;font-size:16px;color:rgba(246,238,223,.86)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:980px;margin:0 auto;padding:40px 20px 8px}
+.chips a{text-decoration:none;font-size:15px;padding:6px 16px;border:1px solid var(--line);border-radius:999px}
+.chips a:hover{border-color:var(--gold)}
+
+/* 預告影片 */
+.pv{max-width:980px;margin:0 auto;padding:56px 20px 8px;display:flex;flex-direction:column;align-items:center}
+.pv h2{margin:0 0 4px;font-size:30px;color:var(--gold);letter-spacing:.04em}
+.pv p{margin:0 0 20px;color:var(--muted);font-size:15px}
+.pv video{width:min(360px,86vw);border-radius:18px;box-shadow:0 0 40px 14px rgba(0,0,0,.9),0 0 70px rgba(216,38,69,.2);background:#000}
+
+/* 一區一張底圖，內容往上蓋 */
+section.room{position:relative;margin-top:56px}
+.p-bg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
+.p-bg img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.p-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 36%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.06) 82%)}
+.p-body{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.p-head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;max-width:1180px;margin:0 auto;padding:0 6vw 14vh}
+.p-head h2{margin:0;font-family:'Noto Serif JP',serif;font-weight:900;font-size:clamp(64px,10vw,128px);line-height:1;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 40px rgba(232,198,108,.45)}
+.p-head h2.en{font-family:'Cormorant Garamond',serif}
+.p-meta{margin:16px 0 0;font-size:15px;letter-spacing:.12em;color:rgba(246,238,223,.85)}
+.p-story{max-width:1180px;margin:0 auto;padding:0 6vw 22vh}
+.ch{max-width:31em;margin:0 0 72px}
+.ch h3{margin:0 0 14px;font-family:'Noto Serif JP',serif;font-weight:700;font-size:22px;letter-spacing:.08em;color:var(--gold)}
+.ch p{margin:0 0 16px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* 流程 */
+.flow{list-style:none;margin:0;padding:0}
+.flow li{position:relative;padding:0 0 22px 76px}
+.flow li::before{content:attr(data-t);position:absolute;left:0;top:3px;width:62px;padding:2px 0;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-align:center;font-family:system-ui,-apple-system,sans-serif;font-weight:700;font-size:13px;line-height:1.5}
+.flow li::after{content:"";position:absolute;left:31px;top:34px;bottom:4px;width:1px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-family:'Noto Serif JP',serif;font-weight:700;font-size:18px;color:#fff}
+.flow span{display:block;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* 指令 */
+.cmd{max-width:380px;padding:18px;border-radius:16px;background:rgba(10,6,8,.85);border:1.5px solid var(--gold);color:var(--gold)}
+.cmd .lab{margin:0 0 8px;font-size:14px;color:rgba(246,238,223,.75)}
+.cmd .row{display:flex;gap:10px;align-items:center}
+.cmd code{flex:1;padding:8px 14px;border-radius:10px;background:var(--gold);font-family:system-ui,-apple-system,sans-serif;font-weight:900;font-size:20px;letter-spacing:.04em;text-align:center}
+.cmd code i{font-style:normal;color:#1a0408}
+.cmd button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font:600 14px/1 'Noto Serif TC',serif;cursor:pointer}
+.cmd .wid{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;border:1px solid currentColor;font-weight:600;font-size:15px;text-decoration:none}
+.cmd .wid:hover,.cmd button:hover{background:rgba(255,255,255,.06)}
+.cmd .langs{display:flex;gap:8px;margin-top:8px}
+.cmd .langs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;border:1px solid rgba(201,165,78,.55);color:inherit;font-size:14px;text-decoration:none}
+.cmd .langs a:hover{background:rgba(255,255,255,.06)}
+.cmd .tip{margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(246,238,223,.7)}
+
+/* 小工具說明 */
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.parts li{padding:14px 18px;border-radius:14px;background:rgba(18,4,8,.78);border:1px solid rgba(232,198,108,.28)}
+.parts b{display:block;font-family:'Noto Serif JP',serif;font-size:18px;color:#fff4cf}
+.parts b .en{margin-left:8px;font-size:16px;color:var(--gold)}
+.parts span{display:block;font-size:15px;line-height:1.8;color:rgba(246,238,223,.88)}
+.parts .when{display:inline-block;margin-top:6px;padding:0 10px;border-radius:999px;background:rgba(216,38,69,.22);color:#ffc2cc;font-size:13px}
+
+/* 準備清單 */
+.prep{list-style:none;margin:0;padding:0}
+.prep li{position:relative;padding:0 0 14px 30px}
+.prep li::before{content:"✦";position:absolute;left:0;top:0;color:var(--green)}
+.prep b{color:#fff4cf}
+
+/* 午夜之後 */
+.night{max-width:1180px;margin:0 auto;padding:80px 20px 24px;text-align:center}
+.night h2{margin:0;font-size:clamp(40px,6vw,64px);color:var(--gold);text-shadow:0 0 30px rgba(232,198,108,.4)}
+.night .sub{margin:6px 0 34px;color:var(--muted);font-size:15px;letter-spacing:.1em}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:832 / 1216;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 88%,transparent 100%);mask-composite:intersect}
+.gal figcaption{padding:0 14px 18px;margin-top:-10px;text-align:center}
+.gal .who{display:block;font-family:'Noto Serif JP',serif;font-weight:700;font-size:15px;letter-spacing:.08em}
+.gal .q{display:block;margin-top:4px;font-size:15px;line-height:1.7}
+.gal .jp{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-family:'Noto Serif JP',serif}
+.g-b .who{color:var(--gold)}.g-r .who{color:var(--blue)}.g-m .who{color:var(--pink)}
+
+/* 注意事項 */
+.how{max-width:680px;margin:0 auto;padding:64px 20px 24px;text-align:center}
+.how h2{margin:0 0 18px;font-family:'Noto Serif JP',serif;font-weight:900;font-size:30px;letter-spacing:.08em;color:var(--gold)}
+.how p{margin:0 0 12px}
+.how .note{color:var(--muted);font-size:15px}
+.how .to-story{display:inline-block;margin-top:18px;padding:8px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:600}
+footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
+
+.hero h1{font-size:clamp(34px,6vw,72px);letter-spacing:.04em}
+.prep b,.parts b{font-family:'Noto Serif JP',serif}
+@media (max-width:720px){
+  body{font-size:16px}
+  .trio{height:auto;min-height:0;aspect-ratio:1 / 1}
+  .trio .tag{bottom:80px;font-size:22px}
+  .trio .tag small{font-size:12px;letter-spacing:0}
+  .hero-text{margin-top:-60px;padding-bottom:44px}
+  .chips{padding-top:28px}
+  .p-bg img{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);object-position:60% 18%}
+  .p-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+  .p-head{padding:0 20px 10vh}
+  .p-head h2{font-size:64px}
+  .p-meta{font-size:13px;letter-spacing:.06em}
+  .p-story{padding:0 14px 30vh}
+  .ch{margin:0 0 30vh;padding:22px 18px 10px;background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px}
+  .ch.bare{padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ch:last-child{margin-bottom:0}
+  .cmd{margin:0 auto}
+  .gal{grid-template-columns:minmax(0,1fr);max-width:420px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .snow{animation:none}
+}
+</style>
+<!-- 流量統計 -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<script data-goatcounter="https://matcha1642.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="pick" aria-label="Language"><a href="christmas.html" lang="zh-Hant">繁中</a><a href="christmas.ko.html" lang="ko">한국어</a><a href="christmas.ja.html" lang="ja">日本語</a><a href="christmas.en.html" lang="en" aria-current="page">English</a><a href="christmas.es.html" lang="es">Español</a></nav>
+  <div class="trio">
+    <figure class="tb"><img src="xmas_botan.webp" width="832" height="1216" alt="Botan in a red plaid suit and Santa hat"><span class="tag">Botan<small>Club MIRAGE No.1</small></span></figure>
+    <figure class="tr"><img src="xmas_ren.webp" width="832" height="1216" alt="Ren with reindeer antlers and strawberries"><span class="tag">Ren<small>Club MIRAGE No.2</small></span></figure>
+    <figure class="tm"><img src="xmas_mao.webp" width="832" height="1216" alt="Mao as a red-nosed reindeer"><span class="tag">Mao<small>Your best friend</small></span></figure>
+  </div>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1>Christmas Eve</h1>
+    <p class="sub en">Suite 4501 · December 24</p>
+    <p class="lede">December 24th. Botan has booked out the presidential suite on the hotel's 45th floor. From 8 p.m., the four of you spend Christmas Eve together and party all the way to the midnight fireworks.</p>
+  </div>
+</header>
+
+<main>
+  <nav class="chips" aria-label="Jump to">
+    <a href="#pv">Trailer</a>
+    <a href="#suite">Prologue &amp; Start</a>
+    <a href="#widget">Widget</a>
+    <a href="#prep">What to Bring</a>
+    <a href="#night">After Midnight</a>
+  </nav>
+
+  <section class="pv" id="pv" aria-labelledby="t-pv">
+    <h2 id="t-pv" class="en">Merry Christmas</h2>
+    <p>Turn the sound on. Each of them has something to say to you.</p>
+    <video src="xmas_pv.mp4" poster="xmas_pv.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
+  </section>
+
+  <!-- 前導 -->
+  <section class="room" id="suite" aria-labelledby="n-suite">
+    <div class="p-bg" aria-hidden="true"><img src="xmas_botan.webp" width="832" height="1216" alt=""></div>
+    <div class="p-body">
+      <div class="p-head">
+        <h2 id="n-suite" class="en">Suite 4501</h2>
+        <p class="p-meta">Dec 24 | 20:00 | Presidential Suite, 45th floor</p>
+      </div>
+      <div class="p-story">
+        <article class="ch">
+          <h3>Christmas Eve for Four</h3>
+          <p>December 24th. Club MIRAGE is open as usual, but its No.1 and No.2 have both taken the night off. Turns out Botan booked the presidential suite on the 45th floor ages ago. This year he only plans to spend Christmas Eve with Ren, Mao, and you.</p>
+          <p>At 8 p.m., the keycard unlocks Suite 4501. Floor-to-ceiling windows look out over Tokyo at night. A Christmas tree taller than any of you stands in the middle of the living room with four gifts underneath, and the champagne is already chilling in the ice bucket at the bar. Botan steps aside to let you in first and laughs that tonight isn't work, though everything out of his mouth is as awful as ever. Ren follows quietly. Mao is the most excited of all.</p>
+        </article>
+        <article class="ch">
+          <h3>Tonight's Timeline</h3>
+          <ol class="flow">
+            <li data-t="20:00"><b>The Party Starts</b><span>The bar and the champagne are open all night. Each turn moves the clock forward 15 to 20 minutes.</span></li>
+            <li data-t="22:00"><b>Gift Exchange</b><span>The four gifts under the tree can be opened, one per turn.</span></li>
+            <li data-t="23:30"><b>Last Call</b><span>If any gifts are still wrapped, Botan hurries everyone to open the rest at once.</span></li>
+            <li data-t="24:00"><b>Fireworks</b><span>The four of you crowd by the window for the countdown. When the clock strikes twelve, fireworks burst outside.</span></li>
+          </ol>
+        </article>
+        <article class="ch bare">
+          <div class="cmd">
+            <p class="lab">Type this in your Open for Romance chat</p>
+            <div class="row"><code><i>@XMAS</i></code><button type="button" data-copy="@XMAS">Copy</button></div>
+            <a class="wid" href="https://caveduck.io/zh-hant/widgets/share/55582c40-6cf8-42be-bf0b-4a67e793f282">Christmas Eve in the Suite</a>
+            <div class="langs">
+              <a href="https://caveduck.io/zh-hant/widgets/share/75c81fe4-cbcc-4f60-9280-285e6a7727a5" lang="zh-Hant">繁中</a>
+              <a href="https://caveduck.io/zh-hant/widgets/share/36ef04d7-d55b-4ed5-b083-9a32a0ff378e" lang="ko">한국어</a>
+              <a href="https://caveduck.io/zh-hant/widgets/share/ebb63b18-c4a9-46eb-a362-0da3e61926c4" lang="ja">日本語</a>
+              <a href="https://caveduck.io/zh-hant/widgets/share/ed283af0-b53c-45bd-b46e-daa65c91ece1" lang="es">Español</a>
+            </div>
+            <p class="tip">The story picks up where you left off and moves on to Christmas Eve.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小工具 -->
+  <section class="room" id="widget" aria-labelledby="n-widget">
+    <div class="p-bg" aria-hidden="true"><img src="xmas_ren.webp" width="832" height="1216" alt=""></div>
+    <div class="p-body">
+      <div class="p-head">
+        <h2 id="n-widget" class="en">The Widget</h2>
+        <p class="p-meta">Works alongside the original phone widget</p>
+      </div>
+      <div class="p-story">
+        <article class="ch">
+          <h3>What's on the Widget</h3>
+          <p>The status bar changes with the story, and folded panels open with a tap. Whatever you want to do, just tell them in the chat.</p>
+          <ul class="parts">
+            <li><b>Pocket Watch &amp; Timeline</b><span>The pocket watch by the window is tonight's clock, its hands creeping from eight to twelve. Below it, the timeline lights up the party, the gift exchange and the fireworks in turn.</span></li>
+            <li><b>Bar Cocktail</b><span>Everyone takes a turn behind the bar. Botan pours whisky, Ren adds Calpis, Mao adds strawberry liqueur, and you finish with champagne, four layers in one highball. Fill all four and a cherry and a mint leaf appear on the rim, and every cocktail made tonight goes on the menu.</span><span class="when">Anytime</span></li>
+            <li><b>Cork Roulette</b><span>Open a bottle and the drinking dice decide who the cork hits. A POP! appears on that person's seat, and they have to take a Christmas dare.</span><span class="when">Anytime</span></li>
+            <li><b>Gift Exchange</b><span>The four of you swap gifts. The drinking dice decide who opens next, and you have to guess who it's from first. Who gave what to whom is set with the first gift and stays that way.</span><span class="when">From 22:00</span></li>
+            <li><b>Midnight Letters</b><span>Once the clock strikes twelve, the envelopes open. Botan, Ren and Mao each wrote a few lines: what they never say out loud, a Christmas wish for you, and a Christmas wish of their own.</span><span class="when">Unlocks at 24:00</span></li>
+          </ul>
+        </article>
+        <article class="ch" id="prep">
+          <h3>What to Bring</h3>
+          <ul class="prep">
+            <li><b>A gift to exchange.</b> Just write it into your persona or user notes beforehand. When it's time to open gifts, the AI will bring it in on its own, so there's no need to say who it goes to.</li>
+            <li><b>A name for your cocktail.</b> When it's your turn at the bar, you add the champagne and you name the drink.</li>
+            <li><b>Drinking games you'd like to play.</b> King's Game, the Pocky game, yakyuken (strip rock-paper-scissors), chinchiro. The usual commands still work in the suite.</li>
+            <li><b>Tonight's outfit.</b> A Christmas dress, pajamas or a cocktail dress. Describe it when you start and all three will react.</li>
+            <li><b>Something to say under the fireworks.</b> At midnight, you get to tell them something too.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 午夜之後 -->
+  <section class="night" id="night" aria-labelledby="t-night">
+    <h2 id="t-night" class="en">After Midnight</h2>
+    <p class="sub">The suite, after the fireworks</p>
+    <div class="gal">
+      <figure class="g-b"><img src="night_botan.webp" width="832" height="1216" alt="Botan lying on the bed, blindfolded with red ribbon" loading="lazy"><figcaption><span class="who">Botan</span><span class="q">Tying the ribbon this tight… The present isn't going anywhere, you know?</span><span class="jp">リボン、こんなにきつく結んで……プレゼント、逃げたりしないよ？</span></figcaption></figure>
+      <figure class="g-r"><img src="night_ren.webp" width="832" height="1216" alt="Ren lying on the bed, hands tied above his head" loading="lazy"><figcaption><span class="who">Ren</span><span class="q">…Not… there.</span><span class="jp">……っ、そこ……だめだ。</span></figcaption></figure>
+      <figure class="g-m"><img src="night_mao.webp" width="832" height="1216" alt="Mao lying on the bed, shoulders bare, biting a strawberry" loading="lazy"><figcaption><span class="who">Mao</span><span class="q">…What if we don't spend it like best friends?</span><span class="jp">……親友みたいな過ごし方じゃなくても、いい？</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="t-how">
+    <h2 id="t-how">Before You Start</h2>
+    <p>Type @XMAS once in the chat. As long as the widget is on, the rules carry on through the night by themselves.</p>
+    <p>The status bar trigger runs one turn behind. If the story hasn't picked up by the second turn, type @SUITE4501 once.</p>
+    <p class="note">The widget also comes in Traditional Chinese, Korean, Japanese and Spanish. The buttons are in the command box above.</p>
+    <a class="to-story" href="story.en.html">New to them? Read the spoiler page first</a>
+  </section>
+</main>
+
+<footer>Open for Romance | by Matcha_</footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Long-press to copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+
+<!--matcha-home--><a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style>
+</body>
+</html>
