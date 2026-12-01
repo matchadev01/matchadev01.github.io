@@ -230,8 +230,9 @@ footer a:hover{text-decoration:underline}
           <div class="msg" id="m-url"></div>
         </div>
         <div class="fld">
-          <label for="say"><span data-t="say"></span><span class="sub" data-t="saySub"></span></label>
+          <label for="say"><span data-t="say"></span><span class="rq">*</span><span class="sub" data-t="saySub"></span></label>
           <textarea id="say" maxlength="500"></textarea>
+          <div class="msg" id="m-say"></div>
         </div>
         <label class="agree"><input type="checkbox" id="agree"><span data-t="agree"></span></label>
         <div class="msg" id="m-agree"></div>
@@ -309,7 +310,7 @@ zh: {
   th_x: "X 帳號", thSub_x: "發推文的X帳號，@ 後面那串，例如 Matcha_",
   url_threads: "Threads 留言連結", urlSub_threads: "點留言的分享按鈕，選「複製連結」後貼上",
   url_x: "X 推文連結", urlSub_x: "點推文的分享按鈕，選「複製連結」後貼上",
-  say: "想說的話", saySub: "選填，什麼都可以～只有我看得到",
+  say: "想說的話", saySub: "什麼都可以～只有我看得到", e_say: "請寫一句想說的話",
   agree: "我已了解：每人限報名一次；截圖要有聖誕夜小工具；X 推文要公開；翅膀發放方式依平台當時規定。",
   go: "送出報名！", sending: "送出中…",
   editNote: "填錯了或留言被刪掉？用同一台裝置重新送出，就會更新你的報名。換了裝置的話，鴨答 ID 和帳號要跟原本一樣才能修改。",
@@ -363,7 +364,7 @@ en: {
   th_x: "X username", thSub_x: "The account you posted with, the part after @, e.g. Matcha_",
   url_threads: "Threads comment link", urlSub_threads: "Tap the share button on your comment, choose Copy link, and paste it here",
   url_x: "X post link", urlSub_x: "Tap the share button on your post, choose Copy link, and paste it here",
-  say: "Anything to say?", saySub: "Optional. Only I can see this~",
+  say: "Anything to say?", saySub: "Anything at all~ Only I can see this", e_say: "Please write a few words",
   agree: "I understand: one entry per person; the screenshot must show the Christmas widget; my X post is public; Wing delivery follows the platform's rules at that time.",
   go: "Submit!", sending: "Sending…",
   editNote: "Made a mistake or your comment got removed? Submit again from the same device to update your entry. On a different device, your CaveDuck ID and account must match your original entry.",
@@ -417,7 +418,7 @@ ko: {
   th_x: "X 계정", thSub_x: "게시물을 올린 X 계정, @ 뒤 부분. 예: Matcha_",
   url_threads: "Threads 댓글 링크", urlSub_threads: "댓글의 공유 버튼에서 '링크 복사'를 눌러 붙여 넣어 주세요",
   url_x: "X 게시물 링크", urlSub_x: "게시물의 공유 버튼에서 '링크 복사'를 눌러 붙여 넣어 주세요",
-  say: "하고 싶은 말", saySub: "선택 사항이에요. 저만 볼 수 있어요~",
+  say: "하고 싶은 말", saySub: "뭐든 괜찮아요~ 저만 볼 수 있어요", e_say: "하고 싶은 말을 한마디 적어 주세요",
   agree: "확인했어요: 한 사람당 한 번만 신청할 수 있고, 캡처에 크리스마스 위젯이 보여야 하며, X 게시물은 공개이고, 날개 지급 방식은 당시 플랫폼 규정을 따라요.",
   go: "신청하기!", sending: "보내는 중…",
   editNote: "잘못 적었거나 댓글이 삭제됐나요? 같은 기기에서 다시 신청하면 신청 내용이 업데이트돼요. 다른 기기에서는 케이브덕 ID와 계정이 원래와 같아야 수정할 수 있어요.",
@@ -471,7 +472,7 @@ ja: {
   th_x: "Xアカウント", thSub_x: "ポストしたXアカウント、@の後ろの部分。例：Matcha_",
   url_threads: "Threadsコメントのリンク", urlSub_threads: "コメントの共有ボタンから「リンクをコピー」を選んで貼り付けてね",
   url_x: "Xポストのリンク", urlSub_x: "ポストの共有ボタンから「リンクをコピー」を選んで貼り付けてね",
-  say: "ひとこと", saySub: "任意です。私だけが見られます～",
+  say: "ひとこと", saySub: "なんでもOK～私だけが見られます", e_say: "ひとことを書いてね",
   agree: "確認しました：1人1回まで、スクショにクリスマスウィジェットが写っていること、Xのポストは公開、翼の配布方法はその時点のプラットフォームの規定に従います。",
   go: "応募する！", sending: "送信中…",
   editNote: "入力ミスやコメントが消されたときは、同じ端末からもう一度送信すると応募内容が更新されます。別の端末からは、CaveDuck IDとアカウントが元の応募と同じなら修正できます。",
@@ -525,7 +526,7 @@ es: {
   th_x: "Usuario de X", thSub_x: "La cuenta con la que publicaste, lo que va después de @, p. ej. Matcha_",
   url_threads: "Enlace del comentario en Threads", urlSub_threads: "Toca el botón de compartir de tu comentario, elige Copiar enlace y pégalo aquí",
   url_x: "Enlace de tu publicación en X", urlSub_x: "Toca el botón de compartir de tu publicación, elige Copiar enlace y pégalo aquí",
-  say: "¿Algo que decir?", saySub: "Opcional. Solo yo lo puedo ver~",
+  say: "¿Algo que decir?", saySub: "Lo que quieras~ Solo yo lo puedo ver", e_say: "Escribe unas palabras",
   agree: "Entiendo: una participación por persona; la captura debe mostrar el widget navideño; mi publicación en X es pública; la entrega de Alas sigue las reglas de la plataforma en ese momento.",
   go: "¡Enviar!", sending: "Enviando…",
   editNote: "¿Te equivocaste o borraron tu comentario? Envía de nuevo desde el mismo dispositivo para actualizar tu participación. Desde otro dispositivo, tu ID de CaveDuck y tu cuenta deben coincidir con los originales.",
@@ -702,6 +703,9 @@ $("f").addEventListener("submit", async e => {
   let m = null;
   if (!$("url").value.trim()) { setMsg("url", t("e_url")); ok = false; }
   else { m = checkUrl(); if (!m) ok = false; }
+
+  if (!$("say").value.trim()) { setMsg("say", t("e_say")); ok = false; }
+  else setMsg("say", "");
 
   if (!$("agree").checked) { $("m-agree").textContent = t("e_agree"); ok = false; }
   else $("m-agree").textContent = "";
