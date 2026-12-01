@@ -171,7 +171,7 @@ footer a:hover{text-decoration:underline}
       <div class="guide">
         <img src="step1.webp" width="1080" height="1096" loading="lazy" alt="">
         <img src="step2.webp" width="1080" height="1281" loading="lazy" alt="">
-        <img src="step3.webp" width="1080" height="1939" loading="lazy" alt="">
+        <img src="step3.webp" width="1080" height="1989" loading="lazy" alt="">
       </div>
       <p class="gnote" data-t="gnote"></p>
     </section>
@@ -277,7 +277,7 @@ const CONFIG = {
 const T = {
 zh: {
   h1: "聖誕夜抽獎",
-  intro: "色戀營業中的聖誕夜活動上線了！在對話裡輸入 @XMAS，和牡丹、蓮、真央一起過聖誕夜。截一張聖誕夜小工具的畫面來報名，抽 1 萬翅！",
+  intro: "色戀營業中的聖誕夜活動上線了！在對話裡輸入 @XMAS，和牡丹、蓮、真央一起過聖誕夜。截一張聖誕夜小工具的畫面來報名，抽 1 萬翅！<br><b>名額限 100 名，額滿活動會提早結束！</b>",
   wave: "報名截止 ", end: "12/22（二）23:59，或 100 名額滿為止", draw: "12/23（三）前開獎，提早額滿就提早開",
   nNowLb: "目前報名", nLeftLb: "剩餘名額",
   now: n => n + " 人", left: n => n + " 名", fullTxt: "額滿",
@@ -289,9 +289,9 @@ zh: {
   postBtn: "前往 Threads 活動貼文 ↗",
   sg: "怎麼截圖？", gnote: "",
   s2: "有什麼獎？",
-  p1: "大獎", p1s: "抽 5 位", p2: "二獎", p2s: "抽 10 位", p3: "參加獎", p3s: "前 100 名",
+  p1: "大獎", p1s: "抽 5 位", p2: "二獎", p2s: "抽 10 位", p3: "參加獎", p3s: "其餘報名者",
   dlLabel: "截止",
-  hint1: "大獎和二獎從所有報名的人裡抽出。第一波 600 追活動也有參加的人，抽獎時多一張籤！",
+  hint1: "大獎和二獎從所有報名的人裡抽出，獎項不重複領：抽中大獎就是 10,000 翅、抽中二獎就是 5,000 翅，不會再另外加參加獎。第一波 600 追活動也有參加的人，抽獎時多一張籤！",
   hint2: "單位是翅膀，發放方式依平台當時規定。",
   s3: "活動規則",
   r1: "每個鴨答 ID 限報名一次，Threads 和 X 合併計算；每個帳號也只能報名一次",
@@ -331,7 +331,7 @@ zh: {
 },
 en: {
   h1: "XMAS DRAW",
-  intro: "The Christmas Eve event for Open for Romance is live! Type @XMAS in your chat and spend Christmas Eve with Botan, Ren and Mao. Enter with a screenshot of the Christmas widget for a chance at 10,000 Wings!",
+  intro: "The Christmas Eve event for Open for Romance is live! Type @XMAS in your chat and spend Christmas Eve with Botan, Ren and Mao. Enter with a screenshot of the Christmas widget for a chance at 10,000 Wings!<br><b>Only 100 spots. The event ends early once they fill up!</b>",
   wave: "Deadline ", end: "Dec 22, 23:59 Taiwan time (UTC+8), or when 100 spots fill up", draw: "Winners drawn by Dec 23, earlier if spots fill up",
   nNowLb: "Entries so far", nLeftLb: "Spots left",
   now: n => String(n), left: n => String(n), fullTxt: "FULL",
@@ -343,9 +343,9 @@ en: {
   postBtn: "Go to the Threads event post ↗",
   sg: "How to take the screenshot", gnote: "The guide images show the Chinese interface. The buttons are in the same places in every language.",
   s2: "Prizes",
-  p1: "Grand prize", p1s: "5 winners", p2: "Second prize", p2s: "10 winners", p3: "Participation", p3s: "First 100",
+  p1: "Grand prize", p1s: "5 winners", p2: "Second prize", p2s: "10 winners", p3: "Participation", p3s: "Everyone else",
   dlLabel: "Deadline",
-  hint1: "Grand and second prizes are drawn from all entries. If you joined the 600 Followers event too, you get an extra ticket in the draw!",
+  hint1: "Grand and second prizes are drawn from all entries. Prizes don't stack: a grand prize winner gets 10,000 Wings and a second prize winner gets 5,000 Wings, with no extra participation prize. If you joined the 600 Followers event too, you get an extra ticket in the draw!",
   hint2: "Prizes are in Wings. Delivery follows the platform's rules at that time.",
   s3: "Rules",
   r1: "One entry per CaveDuck ID, counting Threads and X together. Each account can only enter once",
@@ -385,7 +385,7 @@ en: {
 },
 ko: {
   h1: "크리스마스 추첨",
-  intro: "연애 영업 중 크리스마스 이브 이벤트가 시작됐어요! 대화창에 @XMAS를 입력하고 보탄, 렌, 마오와 함께 크리스마스 이브를 보내 보세요. 크리스마스 위젯 화면을 캡처해서 신청하면 날개 10,000개 추첨에 참여할 수 있어요!",
+  intro: "연애 영업 중 크리스마스 이브 이벤트가 시작됐어요! 대화창에 @XMAS를 입력하고 보탄, 렌, 마오와 함께 크리스마스 이브를 보내 보세요. 크리스마스 위젯 화면을 캡처해서 신청하면 날개 10,000개 추첨에 참여할 수 있어요!<br><b>선착순 100명이며, 자리가 다 차면 이벤트가 일찍 끝나요!</b>",
   wave: "마감 ", end: "12/22(화) 23:59 대만 시간 (한국 시간 12/23 00:59), 또는 100명 마감 시", draw: "12/23까지 추첨, 일찍 마감되면 더 빨리 추첨",
   nNowLb: "현재 신청", nLeftLb: "남은 자리",
   now: n => n + "명", left: n => n + "자리", fullTxt: "마감",
@@ -397,9 +397,9 @@ ko: {
   postBtn: "Threads 이벤트 게시물로 가기 ↗",
   sg: "캡처하는 방법", gnote: "안내 이미지는 중국어 화면이에요. 다른 언어에서도 버튼 위치는 같아요.",
   s2: "상품",
-  p1: "1등", p1s: "5명 추첨", p2: "2등", p2s: "10명 추첨", p3: "참가상", p3s: "선착순 100명",
+  p1: "1등", p1s: "5명 추첨", p2: "2등", p2s: "10명 추첨", p3: "참가상", p3s: "나머지 신청자",
   dlLabel: "마감",
-  hint1: "1등과 2등은 전체 신청자 중에서 추첨해요. 600 팔로워 이벤트에도 참여했다면 추첨권을 하나 더 드려요!",
+  hint1: "1등과 2등은 전체 신청자 중에서 추첨해요. 상품은 중복으로 받을 수 없어서, 1등은 날개 10,000개, 2등은 날개 5,000개만 받고 참가상은 따로 받지 않아요. 600 팔로워 이벤트에도 참여했다면 추첨권을 하나 더 드려요!",
   hint2: "단위는 날개이고, 지급 방식은 당시 플랫폼 규정을 따라요.",
   s3: "이벤트 규칙",
   r1: "케이브덕 ID마다 한 번만 신청할 수 있어요. Threads와 X는 합쳐서 계산하고, 계정마다 한 번만 신청할 수 있어요",
@@ -439,7 +439,7 @@ ko: {
 },
 ja: {
   h1: "聖夜の抽選会",
-  intro: "色恋営業中のクリスマスイブイベントが始まりました！会話で @XMAS と入力して、牡丹・蓮・真央と一緒にクリスマスイブを過ごしてね。クリスマスウィジェットの画面をスクショして応募すると、翼1万の抽選に参加できます！",
+  intro: "色恋営業中のクリスマスイブイベントが始まりました！会話で @XMAS と入力して、牡丹・蓮・真央と一緒にクリスマスイブを過ごしてね。クリスマスウィジェットの画面をスクショして応募すると、翼1万の抽選に参加できます！<br><b>先着100名、枠が埋まり次第イベントは早めに終了します！</b>",
   wave: "締切 ", end: "12/22(火) 台湾時間 23:59(日本時間 12/23 0:59)、または100名に達した時点", draw: "12/23までに抽選、早く埋まれば早めに抽選",
   nNowLb: "現在の応募数", nLeftLb: "残り枠",
   now: n => n + "人", left: n => n + "枠", fullTxt: "満員",
@@ -451,9 +451,9 @@ ja: {
   postBtn: "Threadsのイベント投稿へ ↗",
   sg: "スクショの撮り方", gnote: "説明画像は中国語の画面です。ほかの言語でもボタンの位置は同じです。",
   s2: "賞品",
-  p1: "特賞", p1s: "5名抽選", p2: "二等賞", p2s: "10名抽選", p3: "参加賞", p3s: "先着100名",
+  p1: "特賞", p1s: "5名抽選", p2: "二等賞", p2s: "10名抽選", p3: "参加賞", p3s: "その他の応募者",
   dlLabel: "締切",
-  hint1: "特賞と二等賞は応募者全員から抽選します。600フォロー記念イベントにも参加した人は、抽選券がもう1枚もらえます！",
+  hint1: "特賞と二等賞は応募者全員から抽選します。賞品の重複はなく、特賞は翼10,000、二等賞は翼5,000のみで、参加賞は別にもらえません。600フォロー記念イベントにも参加した人は、抽選券がもう1枚もらえます！",
   hint2: "単位は翼です。配布方法はその時点のプラットフォームの規定に従います。",
   s3: "ルール",
   r1: "CaveDuck IDごとに1回まで。ThreadsとXは合わせて数え、アカウントごとにも1回までです",
@@ -493,7 +493,7 @@ ja: {
 },
 es: {
   h1: "¡SORTEO NAVIDEÑO!",
-  intro: "¡Ya empezó el evento de Nochebuena de Abierto al romance! Escribe @XMAS en tu chat y pasa la Nochebuena con Botan, Ren y Mao. ¡Participa con una captura del widget navideño y gana hasta 10,000 Alas!",
+  intro: "¡Ya empezó el evento de Nochebuena de Abierto al romance! Escribe @XMAS en tu chat y pasa la Nochebuena con Botan, Ren y Mao. ¡Participa con una captura del widget navideño y gana hasta 10,000 Alas!<br><b>Solo hay 100 lugares. ¡El evento termina antes si se llenan!</b>",
   wave: "Cierre ", end: "22 de dic., 23:59 hora de Taiwán (UTC+8), o cuando se llenen los 100 lugares", draw: "Sorteo antes del 23 de dic., antes si se llenan los lugares",
   nNowLb: "Participantes", nLeftLb: "Lugares restantes",
   now: n => String(n), left: n => String(n), fullTxt: "LLENO",
@@ -505,9 +505,9 @@ es: {
   postBtn: "Ir a la publicación del evento en Threads ↗",
   sg: "Cómo hacer la captura", gnote: "Las imágenes muestran la interfaz en chino. Los botones están en el mismo lugar en todos los idiomas.",
   s2: "Premios",
-  p1: "Gran premio", p1s: "5 ganadores", p2: "Segundo premio", p2s: "10 ganadores", p3: "Participación", p3s: "Primeros 100",
+  p1: "Gran premio", p1s: "5 ganadores", p2: "Segundo premio", p2s: "10 ganadores", p3: "Participación", p3s: "Todos los demás",
   dlLabel: "Cierre",
-  hint1: "El gran premio y el segundo premio se sortean entre todos los participantes. ¡Si también participaste en el evento de 600 seguidores, tienes un boleto extra!",
+  hint1: "El gran premio y el segundo premio se sortean entre todos los participantes. Los premios no se acumulan: quien gane el gran premio recibe 10,000 Alas y quien gane el segundo recibe 5,000 Alas, sin el premio de participación. ¡Si también participaste en el evento de 600 seguidores, tienes un boleto extra!",
   hint2: "Los premios son en Alas. La entrega sigue las reglas de la plataforma en ese momento.",
   s3: "Reglas",
   r1: "Una participación por ID de CaveDuck, contando Threads y X juntos. Cada cuenta solo puede participar una vez",
