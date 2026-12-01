@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色戀聖誕夜抽獎｜報名</title>
+<meta name="description" content="色戀營業中聖誕夜活動，截一張聖誕夜小工具的畫面來報名，抽 1 萬翅。">
+<meta property="og:title" content="色戀營業中 聖誕夜抽獎">
+<meta property="og:description" content="截一張聖誕夜小工具的畫面來報名，抽 1 萬翅！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matchadev01.github.io/xmas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4ECDD;--ink:#1a1412;--g:#E2475C;--g2:#1E7A4C;--white:#fff;--r:22px;--err:#c4162b;--pine:#1E5C3E;--gold:#D9A93B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden;
+background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1.2px);background-size:14px 14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 90px;position:relative}
+
+/* language */
+.langs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.langs button{background:var(--white);border:2.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.langs button.on{background:var(--ink);color:var(--g)}
+html:lang(ja) body{font-family:"Noto Sans JP","Noto Sans TC",system-ui,sans-serif}
+html:lang(ko) body{font-family:"Noto Sans KR","Noto Sans TC",system-ui,sans-serif}
+html:lang(en) h1,html:lang(es) h1,html:lang(ko) h1,html:lang(ja) h1{font-size:clamp(38px,10vw,92px)}
+html:lang(ko) body{word-break:keep-all}
+/* header */
+header{text-align:center;padding:64px 0 30px}
+h1{font-weight:900;font-size:clamp(50px,13vw,112px);line-height:1;letter-spacing:.02em;display:inline-block;
+text-shadow:4px 4px 0 var(--g),8px 8px 0 var(--pine)}
+.en{font-family:"Rubik Mono One",sans-serif;font-size:clamp(13px,3.2vw,20px);letter-spacing:.18em;margin-top:18px}
+.intro{max-width:520px;margin:20px auto 0;font-size:15px;font-weight:500}
+.tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tag{display:inline-block;background:var(--ink);color:var(--g);font-weight:700;font-size:13px;padding:4px 14px;border-radius:99px;transform:rotate(-2deg)}
+.stats{display:flex;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.st{background:var(--white);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:10px 22px;min-width:150px}
+.st.g{background:var(--g)}
+.st b{display:block;font-family:"Rubik Mono One",sans-serif;font-size:clamp(28px,7vw,40px);line-height:1.2}
+.st small{display:block;font-size:13px;font-weight:900}
+
+/* sections */
+.sec{background:var(--white);border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:26px 22px 24px;margin-top:30px}
+.sec-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{font-family:"Rubik Mono One",sans-serif;background:var(--g);border:3px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:15px;transform:rotate(-4deg)}
+.sec h2{font-size:clamp(20px,4.6vw,26px);font-weight:900;line-height:1.3}
+.hint{font-size:14px;color:#555;margin-top:8px}
+.limit{font-size:12px;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:0 9px;margin-left:auto;white-space:nowrap}
+
+/* steps & rules */
+.steps{list-style:none;counter-reset:s;margin-top:16px;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;font-weight:500}
+.steps li::before{content:counter(s);font-family:"Rubik Mono One",sans-serif;font-size:14px;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper)}
+.steps code{white-space:nowrap;font-family:inherit;font-weight:700;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+
+/* prizes */
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.pz{border:3px solid var(--ink);border-radius:16px;padding:14px 10px 12px;text-align:center;background:var(--paper)}
+.pz.main{background:var(--g);box-shadow:4px 4px 0 var(--ink)}
+.pz .lb{font-size:14px;font-weight:900}
+.pz b{display:block;font-family:"Rubik Mono One",sans-serif;font-size:clamp(20px,4.4vw,28px);line-height:1.3;margin-top:4px}
+.pz small{display:block;font-size:12px;font-weight:700;color:#444}
+.time{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
+.time>span{font-size:13px;font-weight:700;background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:2px 12px}
+
+/* form */
+.fld{margin-top:20px}
+.fld:first-of-type{margin-top:16px}
+.fld>label{display:block;font-weight:900;font-size:16px}
+.fld>label .rq{color:var(--err);margin-left:2px}
+.fld .sub{display:block;font-size:13px;color:#555;font-weight:500}
+textarea,.inp{width:100%;margin-top:8px;border:2.5px solid var(--ink);border-radius:14px;padding:11px 14px;background:var(--paper);font-size:16px;outline:none;resize:vertical;appearance:none;-webkit-appearance:none}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+textarea{min-height:100px}
+textarea:focus,.inp:focus{background:var(--white);box-shadow:3px 3px 0 var(--g)}
+.bad{border-color:var(--err)!important;box-shadow:3px 3px 0 var(--err)!important}
+.msg{font-size:13px;font-weight:700;color:var(--err);min-height:1.2em;margin-top:4px}
+.ok-msg{color:var(--g2)}
+.idpic{display:block;width:100%;max-width:420px;margin-top:10px;border:2.5px solid var(--ink);border-radius:14px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:14px;font-weight:700;cursor:pointer;user-select:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--g2);flex:none}
+
+.plat{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.pl{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:14px;padding:9px 16px;background:var(--paper);font-weight:900;cursor:pointer}
+.pl input{width:18px;height:18px;accent-color:var(--g2)}
+.pl:has(input:checked){background:var(--g)}
+.already{display:none;margin-top:14px;background:var(--g);border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700}
+.go.small{font-size:16px;padding:10px 30px;margin-top:22px;box-shadow:4px 4px 0 var(--ink)}
+.guide{display:grid;gap:16px;margin-top:16px}
+.guide img{width:100%;height:auto;border:2.5px solid var(--ink);border-radius:16px;display:block;background:var(--paper)}
+.gnote{font-size:13px;color:#555;margin-top:8px}
+.postbtn{display:inline-block;margin-top:12px;background:var(--pine);color:#fff;text-decoration:none;font-weight:900;border:3px solid var(--ink);border-radius:99px;padding:8px 18px;box-shadow:3px 3px 0 var(--ink)}
+.st.g{color:#fff}
+.postbtn[hidden]{display:none}
+/* submit */
+.go{display:block;margin:38px auto 0;background:var(--g);border:3px solid var(--ink);border-radius:99px;padding:14px 56px;font-size:22px;font-weight:900;box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.go:disabled{opacity:.6;cursor:wait}
+.full{display:none;margin-top:22px;background:#FFE08A;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700}
+#m-go{text-align:center;margin-top:12px}
+.note{text-align:center;font-size:13px;color:#666;margin-top:10px}
+
+#done,#closed{display:none}
+.thanks{text-align:center;padding:10px 0 4px}
+.thanks .big{font-size:56px;line-height:1}
+.thanks h2{font-size:clamp(26px,6vw,38px);margin-top:10px}
+.thanks p{margin-top:8px;color:#555}
+
+footer{margin-top:60px;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:20px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-weight:700;font-size:14px}
+footer a{color:var(--g);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+#matchaHome{position:fixed;left:16px;bottom:16px;z-index:20;background:var(--g);color:var(--ink);text-decoration:none;font-weight:900;font-size:14px;padding:8px 18px;border:3px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink)}
+
+@media (max-width:600px){
+  header{padding-top:40px}
+  .sec{padding:22px 16px 20px;box-shadow:4px 4px 0 var(--ink)}
+  .prizes{grid-template-columns:1fr;gap:10px}
+  .pz{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 14px}
+  .pz b{margin:0}
+  .pz .lb small{display:block}
+  .go{width:100%;padding:14px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- 流量統計 -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+</head>
+<body>
+<script data-goatcounter="https://matcha1642.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="wrap">
+  <header>
+    <div class="langs" id="langs">
+      <button type="button" data-l="zh">中文</button>
+      <button type="button" data-l="en">EN</button>
+      <button type="button" data-l="ko">한국어</button>
+      <button type="button" data-l="ja">日本語</button>
+      <button type="button" data-l="es">ES</button>
+    </div>
+    <h1 data-t="h1"></h1>
+    <div class="en">IRO KOI EIGYOCHU · CHRISTMAS EVE</div>
+    <p class="intro" data-t="intro"></p>
+    <div class="tags"><span class="tag" id="dl"></span></div>
+    <div class="stats">
+      <div class="st"><b id="nNow">－</b><small data-t="nNowLb"></small></div>
+      <div class="st g"><b id="nLeft">－</b><small id="nLeftLb" data-t="nLeftLb"></small></div>
+    </div>
+  </header>
+
+  <main id="form">
+    <section class="sec">
+      <div class="sec-h"><span class="num">01</span><h2 data-t="s1"></h2></div>
+      <ol class="steps">
+        <li><span data-t="st1"></span></li>
+        <li><span data-t="st2"></span></li>
+        <li><span data-t="st3"></span></li>
+        <li><span data-t="st4"></span></li>
+      </ol>
+      <a class="postbtn" id="postBtn" href="#" target="_blank" rel="noopener" data-t="postBtn" hidden></a>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="num">02</span><h2 data-t="sg"></h2></div>
+      <div class="guide">
+        <img src="step1.webp" width="1080" height="1096" loading="lazy" alt="">
+        <img src="step2.webp" width="1080" height="1281" loading="lazy" alt="">
+        <img src="step3.webp" width="1080" height="1939" loading="lazy" alt="">
+      </div>
+      <p class="gnote" data-t="gnote"></p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="num">03</span><h2 data-t="s2"></h2></div>
+      <div class="prizes">
+        <div class="pz main"><div class="lb"><span data-t="p1"></span><small data-t="p1s"></small></div><b>10,000</b></div>
+        <div class="pz"><div class="lb"><span data-t="p2"></span><small data-t="p2s"></small></div><b>5,000</b></div>
+        <div class="pz"><div class="lb"><span data-t="p3"></span><small data-t="p3s"></small></div><b>1,000</b></div>
+      </div>
+      <div class="time"><span><span data-t="dlLabel"></span> <b data-t="end"></b></span><span><b data-t="draw"></b></span></div>
+      <p class="hint" data-t="hint1"></p>
+      <p class="hint" data-t="hint2"></p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="num">04</span><h2 data-t="s3"></h2></div>
+      <ol class="steps">
+        <li><span data-t="r1"></span></li>
+        <li><span data-t="r2"></span></li>
+        <li><span data-t="r3"></span></li>
+        <li><span data-t="r4"></span></li>
+        <li><span data-t="r5"></span></li>
+        <li><span data-t="r6"></span></li>
+        <li><span data-t="r7"></span></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="formSec">
+      <div class="sec-h"><span class="num">05</span><h2 data-t="s4"></h2></div>
+      <p class="already" id="already" data-t="already"></p>
+      <p class="hint" data-t="editNote"></p>
+      <form id="f" novalidate>
+        <div class="fld">
+          <label for="cid"><span data-t="cid"></span><span class="rq">*</span><span class="sub" data-t="cidSub"></span></label>
+          <input class="inp" type="text" id="cid" autocomplete="off" placeholder="Matcha_">
+          <div class="msg" id="m-cid"></div>
+        </div>
+        <div class="fld">
+          <label><span data-t="plat"></span><span class="rq">*</span><span class="sub" data-t="platSub"></span></label>
+          <div class="plat">
+            <label class="pl"><input type="radio" name="plat" value="threads" checked><span>Threads</span></label>
+            <label class="pl"><input type="radio" name="plat" value="x"><span>X (Twitter)</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="th"><span id="thLb"></span><span class="rq">*</span><span class="sub" id="thSub"></span></label>
+          <input class="inp" type="text" id="th" autocomplete="off" placeholder="hgv1642">
+          <div class="msg" id="m-th"></div>
+        </div>
+        <div class="fld">
+          <label for="url"><span id="urlLb"></span><span class="rq">*</span><span class="sub" id="urlSub"></span></label>
+          <input class="inp" type="url" id="url" autocomplete="off">
+          <div class="msg" id="m-url"></div>
+        </div>
+        <div class="fld">
+          <label for="say"><span data-t="say"></span><span class="sub" data-t="saySub"></span></label>
+          <textarea id="say" maxlength="500"></textarea>
+        </div>
+        <label class="agree"><input type="checkbox" id="agree"><span data-t="agree"></span></label>
+        <div class="msg" id="m-agree"></div>
+        <button class="go" id="go" type="submit" data-t="go"></button>
+        <div class="msg" id="m-go"></div>
+      </form>
+    </section>
+  </main>
+
+  <main id="done">
+    <section class="sec">
+      <div class="thanks"><div class="big">🎄</div><h2 id="doneH" data-t="doneH"></h2><p data-t="doneP"></p><button class="go small" id="editBtn" type="button" data-t="editBtn"></button></div>
+    </section>
+  </main>
+
+  <main id="closed">
+    <section class="sec">
+      <div class="thanks"><div class="big">🎁</div><h2 id="closedH"></h2><p id="closedP"></p></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/">抹茶屋</a>
+    <a href="/xiatou2/christmas.html">色戀營業中 聖誕夜</a>
+    <a href="https://www.threads.net/@hgv1642">Threads @hgv1642</a>
+  </footer>
+</div>
+
+<a id="matchaHome" href="/">抹茶屋</a>
+
+<script>
+/* ========== 設定區 ========== */
+const CONFIG = {
+  // Apps Script 部署後的網址（…/exec）
+  API: "填入Apps Script網址",
+  // Threads 活動貼文網址，留空就不顯示按鈕
+  THREADS_POST: "",
+  // 截止時間（台灣時間）
+  DEADLINE: "2026-12-22T23:59:59+08:00",
+  CAP: 100
+};
+/* ============================ */
+
+const T = {
+zh: {
+  h1: "聖誕夜抽獎",
+  intro: "色戀營業中的聖誕夜活動上線了！在對話裡輸入 @XMAS，和牡丹、蓮、真央一起過聖誕夜。截一張聖誕夜小工具的畫面來報名，抽 1 萬翅！",
+  wave: "報名截止 ", end: "12/22（二）23:59，或 100 名額滿為止", draw: "12/23（三）前開獎，提早額滿就提早開",
+  nNowLb: "目前報名", nLeftLb: "剩餘名額",
+  now: n => n + " 人", left: n => n + " 名", fullTxt: "額滿",
+  s1: "怎麼參加？",
+  st1: "在色戀營業中的對話裡輸入 @XMAS，掛上聖誕夜小工具玩一玩",
+  st2: "截一張聖誕夜小工具的畫面，拆禮物或打開信都可以，截圖方法看下面",
+  st3: "Threads：到活動貼文底下留言，附上截圖。X：用自己的帳號發一篇公開推文，附上截圖",
+  st4: "複製留言或推文的連結，填寫最下面的報名表",
+  postBtn: "前往 Threads 活動貼文 ↗",
+  sg: "怎麼截圖？", gnote: "",
+  s2: "有什麼獎？",
+  p1: "大獎", p1s: "抽 5 位", p2: "二獎", p2s: "抽 10 位", p3: "參加獎", p3s: "前 100 名",
+  dlLabel: "截止",
+  hint1: "大獎和二獎從所有報名的人裡抽出。第一波 600 追活動也有參加的人，抽獎時多一張籤！",
+  hint2: "單位是翅膀，發放方式依平台當時規定。",
+  s3: "活動規則",
+  r1: "每個鴨答 ID 限報名一次，Threads 和 X 合併計算；每個帳號也只能報名一次",
+  r2: "截圖裡要看得到色戀營業中的聖誕夜小工具",
+  r3: "使用 Huey（鴨答免費模型）產生的內容不算",
+  r4: "X 的推文要公開，鎖帳的話我看不到，會沒辦法審核",
+  r5: "名額 100 名，額滿或 12/22 23:59 截止，先到者為準",
+  r6: "填錯資料或留言被平台刪掉，可以回報名頁修改",
+  r7: "Matcha_ 保留審核與取消資格的權利",
+  s4: "報名表",
+  cid: "鴨答 ID", cidSub: "送翅膀用，請確認拼字正確。在鴨答個人頁上，@ 後面那串就是你的 ID",
+  plat: "參加平台", platSub: "你把截圖發在哪裡？",
+  th_threads: "Threads 帳號", thSub_threads: "要跟留言的Threads帳號一樣，例如 hgv1642",
+  th_x: "X 帳號", thSub_x: "發推文的X帳號，@ 後面那串，例如 Matcha_",
+  url_threads: "Threads 留言連結", urlSub_threads: "點留言的分享按鈕，選「複製連結」後貼上",
+  url_x: "X 推文連結", urlSub_x: "點推文的分享按鈕，選「複製連結」後貼上",
+  say: "想說的話", saySub: "選填，什麼都可以～只有我看得到",
+  agree: "我已了解：每人限報名一次；截圖要有聖誕夜小工具；X 推文要公開；翅膀發放方式依平台當時規定。",
+  go: "送出報名！", sending: "送出中…",
+  editNote: "填錯了或留言被刪掉？用同一台裝置重新送出，就會更新你的報名。換了裝置的話，鴨答 ID 和帳號要跟原本一樣才能修改。",
+  already: "你已經報名過囉！下面是你上次填的資料，要修改的話改完直接送出就好。",
+  editBtn: "修改報名", doneEdit: "已經更新你的報名！",
+  doneH: "報名完成！",
+  doneP: "12/23 前開獎，結果會在 Threads 和鴨答公告。<br>等開獎的時候，可以繼續陪牡丹他們過聖誕夜🎄",
+  closedH: "報名截止囉", closedP: "謝謝大家的參與！12/23 前開獎，敬請期待🎄",
+  fullH: "名額已滿！", fullP: "100 個名額都報滿了，謝謝大家！開獎時間會再公告🎄",
+  e_cid: "請填鴨答 ID", e_cidSp: "ID 裡不能有空白",
+  e_th: "請填帳號", e_thCh: "帳號只會有英文、數字、底線和點",
+  e_url: "請貼上連結", e_urlBad: "看起來不是留言或推文的連結，請用分享按鈕的「複製連結」",
+  e_urlMis: h => "連結裡的帳號是 @" + h + "，跟上面填的帳號不一樣", ok_url: "✓ 連結格式正確",
+  e_urlPlat: p => "這是 " + p + " 的連結，上面的參加平台要選 " + p,
+  e_agree: "請勾選確認事項",
+  d_cid: "這個鴨答 ID 已經報名過了", d_cidTaken: "這個鴨答 ID 已經報名過了。要修改的話，請用原本報名的裝置，或填跟原本一樣的平台和帳號",
+  d_th: "這個帳號已經報名過了", d_url: "這則連結已經被報名過了",
+  d_closed: "報名已經截止囉", d_full: "名額已經滿了",
+  e_fail: "送出失敗，請稍後再試一次", e_net: "連線失敗，請稍後再試一次", e_back: "後端回傳錯誤，請截圖給 Matcha_"
+},
+en: {
+  h1: "XMAS DRAW",
+  intro: "The Christmas Eve event for Open for Romance is live! Type @XMAS in your chat and spend Christmas Eve with Botan, Ren and Mao. Enter with a screenshot of the Christmas widget for a chance at 10,000 Wings!",
+  wave: "Deadline ", end: "Dec 22, 23:59 Taiwan time (UTC+8), or when 100 spots fill up", draw: "Winners drawn by Dec 23, earlier if spots fill up",
+  nNowLb: "Entries so far", nLeftLb: "Spots left",
+  now: n => String(n), left: n => String(n), fullTxt: "FULL",
+  s1: "How to join",
+  st1: "Type @XMAS in your Open for Romance chat and play with the Christmas Eve widget",
+  st2: "Take a screenshot of the widget, like opening the gifts or the letter. See how below",
+  st3: "Threads: comment on the event post with your screenshot. X: make a public post on your own account with your screenshot",
+  st4: "Copy the link to your comment or post and fill in the form at the bottom",
+  postBtn: "Go to the Threads event post ↗",
+  sg: "How to take the screenshot", gnote: "The guide images show the Chinese interface. The buttons are in the same places in every language.",
+  s2: "Prizes",
+  p1: "Grand prize", p1s: "5 winners", p2: "Second prize", p2s: "10 winners", p3: "Participation", p3s: "First 100",
+  dlLabel: "Deadline",
+  hint1: "Grand and second prizes are drawn from all entries. If you joined the 600 Followers event too, you get an extra ticket in the draw!",
+  hint2: "Prizes are in Wings. Delivery follows the platform's rules at that time.",
+  s3: "Rules",
+  r1: "One entry per CaveDuck ID, counting Threads and X together. Each account can only enter once",
+  r2: "Your screenshot must show the Open for Romance Christmas Eve widget",
+  r3: "Content generated with Huey (CaveDuck's free model) doesn't count",
+  r4: "Your X post must be public. If your account is locked, I can't see it and can't review your entry",
+  r5: "100 spots. Entries close when they fill up or at Dec 22, 23:59 Taiwan time, whichever comes first",
+  r6: "If you made a mistake or your comment got removed, you can edit your entry on this page",
+  r7: "Matcha_ reserves the right to review and disqualify entries",
+  s4: "Entry form",
+  cid: "CaveDuck ID", cidSub: "Used to send your Wings, so please double-check the spelling. It's the part after @ on your CaveDuck profile",
+  plat: "Platform", platSub: "Where did you post your screenshot?",
+  th_threads: "Threads username", thSub_threads: "Must match the account you commented with, e.g. hgv1642",
+  th_x: "X username", thSub_x: "The account you posted with, the part after @, e.g. Matcha_",
+  url_threads: "Threads comment link", urlSub_threads: "Tap the share button on your comment, choose Copy link, and paste it here",
+  url_x: "X post link", urlSub_x: "Tap the share button on your post, choose Copy link, and paste it here",
+  say: "Anything to say?", saySub: "Optional. Only I can see this~",
+  agree: "I understand: one entry per person; the screenshot must show the Christmas widget; my X post is public; Wing delivery follows the platform's rules at that time.",
+  go: "Submit!", sending: "Sending…",
+  editNote: "Made a mistake or your comment got removed? Submit again from the same device to update your entry. On a different device, your CaveDuck ID and account must match your original entry.",
+  already: "You've already entered! Your last answers are filled in below. Change what you need and submit again.",
+  editBtn: "Edit my entry", doneEdit: "Your entry has been updated!",
+  doneH: "You're in!",
+  doneP: "Winners will be drawn by Dec 23 and announced on Threads and CaveDuck.<br>Until then, keep spending Christmas Eve with Botan and the others🎄",
+  closedH: "Entries are closed", closedP: "Thanks for joining! Winners will be drawn by Dec 23🎄",
+  fullH: "All spots are taken!", fullP: "All 100 spots are filled. Thank you! The draw date will be announced soon🎄",
+  e_cid: "Please enter your CaveDuck ID", e_cidSp: "Your ID can't contain spaces",
+  e_th: "Please enter your username", e_thCh: "Usernames only use letters, numbers, underscores and periods",
+  e_url: "Please paste your link", e_urlBad: "That doesn't look like a comment or post link. Use Copy link from the share button",
+  e_urlMis: h => "This link belongs to @" + h + ", which doesn't match the username above", ok_url: "✓ Link looks good",
+  e_urlPlat: p => "This is a " + p + " link. Please choose " + p + " as your platform above",
+  e_agree: "Please tick the confirmation box",
+  d_cid: "This CaveDuck ID has already entered", d_cidTaken: "This CaveDuck ID has already entered. To edit, use the device you entered with, or fill in the same platform and account as before",
+  d_th: "This account has already entered", d_url: "This link has already been entered",
+  d_closed: "Entries are closed", d_full: "All spots are taken",
+  e_fail: "Couldn't submit. Please try again later", e_net: "Connection failed. Please try again later", e_back: "Server error. Please screenshot this and send it to Matcha_"
+},
+ko: {
+  h1: "크리스마스 추첨",
+  intro: "연애 영업 중 크리스마스 이브 이벤트가 시작됐어요! 대화창에 @XMAS를 입력하고 보탄, 렌, 마오와 함께 크리스마스 이브를 보내 보세요. 크리스마스 위젯 화면을 캡처해서 신청하면 날개 10,000개 추첨에 참여할 수 있어요!",
+  wave: "마감 ", end: "12/22(화) 23:59 대만 시간 (한국 시간 12/23 00:59), 또는 100명 마감 시", draw: "12/23까지 추첨, 일찍 마감되면 더 빨리 추첨",
+  nNowLb: "현재 신청", nLeftLb: "남은 자리",
+  now: n => n + "명", left: n => n + "자리", fullTxt: "마감",
+  s1: "참여 방법",
+  st1: "연애 영업 중 대화창에 @XMAS를 입력하고 크리스마스 이브 위젯을 켜서 즐겨 주세요",
+  st2: "위젯 화면을 캡처해 주세요. 선물 열기나 편지 열기 장면 모두 괜찮아요. 캡처 방법은 아래를 봐 주세요",
+  st3: "Threads: 이벤트 게시물에 캡처를 첨부해 댓글을 남겨 주세요. X: 본인 계정으로 캡처를 첨부한 공개 게시물을 올려 주세요",
+  st4: "댓글이나 게시물 링크를 복사해서 맨 아래 신청서를 작성해 주세요",
+  postBtn: "Threads 이벤트 게시물로 가기 ↗",
+  sg: "캡처하는 방법", gnote: "안내 이미지는 중국어 화면이에요. 다른 언어에서도 버튼 위치는 같아요.",
+  s2: "상품",
+  p1: "1등", p1s: "5명 추첨", p2: "2등", p2s: "10명 추첨", p3: "참가상", p3s: "선착순 100명",
+  dlLabel: "마감",
+  hint1: "1등과 2등은 전체 신청자 중에서 추첨해요. 600 팔로워 이벤트에도 참여했다면 추첨권을 하나 더 드려요!",
+  hint2: "단위는 날개이고, 지급 방식은 당시 플랫폼 규정을 따라요.",
+  s3: "이벤트 규칙",
+  r1: "케이브덕 ID마다 한 번만 신청할 수 있어요. Threads와 X는 합쳐서 계산하고, 계정마다 한 번만 신청할 수 있어요",
+  r2: "캡처에 연애 영업 중 크리스마스 이브 위젯이 보여야 해요",
+  r3: "Huey(케이브덕 무료 모델)로 만든 내용은 인정되지 않아요",
+  r4: "X 게시물은 공개여야 해요. 비공개 계정이면 확인할 수 없어서 심사가 어려워요",
+  r5: "100명 선착순이에요. 자리가 다 차거나 12/22 23:59(대만 시간)가 되면 마감돼요",
+  r6: "정보를 잘못 적었거나 댓글이 삭제됐다면 신청 페이지에서 수정할 수 있어요",
+  r7: "Matcha_는 심사 및 자격 취소 권한을 가져요",
+  s4: "신청서",
+  cid: "케이브덕 ID", cidSub: "날개를 보낼 때 쓰니 철자를 꼭 확인해 주세요. 케이브덕 프로필에서 @ 뒤에 있는 부분이 ID예요",
+  plat: "참여 플랫폼", platSub: "캡처를 어디에 올렸나요?",
+  th_threads: "Threads 계정", thSub_threads: "댓글을 단 Threads 계정과 같아야 해요. 예: hgv1642",
+  th_x: "X 계정", thSub_x: "게시물을 올린 X 계정, @ 뒤 부분. 예: Matcha_",
+  url_threads: "Threads 댓글 링크", urlSub_threads: "댓글의 공유 버튼에서 '링크 복사'를 눌러 붙여 넣어 주세요",
+  url_x: "X 게시물 링크", urlSub_x: "게시물의 공유 버튼에서 '링크 복사'를 눌러 붙여 넣어 주세요",
+  say: "하고 싶은 말", saySub: "선택 사항이에요. 저만 볼 수 있어요~",
+  agree: "확인했어요: 한 사람당 한 번만 신청할 수 있고, 캡처에 크리스마스 위젯이 보여야 하며, X 게시물은 공개이고, 날개 지급 방식은 당시 플랫폼 규정을 따라요.",
+  go: "신청하기!", sending: "보내는 중…",
+  editNote: "잘못 적었거나 댓글이 삭제됐나요? 같은 기기에서 다시 신청하면 신청 내용이 업데이트돼요. 다른 기기에서는 케이브덕 ID와 계정이 원래와 같아야 수정할 수 있어요.",
+  already: "이미 신청했어요! 지난번에 적은 내용이 아래에 들어 있으니, 고칠 부분만 바꾸고 다시 신청해 주세요.",
+  editBtn: "신청 수정하기", doneEdit: "신청 내용이 업데이트됐어요!",
+  doneH: "신청 완료!",
+  doneP: "12/23까지 추첨하고, 결과는 Threads와 케이브덕에 공지할게요.<br>그동안 보탄 일행과 크리스마스 이브를 계속 즐겨 주세요🎄",
+  closedH: "신청이 마감되었어요", closedP: "참여해 주셔서 고마워요! 12/23까지 추첨할게요🎄",
+  fullH: "자리가 모두 찼어요!", fullP: "100자리가 모두 찼어요. 고마워요! 추첨 일정은 따로 공지할게요🎄",
+  e_cid: "케이브덕 ID를 입력해 주세요", e_cidSp: "ID에는 공백이 들어갈 수 없어요",
+  e_th: "계정을 입력해 주세요", e_thCh: "계정은 영문, 숫자, 밑줄, 마침표만 쓸 수 있어요",
+  e_url: "링크를 붙여 넣어 주세요", e_urlBad: "댓글이나 게시물 링크가 아닌 것 같아요. 공유 버튼의 '링크 복사'를 이용해 주세요",
+  e_urlMis: h => "링크의 계정은 @" + h + "인데, 위에 적은 계정과 달라요", ok_url: "✓ 링크 형식이 맞아요",
+  e_urlPlat: p => p + " 링크예요. 위에서 참여 플랫폼을 " + p + "(으)로 선택해 주세요",
+  e_agree: "확인 사항에 체크해 주세요",
+  d_cid: "이미 신청한 케이브덕 ID예요", d_cidTaken: "이미 신청한 케이브덕 ID예요. 수정하려면 원래 신청한 기기를 쓰거나, 원래와 같은 플랫폼과 계정을 적어 주세요",
+  d_th: "이미 신청한 계정이에요", d_url: "이미 신청된 링크예요",
+  d_closed: "신청이 마감되었어요", d_full: "자리가 모두 찼어요",
+  e_fail: "신청에 실패했어요. 잠시 후 다시 시도해 주세요", e_net: "연결에 실패했어요. 잠시 후 다시 시도해 주세요", e_back: "서버 오류가 발생했어요. 화면을 캡처해서 Matcha_에게 보내 주세요"
+},
+ja: {
+  h1: "聖夜の抽選会",
+  intro: "色恋営業中のクリスマスイブイベントが始まりました！会話で @XMAS と入力して、牡丹・蓮・真央と一緒にクリスマスイブを過ごしてね。クリスマスウィジェットの画面をスクショして応募すると、翼1万の抽選に参加できます！",
+  wave: "締切 ", end: "12/22(火) 台湾時間 23:59(日本時間 12/23 0:59)、または100名に達した時点", draw: "12/23までに抽選、早く埋まれば早めに抽選",
+  nNowLb: "現在の応募数", nLeftLb: "残り枠",
+  now: n => n + "人", left: n => n + "枠", fullTxt: "満員",
+  s1: "参加方法",
+  st1: "色恋営業中の会話で @XMAS と入力して、クリスマスイブのウィジェットで遊んでね",
+  st2: "ウィジェットの画面をスクショしてね。プレゼントを開けるところでも手紙でもOK。撮り方は下を見てね",
+  st3: "Threads：イベント投稿にスクショ付きでコメント。X：自分のアカウントでスクショ付きの公開ポストを投稿",
+  st4: "コメントかポストのリンクをコピーして、いちばん下の応募フォームに記入してね",
+  postBtn: "Threadsのイベント投稿へ ↗",
+  sg: "スクショの撮り方", gnote: "説明画像は中国語の画面です。ほかの言語でもボタンの位置は同じです。",
+  s2: "賞品",
+  p1: "特賞", p1s: "5名抽選", p2: "二等賞", p2s: "10名抽選", p3: "参加賞", p3s: "先着100名",
+  dlLabel: "締切",
+  hint1: "特賞と二等賞は応募者全員から抽選します。600フォロー記念イベントにも参加した人は、抽選券がもう1枚もらえます！",
+  hint2: "単位は翼です。配布方法はその時点のプラットフォームの規定に従います。",
+  s3: "ルール",
+  r1: "CaveDuck IDごとに1回まで。ThreadsとXは合わせて数え、アカウントごとにも1回までです",
+  r2: "スクショに色恋営業中のクリスマスイブウィジェットが写っていること",
+  r3: "Huey(CaveDuckの無料モデル)で生成した内容は対象外です",
+  r4: "Xのポストは公開にしてね。鍵アカだと見られないので審査できません",
+  r5: "先着100名。枠が埋まるか、台湾時間12/22 23:59で締め切ります",
+  r6: "入力ミスやコメントが消されたときは、応募ページで修正できます",
+  r7: "Matcha_は審査と資格取り消しの権利を持ちます",
+  s4: "応募フォーム",
+  cid: "CaveDuck ID", cidSub: "翼を送るのに使うので、スペルをよく確認してね。CaveDuckのプロフィールで @ の後ろの部分がIDです",
+  plat: "参加プラットフォーム", platSub: "スクショをどこに投稿しましたか？",
+  th_threads: "Threadsアカウント", thSub_threads: "コメントしたThreadsアカウントと同じにしてね。例：hgv1642",
+  th_x: "Xアカウント", thSub_x: "ポストしたXアカウント、@の後ろの部分。例：Matcha_",
+  url_threads: "Threadsコメントのリンク", urlSub_threads: "コメントの共有ボタンから「リンクをコピー」を選んで貼り付けてね",
+  url_x: "Xポストのリンク", urlSub_x: "ポストの共有ボタンから「リンクをコピー」を選んで貼り付けてね",
+  say: "ひとこと", saySub: "任意です。私だけが見られます～",
+  agree: "確認しました：1人1回まで、スクショにクリスマスウィジェットが写っていること、Xのポストは公開、翼の配布方法はその時点のプラットフォームの規定に従います。",
+  go: "応募する！", sending: "送信中…",
+  editNote: "入力ミスやコメントが消されたときは、同じ端末からもう一度送信すると応募内容が更新されます。別の端末からは、CaveDuck IDとアカウントが元の応募と同じなら修正できます。",
+  already: "応募済みです！前回の内容が下に入っているので、直したいところだけ変えてもう一度送信してね。",
+  editBtn: "応募を修正する", doneEdit: "応募内容を更新しました！",
+  doneH: "応募完了！",
+  doneP: "12/23までに抽選して、結果はThreadsとCaveDuckで発表します。<br>それまで、牡丹たちとのクリスマスイブを楽しんでね🎄",
+  closedH: "受付は終了しました", closedP: "参加ありがとう！12/23までに抽選します🎄",
+  fullH: "満員になりました！", fullP: "100枠すべて埋まりました。ありがとう！抽選日はあらためてお知らせします🎄",
+  e_cid: "CaveDuck IDを入力してね", e_cidSp: "IDにスペースは入れられません",
+  e_th: "アカウントを入力してね", e_thCh: "アカウントは英数字・アンダーバー・ピリオドのみです",
+  e_url: "リンクを貼り付けてね", e_urlBad: "コメントかポストのリンクではないようです。共有ボタンの「リンクをコピー」を使ってね",
+  e_urlMis: h => "リンクのアカウントは @" + h + " で、上に入力したアカウントと違います", ok_url: "✓ リンクの形式はOK",
+  e_urlPlat: p => p + "のリンクです。上の参加プラットフォームで" + p + "を選んでね",
+  e_agree: "確認事項にチェックしてね",
+  d_cid: "このCaveDuck IDはすでに応募済みです", d_cidTaken: "このCaveDuck IDはすでに応募済みです。修正するには、応募したときの端末を使うか、元と同じプラットフォームとアカウントを入力してね",
+  d_th: "このアカウントはすでに応募済みです", d_url: "このリンクはすでに応募済みです",
+  d_closed: "受付は終了しました", d_full: "満員になりました",
+  e_fail: "送信できませんでした。少し時間をおいてもう一度試してね", e_net: "接続できませんでした。少し時間をおいてもう一度試してね", e_back: "サーバーでエラーが出ました。画面をスクショしてMatcha_に送ってね"
+},
+es: {
+  h1: "¡SORTEO NAVIDEÑO!",
+  intro: "¡Ya empezó el evento de Nochebuena de Abierto al romance! Escribe @XMAS en tu chat y pasa la Nochebuena con Botan, Ren y Mao. ¡Participa con una captura del widget navideño y gana hasta 10,000 Alas!",
+  wave: "Cierre ", end: "22 de dic., 23:59 hora de Taiwán (UTC+8), o cuando se llenen los 100 lugares", draw: "Sorteo antes del 23 de dic., antes si se llenan los lugares",
+  nNowLb: "Participantes", nLeftLb: "Lugares restantes",
+  now: n => String(n), left: n => String(n), fullTxt: "LLENO",
+  s1: "Cómo participar",
+  st1: "Escribe @XMAS en tu chat de Abierto al romance y juega con el widget de Nochebuena",
+  st2: "Haz una captura del widget, por ejemplo abriendo los regalos o la carta. Mira abajo cómo hacerla",
+  st3: "Threads: comenta en la publicación del evento con tu captura. X: haz una publicación pública en tu propia cuenta con tu captura",
+  st4: "Copia el enlace de tu comentario o publicación y llena el formulario de abajo",
+  postBtn: "Ir a la publicación del evento en Threads ↗",
+  sg: "Cómo hacer la captura", gnote: "Las imágenes muestran la interfaz en chino. Los botones están en el mismo lugar en todos los idiomas.",
+  s2: "Premios",
+  p1: "Gran premio", p1s: "5 ganadores", p2: "Segundo premio", p2s: "10 ganadores", p3: "Participación", p3s: "Primeros 100",
+  dlLabel: "Cierre",
+  hint1: "El gran premio y el segundo premio se sortean entre todos los participantes. ¡Si también participaste en el evento de 600 seguidores, tienes un boleto extra!",
+  hint2: "Los premios son en Alas. La entrega sigue las reglas de la plataforma en ese momento.",
+  s3: "Reglas",
+  r1: "Una participación por ID de CaveDuck, contando Threads y X juntos. Cada cuenta solo puede participar una vez",
+  r2: "Tu captura debe mostrar el widget de Nochebuena de Abierto al romance",
+  r3: "No cuenta el contenido generado con Huey (el modelo gratuito de CaveDuck)",
+  r4: "Tu publicación en X debe ser pública. Si tu cuenta es privada no la puedo ver ni revisar",
+  r5: "100 lugares. Se cierra al llenarse o el 22 de dic. a las 23:59 hora de Taiwán, lo que pase primero",
+  r6: "Si te equivocaste o borraron tu comentario, puedes editar tu participación en esta página",
+  r7: "Matcha_ se reserva el derecho de revisar y descalificar participaciones",
+  s4: "Formulario",
+  cid: "ID de CaveDuck", cidSub: "Se usa para enviarte las Alas, revisa que esté bien escrito. Es lo que aparece después de @ en tu perfil de CaveDuck",
+  plat: "Plataforma", platSub: "¿Dónde publicaste tu captura?",
+  th_threads: "Usuario de Threads", thSub_threads: "Debe ser la misma cuenta con la que comentaste, p. ej. hgv1642",
+  th_x: "Usuario de X", thSub_x: "La cuenta con la que publicaste, lo que va después de @, p. ej. Matcha_",
+  url_threads: "Enlace del comentario en Threads", urlSub_threads: "Toca el botón de compartir de tu comentario, elige Copiar enlace y pégalo aquí",
+  url_x: "Enlace de tu publicación en X", urlSub_x: "Toca el botón de compartir de tu publicación, elige Copiar enlace y pégalo aquí",
+  say: "¿Algo que decir?", saySub: "Opcional. Solo yo lo puedo ver~",
+  agree: "Entiendo: una participación por persona; la captura debe mostrar el widget navideño; mi publicación en X es pública; la entrega de Alas sigue las reglas de la plataforma en ese momento.",
+  go: "¡Enviar!", sending: "Enviando…",
+  editNote: "¿Te equivocaste o borraron tu comentario? Envía de nuevo desde el mismo dispositivo para actualizar tu participación. Desde otro dispositivo, tu ID de CaveDuck y tu cuenta deben coincidir con los originales.",
+  already: "¡Ya participaste! Abajo están tus datos anteriores. Cambia lo que necesites y envía de nuevo.",
+  editBtn: "Editar mi participación", doneEdit: "¡Tu participación se actualizó!",
+  doneH: "¡Listo!",
+  doneP: "El sorteo será antes del 23 de dic. y se anunciará en Threads y CaveDuck.<br>Mientras tanto, sigue disfrutando la Nochebuena con Botan y los demás🎄",
+  closedH: "Las inscripciones cerraron", closedP: "¡Gracias por participar! El sorteo será antes del 23 de dic.🎄",
+  fullH: "¡Ya no hay lugares!", fullP: "Se llenaron los 100 lugares. ¡Gracias! Pronto anunciaré la fecha del sorteo🎄",
+  e_cid: "Escribe tu ID de CaveDuck", e_cidSp: "El ID no puede tener espacios",
+  e_th: "Escribe tu usuario", e_thCh: "El usuario solo puede tener letras, números, guion bajo y punto",
+  e_url: "Pega tu enlace", e_urlBad: "Eso no parece un enlace de comentario o publicación. Usa Copiar enlace en el botón de compartir",
+  e_urlMis: h => "El enlace es de @" + h + " y no coincide con el usuario que escribiste", ok_url: "✓ Formato de enlace correcto",
+  e_urlPlat: p => "Este es un enlace de " + p + ". Elige " + p + " como plataforma arriba",
+  e_agree: "Marca la casilla de confirmación",
+  d_cid: "Este ID de CaveDuck ya participó", d_cidTaken: "Este ID de CaveDuck ya participó. Para editar, usa el dispositivo con el que participaste o escribe la misma plataforma y cuenta que antes",
+  d_th: "Esta cuenta ya participó", d_url: "Este enlace ya fue registrado",
+  d_closed: "Las inscripciones cerraron", d_full: "Ya no hay lugares",
+  e_fail: "No se pudo enviar. Inténtalo de nuevo más tarde", e_net: "Error de conexión. Inténtalo de nuevo más tarde", e_back: "Error del servidor. Toma una captura y envíasela a Matcha_"
+}
+};
+
+const $ = id => document.getElementById(id);
+
+let L = "zh";
+try { L = localStorage.getItem("xmas_lang") || ""; } catch (e) {}
+if (!T[L]) {
+  const nav = (navigator.language || "zh").toLowerCase();
+  L = nav.startsWith("ko") ? "ko" : nav.startsWith("ja") ? "ja" : nav.startsWith("es") ? "es" : nav.startsWith("zh") ? "zh" : "en";
+}
+const t = k => T[L][k];
+let lastCount = null, closedWhy = "";
+
+function showClosed(why) {
+  closedWhy = why;
+  $("form").style.display = "none";
+  $("done").style.display = "none";
+  $("closed").style.display = "block";
+  $("closedH").textContent = t(why === "full" ? "fullH" : "closedH");
+  $("closedP").textContent = t(why === "full" ? "fullP" : "closedP");
+}
+
+function applyLang(l) {
+  L = l;
+  try { localStorage.setItem("xmas_lang", l); } catch (e) {}
+  document.documentElement.lang = { zh: "zh-Hant", en: "en", ko: "ko", ja: "ja", es: "es" }[l];
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const v = t(el.dataset.t);
+    if (typeof v === "string") el.innerHTML = v;
+  });
+  $("dl").textContent = t("wave") + t("end");
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  if (lastCount !== null) showSeats(lastCount);
+  if (closedWhy) showClosed(closedWhy);
+  document.querySelectorAll(".msg").forEach(m => { m.textContent = ""; });
+  document.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+  updPlat();
+}
+document.querySelectorAll("#langs button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.l)));
+
+if (CONFIG.THREADS_POST) { $("postBtn").href = CONFIG.THREADS_POST; $("postBtn").hidden = false; }
+
+let vid = "";
+try {
+  vid = localStorage.getItem("xmas_vid") || "";
+  if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("xmas_vid", vid); }
+} catch (e) {}
+
+function showSeats(count) {
+  lastCount = count;
+  const left = Math.max(CONFIG.CAP - count, 0);
+  $("nNow").textContent = t("now")(count);
+  $("nLeft").textContent = left > 0 ? t("left")(left) : t("fullTxt");
+}
+
+const normHandle = s => s.trim().replace(/^@+/, "").toLowerCase();
+const URL_RE = /^https?:\/\/(?:www\.)?threads\.(?:net|com)\/@([A-Za-z0-9._]+)\/post\/([A-Za-z0-9_-]+)/i;
+const SHARE_RE = /^https?:\/\/(?:www\.)?threads\.(?:net|com)\/share\/([A-Za-z0-9_-]+)/i;
+const X_RE = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status(?:es)?\/(\d+)/i;
+const plat = () => document.querySelector('input[name="plat"]:checked').value;
+
+function updPlat() {
+  const p = plat();
+  $("thLb").textContent = t("th_" + p);
+  $("thSub").textContent = t("thSub_" + p);
+  $("urlLb").textContent = t("url_" + p);
+  $("urlSub").textContent = t("urlSub_" + p);
+  $("th").placeholder = p === "x" ? "Matcha_" : "hgv1642";
+  $("url").placeholder = p === "x" ? "https://x.com/.../status/..." : "https://www.threads.com/share/...";
+  if ($("url").value.trim()) checkUrl();
+}
+document.querySelectorAll('input[name="plat"]').forEach(r => r.addEventListener("change", updPlat));
+
+function setMsg(id, text, ok) {
+  const m = $("m-" + id);
+  m.textContent = text || "";
+  m.className = "msg" + (ok ? " ok-msg" : "");
+  const input = $(id);
+  if (input) input.classList.toggle("bad", !!text && !ok);
+}
+
+function checkUrl() {
+  const u = $("url").value.trim();
+  if (!u) { setMsg("url", ""); return null; }
+  const p = plat();
+  const th = normHandle($("th").value);
+  const sh = u.match(SHARE_RE), tm = u.match(URL_RE), xm = u.match(X_RE);
+  if (p === "threads") {
+    if (xm) { setMsg("url", t("e_urlPlat")("X")); return false; }
+    if (sh) { setMsg("url", t("ok_url"), true); return { key: "share:" + sh[1], url: "https://www.threads.com/share/" + sh[1] }; }
+    if (!tm) { setMsg("url", t("e_urlBad")); return false; }
+    if (th && tm[1].toLowerCase() !== th) { setMsg("url", t("e_urlMis")(tm[1])); return false; }
+    setMsg("url", t("ok_url"), true);
+    return { key: tm[2], url: "https://www.threads.com/@" + tm[1] + "/post/" + tm[2] };
+  }
+  if (sh || tm) { setMsg("url", t("e_urlPlat")("Threads")); return false; }
+  if (!xm) { setMsg("url", t("e_urlBad")); return false; }
+  if (th && xm[1].toLowerCase() !== th) { setMsg("url", t("e_urlMis")(xm[1])); return false; }
+  setMsg("url", t("ok_url"), true);
+  return { key: "x:" + xm[2], url: "https://x.com/" + xm[1] + "/status/" + xm[2] };
+}
+$("url").addEventListener("input", checkUrl);
+$("th").addEventListener("input", () => { if ($("url").value.trim()) checkUrl(); });
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem("xmas_data") || "null"); } catch (e) {}
+function fillSaved() {
+  if (!saved) return;
+  $("cid").value = saved.cid || "";
+  const r = document.querySelector('input[name="plat"][value="' + (saved.plat || "threads") + '"]');
+  if (r) r.checked = true;
+  $("th").value = saved.th || "";
+  $("url").value = saved.url || "";
+  $("say").value = saved.say || "";
+  $("already").style.display = "block";
+}
+fillSaved();
+
+applyLang(L);
+
+const pastDeadline = CONFIG.DEADLINE && Date.now() > new Date(CONFIG.DEADLINE).getTime();
+if (pastDeadline) showClosed("time");
+
+if (CONFIG.API.startsWith("http")) {
+  fetch(CONFIG.API).then(r => r.json()).then(d => {
+    if (!d || typeof d.count !== "number") return;
+    showSeats(d.count);
+    // 名額滿了，而且這台裝置沒報名過，就顯示額滿
+    if (!pastDeadline && d.count >= CONFIG.CAP && !saved) showClosed("full");
+  }).catch(() => {});
+}
+
+$("editBtn").addEventListener("click", () => {
+  $("done").style.display = "none";
+  $("form").style.display = "block";
+  fillSaved();
+  window.scrollTo({ top: $("formSec").offsetTop - 20, behavior: "smooth" });
+});
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  let ok = true;
+
+  const cid = $("cid").value.trim().replace(/^@+/, "");
+  if (!cid) { setMsg("cid", t("e_cid")); ok = false; }
+  else if (/\s/.test(cid)) { setMsg("cid", t("e_cidSp")); ok = false; }
+  else setMsg("cid", "");
+
+  const th = normHandle($("th").value);
+  if (!th) { setMsg("th", t("e_th")); ok = false; }
+  else if (!/^[a-z0-9._]+$/.test(th)) { setMsg("th", t("e_thCh")); ok = false; }
+  else setMsg("th", "");
+
+  let m = null;
+  if (!$("url").value.trim()) { setMsg("url", t("e_url")); ok = false; }
+  else { m = checkUrl(); if (!m) ok = false; }
+
+  if (!$("agree").checked) { $("m-agree").textContent = t("e_agree"); ok = false; }
+  else $("m-agree").textContent = "";
+
+  if (!ok) {
+    const first = document.querySelector(".bad, #agree:not(:checked)");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const p = plat();
+  const payload = { cid, plat: p, th, url: m.url, post: m.key, say: $("say").value.trim(), vid, lang: L };
+
+  $("go").disabled = true;
+  $("go").textContent = t("sending");
+  $("m-go").textContent = "";
+
+  try {
+    const r = await fetch(CONFIG.API, { method: "POST", body: JSON.stringify(payload) });
+    const txt = await r.text();
+    let d;
+    try { d = JSON.parse(txt); }
+    catch (x) { $("m-go").textContent = t("e_back"); console.log(txt.slice(0, 500)); throw "shown"; }
+    if (d.ok) {
+      saved = { cid, plat: p, th, url: $("url").value.trim(), say: $("say").value.trim() };
+      try { localStorage.setItem("xmas_data", JSON.stringify(saved)); } catch (x) {}
+      if (typeof d.count === "number") showSeats(d.count);
+      $("doneH").innerHTML = d.edited ? t("doneEdit") : t("doneH");
+      $("form").style.display = "none";
+      $("done").style.display = "block";
+      window.scrollTo({ top: $("done").offsetTop - 20, behavior: "smooth" });
+      $("go").disabled = false;
+      $("go").textContent = t("go");
+      return;
+    }
+    if (d.err === "full") { showClosed("full"); return; }
+    const why = {
+      cid: ["cid", "d_cid"], cidTaken: ["cid", "d_cidTaken"], th: ["th", "d_th"], url: ["url", "d_url"], closed: ["go", "d_closed"]
+    }[d.dup || d.err];
+    if (why) setMsg(why[0], t(why[1])); else $("m-go").textContent = t("e_fail");
+  } catch (err) {
+    if (err !== "shown") $("m-go").textContent = t("e_net");
+  }
+  $("go").disabled = false;
+  $("go").textContent = t("go");
+});
+</script>
+</body>
+</html>
