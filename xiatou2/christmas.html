@@ -27,10 +27,12 @@ a{color:inherit}
 
 /* 開頭 */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:min(80vh,780px);min-height:460px}
-.trio figure{position:relative;margin:0;overflow:hidden}
+.trio{display:flex;height:min(80vh,780px);min-height:460px}
+.trio figure{position:relative;flex:1 1 0;margin:0 -3%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.trio figure:first-child{margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
+.trio figure:last-child{margin-right:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
 .trio img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.trio figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.92) 92%)}
+.trio figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.92) 85%,#000 100%)}
 .trio .tag{position:absolute;left:0;right:0;bottom:150px;z-index:2;text-align:center;font-family:'Noto Serif JP',serif;font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:.1em;line-height:1.2}
 .trio .tag small{display:block;margin-top:6px;font-family:'Noto Serif TC',serif;font-weight:600;font-size:14px;letter-spacing:.08em;color:rgba(246,238,223,.82)}
 .tb .tag{color:var(--gold)}.tr .tag{color:var(--blue)}.tm .tag{color:var(--pink)}
@@ -49,12 +51,12 @@ a{color:inherit}
 .pv{max-width:980px;margin:0 auto;padding:56px 20px 8px;display:flex;flex-direction:column;align-items:center}
 .pv h2{margin:0 0 4px;font-size:30px;color:var(--gold);letter-spacing:.04em}
 .pv p{margin:0 0 20px;color:var(--muted);font-size:15px}
-.pv video{width:min(360px,86vw);border-radius:18px;border:1px solid rgba(232,198,108,.35);box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(216,38,69,.18);background:#000}
+.pv video{width:min(360px,86vw);border-radius:18px;box-shadow:0 0 40px 14px rgba(0,0,0,.9),0 0 70px rgba(216,38,69,.2);background:#000}
 
 /* 一區一張底圖，內容往上蓋 */
 section.room{position:relative;margin-top:56px}
 .p-bg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
-.p-bg img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.p-bg img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
 .p-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 36%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.06) 82%)}
 .p-body{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
 .p-head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;max-width:1180px;margin:0 auto;padding:0 6vw 14vh}
@@ -105,9 +107,9 @@ section.room{position:relative;margin-top:56px}
 .night h2{margin:0;font-size:clamp(40px,6vw,64px);color:var(--gold);text-shadow:0 0 30px rgba(232,198,108,.4)}
 .night .sub{margin:6px 0 34px;color:var(--muted);font-size:15px;letter-spacing:.1em}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.gal figure{margin:0;border-radius:14px;overflow:hidden;background:#0d0508;border:1px solid var(--line)}
-.gal img{width:100%;aspect-ratio:832 / 1216;object-fit:cover}
-.gal figcaption{padding:14px 14px 18px;text-align:left}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:832 / 1216;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 88%,transparent 100%);mask-composite:intersect}
+.gal figcaption{padding:0 14px 18px;margin-top:-10px;text-align:center}
 .gal .who{display:block;font-family:'Noto Serif JP',serif;font-weight:700;font-size:15px;letter-spacing:.08em}
 .gal .q{display:block;margin-top:4px;font-size:15px;line-height:1.7}
 .gal .jp{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-family:'Noto Serif JP',serif}
@@ -128,7 +130,7 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
   .trio .tag small{font-size:12px;letter-spacing:0}
   .hero-text{margin-top:-60px;padding-bottom:44px}
   .chips{padding-top:28px}
-  .p-bg img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:60% 18%}
+  .p-bg img{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);object-position:60% 18%}
   .p-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
   .p-head{padding:0 20px 10vh}
   .p-head h2{font-size:64px}
@@ -162,7 +164,7 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
   <div class="hero-text">
     <h1>聖誕夜</h1>
     <p class="sub en">Christmas Eve · Suite 4501</p>
-    <p class="lede">十二月二十四日，牡丹包下了飯店四十五樓的總統套房。四個人的聖誕夜，從晚上八點開始，直到午夜的煙火升起。</p>
+    <p class="lede">十二月二十四日，牡丹包下飯店四十五樓的總統套房。晚上八點開始，四個人一起過聖誕夜，一路玩到午夜放煙火。</p>
   </div>
 </header>
 
@@ -177,7 +179,7 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
 
   <section class="pv" id="pv" aria-labelledby="t-pv">
     <h2 id="t-pv" class="en">Merry Christmas</h2>
-    <p>開聲音看，三個人各有一句話要對妳說。</p>
+    <p>記得開聲音，三個人各有一句話想對妳說。</p>
     <video src="xmas_pv.mp4" poster="xmas_pv.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
   </section>
 
@@ -192,25 +194,24 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
       <div class="p-story">
         <article class="ch">
           <h3>四個人的聖誕夜</h3>
-          <p>十二月二十四日，Club MIRAGE 的燈牌照常亮起，店裡的頭牌與第二名卻雙雙排了休。原來牡丹早已包下飯店四十五樓的總統套房，打算讓今年的聖誕夜只屬於四個人，也就是他自己、蓮、真央，以及妳。</p>
-          <p>晚上八點，房卡刷開 Suite 4501 的大門。落地窗外是整片東京夜景，客廳中央立著一棵比人還高的聖誕樹，樹下擺著四份交換禮物，吧台的冰桶裡早已鎮著香檳。牡丹側身讓出路來，笑著說今晚不算營業，那張嘴卻依然下頭；蓮安靜地跟在一旁，真央則是全場最興奮的那一個。</p>
+          <p>十二月二十四日，Club MIRAGE 照常營業，店裡的頭牌和第二名卻都排了休。原來牡丹早就包下飯店四十五樓的總統套房，今年的聖誕夜，他只打算跟蓮、真央，還有妳一起過。</p>
+          <p>晚上八點，房卡刷開 Suite 4501 的門。落地窗外是整片東京夜景，客廳中間立著一棵比人還高的聖誕樹，樹下放著四份交換禮物，吧台的冰桶裡已經冰好了香檳。牡丹側身讓妳先進門，笑著說今晚不算營業，嘴上卻還是一樣下頭。蓮安靜地跟在旁邊，最興奮的是真央。</p>
         </article>
         <article class="ch">
           <h3>今晚的流程</h3>
           <ol class="flow">
-            <li data-t="20:00"><b>派對開始</b><span>吧台特調與開香檳隨時都能玩。每一回合，時間往前推十五到二十分鐘。</span></li>
+            <li data-t="20:00"><b>派對開始</b><span>吧台特調和開香檳隨時都能玩。每過一回合，時間往前走十五到二十分鐘。</span></li>
             <li data-t="22:00"><b>交換禮物</b><span>聖誕樹下的四份禮物開放拆封，一回合拆一份。</span></li>
-            <li data-t="23:30"><b>最後催促</b><span>若禮物還沒拆完，牡丹會催大家把剩下的一起拆開。</span></li>
-            <li data-t="24:00"><b>煙火</b><span>四個人擠在落地窗前倒數，鐘響時窗外升起煙火。</span></li>
+            <li data-t="23:30"><b>最後催促</b><span>禮物還沒拆完的話，牡丹會催大家把剩下的一次拆掉。</span></li>
+            <li data-t="24:00"><b>煙火</b><span>四個人擠在落地窗前倒數，鐘一響，窗外就放起煙火。</span></li>
           </ol>
         </article>
         <article class="ch bare">
           <div class="cmd">
             <p class="lab">在色戀營業中的對話裡輸入</p>
             <div class="row"><code><i>@XMAS</i></code><button type="button" data-copy="@XMAS">複製</button></div>
-            <!-- TODO 換成聖誕小工具的鴨答分享網址 -->
-            <a class="wid" href="#">聖誕夜小工具</a>
-            <p class="tip">劇情會接著妳們原本的進度，順勢跳到聖誕夜當天。</p>
+            <a class="wid" href="https://caveduck.io/zh-hant/widgets/share/75c81fe4-cbcc-4f60-9280-285e6a7727a5">聖誕夜小工具</a>
+            <p class="tip">劇情會接著妳們原本的進度，自然地跳到聖誕夜當天。</p>
           </div>
         </article>
       </div>
@@ -228,22 +229,22 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
       <div class="p-story">
         <article class="ch">
           <h3>小工具上有什麼</h3>
-          <p>狀態欄會隨著劇情變化，點開摺起來的格子就能看到內容。想做什麼，直接在對話裡打字告訴他們就好。</p>
+          <p>狀態欄會跟著劇情變化，摺起來的格子點開就能看。想做什麼，直接在對話裡打字跟他們說就好。</p>
           <ul class="parts">
-            <li><b>懷錶與時間軸<span class="en">The Clock</span></b><span>窗外的懷錶就是今晚的時鐘，指針從八點走向十二點。下方的時間軸會依序亮起派對、交換禮物與煙火。</span></li>
-            <li><b>吧台特調<span class="en">The Bar</span></b><span>依牡丹的威士忌、蓮的可爾必思、真央的草莓酒、妳的香檳的順序上吧台，四杯疊成一杯分層的高球。四層疊滿，杯口會長出櫻桃與薄荷葉，今晚調過的酒名也會記在酒單上。</span><span class="when">隨時都能玩</span></li>
-            <li><b>瓶塞輪盤<span class="en">Pop the Cork</span></b><span>開一瓶香檳，瓶塞打中誰由酒桌骰子決定。被打中的人座位會亮起 POP!，並且得接下一個聖誕大冒險。</span><span class="when">隨時都能玩</span></li>
-            <li><b>交換禮物<span class="en">Gift Exchange</span></b><span>四個人互相交換，誰拆由酒桌骰子決定，拆的人要先猜是誰送的。送禮的配對在第一次拆禮物時決定，之後便不再更動。</span><span class="when">22:00 開放</span></li>
-            <li><b>煙火信封<span class="en">At Midnight</span></b><span>鐘響之後信封解鎖，裡面是牡丹、蓮、真央各自對妳沒說出口的真心話、給妳的聖誕祝福，以及他們自己的聖誕願望。</span><span class="when">24:00 解鎖</span></li>
+            <li><b>懷錶與時間軸<span class="en">The Clock</span></b><span>窗外的懷錶就是今晚的時鐘，指針會從八點慢慢走到十二點。下面的時間軸會依序亮起派對、交換禮物和煙火。</span></li>
+            <li><b>吧台特調<span class="en">The Bar</span></b><span>大家輪流上吧台，牡丹倒威士忌、蓮加可爾必思、真央加草莓酒，最後由妳加香檳，四杯疊成一杯分層的高球。疊滿四層，杯口會冒出櫻桃和薄荷葉，今晚調過的酒名也會記在酒單上。</span><span class="when">隨時都能玩</span></li>
+            <li><b>瓶塞輪盤<span class="en">Pop the Cork</span></b><span>開一瓶香檳，瓶塞打中誰由酒桌骰子決定。被打中的人座位會跳出 POP!，還要接一個聖誕大冒險。</span><span class="when">隨時都能玩</span></li>
+            <li><b>交換禮物<span class="en">Gift Exchange</span></b><span>四個人互相交換，誰來拆由酒桌骰子決定，拆之前要先猜是誰送的。誰送給誰，第一次拆禮物時就定下來，之後不會再變。</span><span class="when">22:00 開放</span></li>
+            <li><b>煙火信封<span class="en">At Midnight</span></b><span>鐘響之後信封就能打開。牡丹、蓮、真央各寫了一段，有平常說不出口的真心話、給妳的聖誕祝福，還有他們自己的聖誕願望。</span><span class="when">24:00 解鎖</span></li>
           </ul>
         </article>
         <article class="ch" id="prep">
           <h3>妳可以準備</h3>
           <ul class="prep">
-            <li><b>一份交換禮物。</b>四個人互相交換，妳不會知道這份禮物最後落到誰的手上，拆禮物時再說妳送了什麼。</li>
-            <li><b>一杯特調的名字。</b>輪到妳上吧台時，香檳由妳來加，酒名也由妳來取。</li>
+            <li><b>一份交換禮物。</b>事先寫進用戶畫像或筆記裡就好，輪到拆禮物時，AI 會順著設定自己帶出來，不用特別先說會落在誰手上。</li>
+            <li><b>一杯特調的名字。</b>輪到妳上吧台時，香檳由妳來加，酒名也由妳來定。</li>
             <li><b>想玩的酒桌遊戲。</b>國王遊戲、Pocky 遊戲、野球拳、チンチロ，原本的指令在套房裡照樣能用。</li>
-            <li><b>今晚的穿搭。</b>聖誕洋裝、睡衣或小禮服，開場時描述一下，三個人都會有反應。</li>
+            <li><b>今晚的穿搭。</b>聖誕洋裝、睡衣或小禮服，開場時順便描寫一下，三個人都會有反應。</li>
             <li><b>一句想在煙火下說的話。</b>午夜時分，妳也可以對他們說點什麼。</li>
           </ul>
         </article>
@@ -264,9 +265,9 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
 
   <section class="how" aria-labelledby="t-how">
     <h2 id="t-how">開始之前</h2>
-    <p>在對話裡輸入 @XMAS 一次就好。掛上聖誕夜小工具之後，整晚的規則會自動接續下去。</p>
-    <p>狀態欄的觸發會慢一回合，若第二回合的劇情沒接上，可以輸入 @SUITE4501 補一次。</p>
-    <p class="note">小工具目前只有繁體中文，需要其他語言請到留言區留言。</p>
+    <p>在對話裡輸入一次 @XMAS 就好。只要掛著聖誕夜小工具，整晚的規則會自己接下去。</p>
+    <p>狀態欄的觸發會慢一回合。如果第二回合劇情沒接上，輸入 @SUITE4501 補一次。</p>
+    <p class="note">韓文、日文、英文、西文版小工具準備中。</p>
     <a class="to-story" href="story.html">還不認識他們？先看劇透頁</a>
   </section>
 </main>
