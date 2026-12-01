@@ -96,6 +96,14 @@ section.room{position:relative;margin-top:56px}
 .cmd .langs a:hover{background:rgba(255,255,255,.06)}
 .cmd .tip{margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(246,238,223,.7)}
 
+/* 安裝教學 */
+.inst{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:i}
+.inst li{counter-increment:i}
+.inst p{margin:0 0 10px;font-size:15px;line-height:1.8;color:rgba(246,238,223,.92)}
+.inst p::before{content:counter(i);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#d82645;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
+.inst img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.inst-note{margin:14px 0 0;font-size:13px;color:rgba(246,238,223,.6)}
+
 /* 小工具說明 */
 .parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .parts li{padding:14px 18px;border-radius:14px;background:rgba(18,4,8,.78);border:1px solid rgba(232,198,108,.28)}
@@ -244,6 +252,16 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
         <p class="p-meta">いつものスマホウィジェットと一緒に使える</p>
       </div>
       <div class="p-story">
+        <article class="ch" id="install">
+          <h3>ウィジェットの付け方</h3>
+          <ol class="inst">
+            <li><p>上の聖夜ウィジェットのボタン、または色恋営業中のキャラページ下のコメントにあるリンクを押してね</p><img src="install1.webp" width="976" height="679" loading="lazy" alt=""></li>
+            <li><p>ユーザーウィジェットとして追加を選んで、追加ボタンを押してね</p><img src="install2.webp" width="976" height="845" loading="lazy" alt=""></li>
+            <li><p>色恋営業中のチャットに入って、入力欄の下にある人型アイコンを押してね</p><img src="install3.webp" width="709" height="826" loading="lazy" alt=""></li>
+            <li><p>ウィジェットタブのプルダウンで、追加したクリスマスイブのウィジェットを選んで保存を押してね</p><img src="install4.webp" width="716" height="1173" loading="lazy" alt=""></li>
+          </ol>
+          <p class='inst-note'>説明画像は中国語の画面ですが、ほかの言語でもボタンの位置は同じです。</p>
+        </article>
         <article class="ch">
           <h3>ウィジェットの中身</h3>
           <p>ステータス欄は物語に合わせて変わっていく。たたまれた欄はタップすれば開ける。やりたいことがあったら、チャットでそのまま3人に伝えればいい。</p>

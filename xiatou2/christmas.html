@@ -96,6 +96,14 @@ section.room{position:relative;margin-top:56px}
 .cmd .langs a:hover{background:rgba(255,255,255,.06)}
 .cmd .tip{margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(246,238,223,.7)}
 
+/* 安裝教學 */
+.inst{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:i}
+.inst li{counter-increment:i}
+.inst p{margin:0 0 10px;font-size:15px;line-height:1.8;color:rgba(246,238,223,.92)}
+.inst p::before{content:counter(i);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#d82645;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
+.inst img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.inst-note{margin:14px 0 0;font-size:13px;color:rgba(246,238,223,.6)}
+
 /* 小工具說明 */
 .parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .parts li{padding:14px 18px;border-radius:14px;background:rgba(18,4,8,.78);border:1px solid rgba(232,198,108,.28)}
@@ -242,6 +250,15 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
         <p class="p-meta">可以跟原本的手機小工具一起掛</p>
       </div>
       <div class="p-story">
+        <article class="ch" id="install">
+          <h3>怎麼掛上小工具</h3>
+          <ol class="inst">
+            <li><p>點上方的「聖誕夜小工具」按鈕，或在色戀營業中角色頁面下方的留言裡點連結</p><img src="install1.webp" width="976" height="679" loading="lazy" alt=""></li>
+            <li><p>勾選「新增為使用者小工具」，再按「新增到我的小工具」</p><img src="install2.webp" width="976" height="845" loading="lazy" alt=""></li>
+            <li><p>進入色戀營業中的聊天室，點聊天框下面的人形圖案</p><img src="install3.webp" width="709" height="826" loading="lazy" alt=""></li>
+            <li><p>在「小工具」分頁的下拉式選單選「總統套房的聖誕夜」，再按「儲存」就可以套用了</p><img src="install4.webp" width="716" height="1173" loading="lazy" alt=""></li>
+          </ol>
+        </article>
         <article class="ch">
           <h3>小工具上有什麼</h3>
           <p>狀態欄會跟著劇情變化，摺起來的格子點開就能看。想做什麼，直接在對話裡打字跟他們說就好。</p>

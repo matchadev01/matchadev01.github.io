@@ -96,6 +96,14 @@ section.room{position:relative;margin-top:56px}
 .cmd .langs a:hover{background:rgba(255,255,255,.06)}
 .cmd .tip{margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(246,238,223,.7)}
 
+/* 安裝教學 */
+.inst{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:i}
+.inst li{counter-increment:i}
+.inst p{margin:0 0 10px;font-size:15px;line-height:1.8;color:rgba(246,238,223,.92)}
+.inst p::before{content:counter(i);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#d82645;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
+.inst img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.inst-note{margin:14px 0 0;font-size:13px;color:rgba(246,238,223,.6)}
+
 /* 小工具說明 */
 .parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .parts li{padding:14px 18px;border-radius:14px;background:rgba(18,4,8,.78);border:1px solid rgba(232,198,108,.28)}
@@ -243,6 +251,16 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
         <p class="p-meta">Se puede usar junto al widget del móvil original</p>
       </div>
       <div class="p-story">
+        <article class="ch" id="install">
+          <h3>Cómo añadir el widget</h3>
+          <ol class="inst">
+            <li><p>Toca el botón del widget de Nochebuena de arriba, o el enlace en el comentario debajo de la página del personaje de Abierto al romance</p><img src="install1.webp" width="976" height="679" loading="lazy" alt=""></li>
+            <li><p>Elige añadirlo como widget de usuario y toca el botón para añadirlo</p><img src="install2.webp" width="976" height="845" loading="lazy" alt=""></li>
+            <li><p>Entra a tu chat de Abierto al romance y toca el ícono de persona debajo del cuadro de texto</p><img src="install3.webp" width="709" height="826" loading="lazy" alt=""></li>
+            <li><p>En la pestaña de widgets, elige en el menú desplegable el widget de Nochebuena que añadiste y toca Guardar</p><img src="install4.webp" width="716" height="1173" loading="lazy" alt=""></li>
+          </ol>
+          <p class='inst-note'>Las imágenes muestran la interfaz en chino. Los botones están en el mismo lugar en todos los idiomas.</p>
+        </article>
         <article class="ch">
           <h3>Qué hay en el widget</h3>
           <p>La barra de estado cambia con la historia y los paneles plegados se abren con un toque. Si quieres hacer algo, díselo directamente en el chat.</p>

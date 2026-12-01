@@ -96,6 +96,14 @@ section.room{position:relative;margin-top:56px}
 .cmd .langs a:hover{background:rgba(255,255,255,.06)}
 .cmd .tip{margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(246,238,223,.7)}
 
+/* 安裝教學 */
+.inst{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:i}
+.inst li{counter-increment:i}
+.inst p{margin:0 0 10px;font-size:15px;line-height:1.8;color:rgba(246,238,223,.92)}
+.inst p::before{content:counter(i);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#d82645;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
+.inst img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.inst-note{margin:14px 0 0;font-size:13px;color:rgba(246,238,223,.6)}
+
 /* 小工具說明 */
 .parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .parts li{padding:14px 18px;border-radius:14px;background:rgba(18,4,8,.78);border:1px solid rgba(232,198,108,.28)}
@@ -242,6 +250,16 @@ footer{padding:40px 0 64px;text-align:center;color:var(--muted);font-size:14px}
         <p class="p-meta">원래 쓰던 핸드폰 위젯과 같이 걸어 둘 수 있어요</p>
       </div>
       <div class="p-story">
+        <article class="ch" id="install">
+          <h3>위젯 추가 방법</h3>
+          <ol class="inst">
+            <li><p>위의 크리스마스 이브 위젯 버튼을 누르거나, 연애 영업 중 캐릭터 페이지 아래 댓글의 링크를 눌러 주세요</p><img src="install1.webp" width="976" height="679" loading="lazy" alt=""></li>
+            <li><p>사용자 위젯으로 추가를 선택하고 추가 버튼을 눌러 주세요</p><img src="install2.webp" width="976" height="845" loading="lazy" alt=""></li>
+            <li><p>연애 영업 중 채팅방에 들어가 입력창 아래의 사람 모양 아이콘을 눌러 주세요</p><img src="install3.webp" width="709" height="826" loading="lazy" alt=""></li>
+            <li><p>위젯 탭의 드롭다운에서 방금 추가한 크리스마스 이브 위젯을 고르고 저장을 눌러 주세요</p><img src="install4.webp" width="716" height="1173" loading="lazy" alt=""></li>
+          </ol>
+          <p class='inst-note'>안내 이미지는 중국어 화면이지만, 다른 언어에서도 버튼 위치는 같아요.</p>
+        </article>
         <article class="ch">
           <h3>위젯에 있는 것</h3>
           <p>상태창은 이야기에 따라 바뀌고, 접힌 칸은 눌러서 펼쳐 볼 수 있어요. 하고 싶은 게 있으면 대화창에서 그냥 말하면 돼요.</p>
