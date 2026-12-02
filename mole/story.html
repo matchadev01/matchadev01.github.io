@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --navy:#0e1832;--snow:#f4f1ea;--paper:#f1dcb4;
@@ -142,28 +143,35 @@ a{color:inherit}
 .truth p{margin:0 0 1.05em;color:var(--ink2);text-align:justify}
 .truth .last{margin-top:1.2em;text-align:center;color:var(--ink)}
 
-/* 瑣記：草紙 */
-.notes{padding-top:clamp(80px,9vw,140px);padding-bottom:40px}
-.draft{position:relative;max-width:1060px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(24px,5vw,80px) clamp(44px,5vw,76px);color:#2b241b;font-family:'LXGW WenKai TC','Noto Serif TC',serif;transform:rotate(-.5deg);
-  background:
-    radial-gradient(circle at 18% 22%,rgba(120,90,40,.10) 0 2px,transparent 3px) 0 0/37px 41px,
-    radial-gradient(circle at 70% 60%,rgba(90,70,30,.08) 0 1.5px,transparent 2.5px) 0 0/53px 47px,
-    repeating-linear-gradient(23deg,transparent 0 23px,rgba(110,80,35,.07) 23px 24px,transparent 24px 61px),
-    repeating-linear-gradient(-31deg,transparent 0 37px,rgba(110,80,35,.06) 37px 38px,transparent 38px 89px),
-    radial-gradient(ellipse at 20% 10%,rgba(150,110,50,.2),transparent 45%),
-    radial-gradient(ellipse at 85% 90%,rgba(130,95,40,.24),transparent 50%),
-    linear-gradient(#e2d2a6,#d8c493);
-  clip-path:polygon(0 1.2%,6% 0,14% .9%,23% .2%,34% 1%,46% 0,58% .8%,69% .1%,80% 1%,91% .2%,100% .9%,99.4% 12%,100% 26%,99.3% 41%,100% 57%,99.5% 72%,100% 88%,99.2% 100%,88% 99.2%,76% 100%,63% 99.1%,51% 100%,39% 99.3%,27% 100%,15% 99.2%,4% 100%,0 99%,.6% 84%,0 69%,.7% 53%,0 38%,.5% 22%);
-  filter:drop-shadow(0 18px 24px rgba(70,45,15,.3))}
-.draft-h{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:clamp(26px,3vw,44px)}
-.draft-h h2{font-family:'Noto Serif TC',serif;font-size:clamp(30px,2.6vw + 14px,52px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--ink)}
-.draft-h .stamp{width:46px;height:46px;font-size:14px;transform:rotate(8deg)}
-.draft-sub{margin:-18px 0 clamp(26px,3vw,44px);text-align:center;font-size:1.05em;color:#6b5a40}
-.jots{columns:1;column-gap:64px;column-rule:1px dashed rgba(122,84,24,.35)}
+/* 瑣記：掛軸 */
+.notes{padding-top:clamp(90px,10vw,150px);padding-bottom:50px}
+.hang{position:relative;max-width:1120px;margin:0 auto;padding:0 clamp(18px,3vw,34px)}
+.cord{display:block;width:min(52%,360px);height:auto;margin:0 auto -2px;overflow:visible}
+.rod{position:relative;z-index:2;height:clamp(22px,2.2vw,30px);margin:0 calc(-1 * clamp(18px,3vw,34px));border-radius:999px;background:linear-gradient(#2c1a0d,#6b4423 22%,#9a6a3c 42%,#5a3519 70%,#24140a);box-shadow:0 8px 14px -6px rgba(40,20,5,.55)}
+.rod:before,.rod:after{content:"";position:absolute;top:50%;width:clamp(22px,2.4vw,32px);height:clamp(30px,3vw,40px);margin-top:calc(-.5 * clamp(30px,3vw,40px));border-radius:6px 6px 6px 6px/40%;background:radial-gradient(circle at 40% 30%,#fff3c4,#e1bb63 35%,#9c7428 75%,#5e4214);box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),0 4px 8px rgba(40,20,5,.45)}
+.rod:before{left:-10px}
+.rod:after{right:-10px}
+.rod.bottom{height:clamp(26px,2.6vw,36px)}
+.mount{position:relative;padding:clamp(56px,6vw,90px) clamp(14px,2.2vw,30px) clamp(70px,8vw,120px);background:#0e1832 url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/260px auto;box-shadow:inset 0 0 0 1px rgba(201,162,74,.35),inset 0 0 40px rgba(0,0,0,.45)}
+.mount .ribbon{position:absolute;top:0;width:clamp(16px,1.8vw,24px);height:clamp(56px,6vw,90px);background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/120px auto;box-shadow:inset 1px 0 0 rgba(240,207,126,.6),inset -1px 0 0 rgba(240,207,126,.6)}
+.mount .ribbon.l{left:28%}
+.mount .ribbon.r{right:28%}
+.core{position:relative;padding:3px;background:linear-gradient(135deg,#f0cf7e,#9c7428 50%,#f0cf7e)}
+.core-in{position:relative;display:grid;grid-template-columns:1fr;gap:0 clamp(24px,3vw,48px);padding:clamp(34px,4vw,64px) clamp(22px,4vw,60px);color:#2b241b;font-family:'LXGW WenKai TC','Noto Serif TC',serif;background:#ead6a8 url('https://matchadev01.github.io/assets/jinwu/paper.jpg') center/100% auto;box-shadow:inset 0 0 60px rgba(120,80,30,.28)}
+.core-title{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:clamp(20px,3vw,36px)}
+.core-title h2{font-family:'Noto Serif TC',serif;font-size:clamp(32px,2.8vw + 14px,58px);font-weight:900;letter-spacing:.34em;line-height:1;color:var(--ink)}
+.core-title .stamp{width:44px;height:44px;font-size:14px;transform:rotate(6deg)}
+.core-title{flex-wrap:wrap}
+.core-title small{flex-basis:100%;text-align:center;font-size:.95em;color:#6b5a40;letter-spacing:.2em}
+.jots{columns:1;column-gap:56px;column-rule:1px solid rgba(122,84,24,.25)}
 .jot{break-inside:avoid;margin:0 0 1.5em}
 .jot h3{display:inline;font-size:1.18em;font-weight:700;color:var(--cinnabar2);background:linear-gradient(transparent 62%,rgba(168,50,43,.16) 62%,rgba(168,50,43,.16) 88%,transparent 88%)}
-.jot p{margin-top:.35em;font-size:1.1em;line-height:1.95;color:#2b241b}
-.jot del{color:#8a7a60;text-decoration-color:rgba(168,50,43,.7);text-decoration-thickness:2px}
+.jot p{margin-top:.35em;font-size:1.08em;line-height:1.95;color:#2b241b}
+/* 展開 */
+.reel{display:grid;grid-template-rows:1fr}
+.reel>div{overflow:hidden;min-height:0}
+.js .reel{grid-template-rows:0fr;transition:grid-template-rows 2.2s cubic-bezier(.45,.05,.2,1)}
+.js .hang.in .reel{grid-template-rows:1fr}
 
 /* 尾 */
 .foot{padding-top:40px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));text-align:center}
@@ -190,6 +198,11 @@ a{color:inherit}
   .letter[open] summary .tally{width:clamp(140px,12vw,190px)}
   .truth-grid{grid-template-columns:1fr 1fr}
   .jots{columns:2}
+  .core-in{grid-template-columns:1fr auto}
+  .core-title{grid-column:2;grid-row:1;writing-mode:vertical-rl;flex-direction:row;justify-content:flex-start;align-items:center;margin:0;padding-left:clamp(20px,2.4vw,40px);border-left:1px solid rgba(122,84,24,.25)}
+  .core-title small{flex-basis:auto;letter-spacing:.4em}
+  .core-title{flex-wrap:nowrap}
+  .jots{grid-column:1;grid-row:1}
   .link-card{grid-template-columns:auto 1fr auto;padding:26px 34px}
   .link-card:after{content:"›";font-size:1.6em;color:var(--gold2)}
 }
@@ -201,6 +214,7 @@ a{color:inherit}
   .hero-art img,.hero h1,.hero .lines{animation:none;opacity:1;filter:none}
   .truth{animation:none}
   .tally,.link-card{transition:none}
+  .js .reel{transition:none}
 }
 </style>
 </head>
@@ -363,11 +377,16 @@ a{color:inherit}
   </details>
 </section>
 
-<section class="notes wide" aria-labelledby="notes">
-  <div class="draft">
-    <div class="draft-h"><h2 id="notes">瑣記</h2><span class="stamp">莫勒</span></div>
-    <p class="draft-sub">關於他的一些小事，隨手記在草紙上</p>
-    <div class="jots">
+<section class="notes" aria-labelledby="notes">
+  <div class="hang">
+    <svg class="cord" viewBox="0 0 360 90" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".5" stop-color="#e1bb63"/><stop offset="1" stop-color="#7a5418"/></linearGradient></defs><polyline points="6,90 180,16 354,90" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linejoin="round"/><circle cx="180" cy="11" r="8" fill="none" stroke="#c9a24a" stroke-width="3"/></svg>
+    <div class="rod" aria-hidden="true"></div>
+    <div class="reel"><div>
+      <div class="mount">
+        <span class="ribbon l" aria-hidden="true"></span><span class="ribbon r" aria-hidden="true"></span>
+        <div class="core"><div class="core-in">
+          <div class="core-title"><h2 id="notes">瑣記</h2><span class="stamp">莫勒</span><small>關於他的一些小事</small></div>
+          <div class="jots">
     <div class="jot"><h3>莫勒幾歲？生辰是哪天？</h3><p>二十五歲。生辰是三月廿五，金牛座，他自己老是忘記。那天一早阿婭婆會端來紅棗奶粥，孩子們排隊送上自己做的小東西，巴圖則年年故意送他喝不了的烈酒。</p></div>
     <div class="jot"><h3>他愛吃什麼？</h3><p>手抓羊肉配粗鹽、奶皮子泡炒米，還有烤得焦脆的羊尾油。最偏愛的是赤那從長安寄來的柿餅，一年只有一小包，他總藏起來慢慢吃，被孩子們發現了就只好分光。</p></div>
     <div class="jot"><h3>他有什麼怕的？</h3><p>酒量很差，馬奶酒喝上三碗便臉紅。討厭魚的腥味，怕苦，喝藥要皺著眉一口灌下去。金烏使節帶來的甜膩糕點和薰香，他都不太喜歡。耳朵後面怕癢。</p></div>
@@ -376,7 +395,11 @@ a{color:inherit}
     <div class="jot"><h3>怎麼看出他的心情？</h3><p>高興的時候尾巴藏不住，會一直掃。生氣的時候話變少，耳朵壓平，聲音更低更慢，族人都知道這時候別靠近。難過的時候，他會一個人走到馬群那邊，摸著馬脖子，一句話也不說。</p></div>
     <div class="jot"><h3>他的字寫得好嗎？</h3><p>寫得歪。給赤那的信常常寫了又撕，撕了又寫。</p></div>
     <div class="jot"><h3>他對孩子們怎麼樣？</h3><p>族裡每個孩子的名字與綽號他都記得，孩子們也最愛爬到他身上。跟孩子打雪仗的時候，他笑起來眼角會彎，露出一點犬齒。</p></div>
-    </div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="rod bottom" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -385,6 +408,7 @@ a{color:inherit}
   <div class="colophon">金烏　北地卷</div>
 </footer>
 </main>
+<script>(function(){var el=document.querySelector(".hang");if(!el)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add("in");io.disconnect()}})},{threshold:.15});io.observe(el)})();</script>
 
 <a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script>
 </body>
