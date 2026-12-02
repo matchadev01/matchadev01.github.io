@@ -28,7 +28,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth}
-body{overflow-x:clip;background:var(--paper) url('https://matchadev01.github.io/assets/jinwu/paper.jpg') center top/100% auto repeat-y;color:var(--ink);font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;font-size:clamp(16px,1.05vw + 12px,19px);line-height:2;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip;background:var(--paper) url('https://matchadev01.github.io/assets/jinwu/paper-tile.webp') center top/1600px auto repeat;color:var(--ink);font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;font-size:clamp(16px,1.05vw + 12px,19px);line-height:2;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
@@ -38,11 +38,11 @@ a{color:inherit}
 .snow{position:fixed;inset:0;z-index:40;pointer-events:none;background:url('https://matchadev01.github.io/assets/jinwu/snow.webp?v=2') repeat;background-size:384px auto;opacity:.7;animation:fall 46s linear infinite}
 @keyframes fall{to{background-position:60px 768px}}
 
-/* 撕紙邊 */
-.band{position:relative}
-.band>.tear{position:absolute;left:0;width:100%;height:auto;z-index:3;pointer-events:none}
-.band>.tear.t{top:0;transform:translateY(-62%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
-.band>.tear.b{bottom:0;transform:translateY(62%);-webkit-mask-image:linear-gradient(to top,transparent,#000 35%);mask-image:linear-gradient(to top,transparent,#000 35%)}
+/* 撕紙邊：直接把色塊的上下緣裁成撕紙 */
+.band{position:relative;--eh:calc(100vw * 75 / 1280)}
+.band.mt,.band.mb{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.band.mt.mb{-webkit-mask-image:url('https://matchadev01.github.io/assets/jinwu/edge-top.png'),linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');mask-image:url('https://matchadev01.github.io/assets/jinwu/edge-top.png'),linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');-webkit-mask-size:100% var(--eh),100% calc(100% - 2 * var(--eh) + 2px),100% var(--eh);mask-size:100% var(--eh),100% calc(100% - 2 * var(--eh) + 2px),100% var(--eh);-webkit-mask-position:top,center,bottom;mask-position:top,center,bottom}
+.band.mb:not(.mt){-webkit-mask-image:linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');mask-image:linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');-webkit-mask-size:100% calc(100% - var(--eh) + 1px),100% var(--eh);mask-size:100% calc(100% - var(--eh) + 1px),100% var(--eh);-webkit-mask-position:top,bottom;mask-position:top,bottom}
 
 /* 封面 */
 .hero{min-height:100svh;overflow:hidden;color:var(--snow);background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/steppe-night.webp') center bottom/cover no-repeat}
@@ -59,7 +59,7 @@ a{color:inherit}
 .stamp{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:5px;background:var(--cinnabar);color:#fbf4e6;font-size:13px;font-weight:900;line-height:1.05;letter-spacing:0;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px var(--cinnabar),inset 0 0 0 3px rgba(251,244,230,.85);transform:rotate(-5deg)}
 
 /* 章節（直排標題） */
-.chapter{padding-top:var(--edge);padding-bottom:clamp(70px,9vw,140px)}
+.chapter{padding-top:clamp(70px,8vw,130px);padding-bottom:clamp(70px,9vw,140px)}
 .chapter+.chapter{padding-top:0}
 .ch-grid{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,3.4vw,64px)}
 .c-title{writing-mode:vertical-rl;display:flex;align-items:flex-start;gap:16px}
@@ -88,7 +88,7 @@ a{color:inherit}
 .cairn-row .quote{margin:0}
 
 /* 紅氈：牙帳裡的人 */
-.felt{color:#f0dfcf;background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:var(--edge) 0 calc(var(--edge) + 20px)}
+.felt{color:#f0dfcf;background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:calc(var(--eh) + clamp(50px,6vw,100px)) 0 calc(var(--eh) + clamp(56px,6.5vw,110px))}
 .band-h{text-align:center;margin-bottom:clamp(40px,5vw,80px)}
 .band-h h2{font-size:clamp(30px,2.6vw + 14px,56px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--gold2)}
 .band-h p{margin-top:.5em;letter-spacing:.14em;color:#e8cfb8}
@@ -106,12 +106,12 @@ a{color:inherit}
 .person p{max-width:19em;margin:0 auto;font-size:.95em;line-height:1.95;text-align:left}
 
 /* 間奏：狼頭纛 */
-.interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:var(--edge) 20px calc(var(--edge) + 12px)}
+.interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
 .interlude p{writing-mode:vertical-rl;font-size:clamp(17px,.9vw + 12px,24px);line-height:2.3;letter-spacing:.4em;color:var(--ink2)}
 
 /* 夜色：草原上的情話 */
-.night{color:#e9e1cf;background:#0c1426 url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center/cover;padding:var(--edge) 0 calc(var(--edge) + 20px)}
+.night{color:#e9e1cf;background:radial-gradient(ellipse 58% 75% at 50% 40%,transparent 55%,#0c1426 98%) center top/min(100%,1100px) 100% no-repeat,url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center top/min(100%,1100px) auto no-repeat,#0c1426 url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/320px auto;padding:calc(var(--eh) + clamp(50px,6vw,100px)) 0 calc(var(--eh) + clamp(56px,6.5vw,110px))}
 .night:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.72),rgba(8,12,28,.84))}
 .night .wide{position:relative;z-index:2}
 .night .lead{max-width:34em;margin:0 auto clamp(40px,5vw,72px);text-align:center;color:#ece3cf;font-weight:600}
@@ -122,7 +122,7 @@ a{color:inherit}
 .vow .his{display:block;margin-top:.6em;color:var(--jade)}
 
 /* 封緘 */
-.sealed{padding-top:var(--edge);padding-bottom:30px}
+.sealed{padding-top:clamp(70px,8vw,130px);padding-bottom:30px}
 .letter{max-width:1040px;margin:0 auto;border-radius:20px;background:rgba(255,251,240,.62);border:1px solid rgba(201,162,74,.6);box-shadow:0 24px 50px -28px rgba(70,40,10,.5)}
 .letter summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr;justify-items:center;gap:16px;padding:44px clamp(22px,5vw,64px) 38px;text-align:center}
 .letter summary::-webkit-details-marker{display:none}
@@ -221,14 +221,13 @@ a{color:inherit}
 <body>
 <div class="snow" aria-hidden="true"></div>
 
-<header class="band hero">
+<header class="band mb hero">
   <div class="warn"><span class="stamp">劇透</span>含劇透，建議玩過再看</div>
   <div class="hero-art"><img src="https://matchadev01.github.io/assets/jinwu/mol-portrait.webp" alt="莫勒，白狼族的可汗，白髮披著狼皮大氅" width="832" height="1216"></div>
   <div class="hero-text">
     <h1>莫勒</h1>
     <p class="lines">北地古語裡　莫勒是<b>脊梁</b><br>這一頁收著　他不肯說的事</p>
   </div>
-  <img class="tear b" src="https://matchadev01.github.io/assets/jinwu/tear-bottom.webp?v=1" alt="">
 </header>
 
 <main>
@@ -281,8 +280,7 @@ a{color:inherit}
   </div>
 </section>
 
-<section class="band felt" aria-labelledby="people">
-  <img class="tear t" src="https://matchadev01.github.io/assets/jinwu/tear-top.webp?v=1" alt="">
+<section class="band mt mb felt" aria-labelledby="people">
   <div class="wide">
     <div class="band-h"><h2 id="people">牙帳裡的人</h2><p>你在北地會遇見的人</p></div>
     <div class="side">
@@ -321,7 +319,6 @@ a{color:inherit}
       </div>
     </div>
   </div>
-  <img class="tear b" src="https://matchadev01.github.io/assets/jinwu/tear-bottom.webp?v=1" alt="">
 </section>
 
 <div class="interlude">
@@ -329,8 +326,7 @@ a{color:inherit}
   <p>牙帳前立著一桿狼頭纛<br>金狼頭正對著北風</p>
 </div>
 
-<section class="band night" aria-labelledby="vows">
-  <img class="tear t" src="https://matchadev01.github.io/assets/jinwu/tear-top.webp?v=1" alt="">
+<section class="band mt mb night" aria-labelledby="vows">
   <div class="wide">
     <div class="band-h"><h2 id="vows">草原上的情話</h2></div>
     <p class="lead">北地人不把愛掛在嘴上，心事都託在物件裡，唱進歌裡。和親給的不過是一個名分，所以成了親的夫妻，夜裡照樣在帳外唱歌、替對方解下髮繩；草原上的老人說，這叫把婚事做成真的。</p>
@@ -346,7 +342,6 @@ a{color:inherit}
       <div class="vow"><h3>踏雪印</h3><p>雪地裡踩著對方的腳印走，便是願意同走一條路。狼一生只認一個伴侶，認定了的人，他會放慢腳步等你跟上。</p></div>
     </div>
   </div>
-  <img class="tear b" src="https://matchadev01.github.io/assets/jinwu/tear-bottom.webp?v=1" alt="">
 </section>
 
 <section class="sealed wide" aria-labelledby="truth">
