@@ -625,7 +625,7 @@ fetch('https://matcha1642.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? 
     <div class="sh"><h2 style="--c:#FF9CCB">其他房間</h2><p>世界觀設定、私心推坑和民調都在這裡。</p></div>
     <div class="rooms">
       <a class="room" href="/WORD/" style="--c:#9BD14B"><span class="cv"><img src="room/img/p/worlds.webp" alt="" loading="lazy"></span><span class="tx"><span class="tg">WORLDS 04</span><b>世界觀總覽</b><p>NEXA、巴別塔學院、荊口、星際聯邦，四個大世界的完整設定和住在裡面的角色。</p><span class="go">進去看看</span></span></a>
-      <a class="room" href="/pick.html" style="--c:#FF9CCB"><span class="cv"><img src="room/img/p/pick.webp" alt="" loading="lazy" style="object-position:left top"></span><span class="tx"><span class="tg">PICK!</span><b>繁中作者私心推薦</b><p>私心推坑的作者圖鑑，點進主頁挖下一個本命。</p><span class="go">去挖寶</span></span></a>
+      <a class="room" href="/pick/" style="--c:#FF9CCB"><span class="cv"><img src="room/img/p/pick.webp" alt="" loading="lazy" style="object-position:left top"></span><span class="tx"><span class="tg">PICK!</span><b>繁中作者私心推薦</b><p>私心推坑的作者圖鑑，點進主頁挖下一個本命。</p><span class="go">去挖寶</span></span></a>
       <a class="room" href="/poll/" style="--c:#FFE08A"><span class="cv"><img src="room/img/p/poll.webp" alt="" loading="lazy"></span><span class="tx"><span class="tg">POLL</span><b>角色卡民調</b><p>六題、大概一分鐘，可以匿名。想參考大家想看什麼卡。</p><span class="go">填一下</span></span></a>
     </div>
   </div>
@@ -648,7 +648,7 @@ fetch('https://matcha1642.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? 
 <footer><div class="in">
   <p class="ftt">還想逛的話</p>
   <a class="big w" href="/WORD/">世界觀總覽</a>
-  <a class="big p" href="/pick.html">繁中作者私心推薦</a>
+  <a class="big p" href="/pick/">繁中作者私心推薦</a>
   <a class="big y" href="/poll/">角色卡民調</a>
   <a href="https://caveduck.io/user/Matcha_?locale=zh-hant" target="_blank" rel="noopener">鴨答作者頁</a>
   <div class="sign">MATCHA_ ON CAVEDUCK</div>
@@ -774,7 +774,7 @@ if ('IntersectionObserver' in window){
 /* 篩選 */
 const fb = $('filters');
 fb.insertAdjacentHTML('beforeend', '<button type="button" class="on" data-f="all">全部</button>' + groups.map(g => '<button type="button" data-f="' + g.k + '">' + esc(g.n) + '</button>').join('') +
-  '<span class="ext"><a href="/WORD/" style="--d:#9BD14B">世界觀總覽</a><a href="/pick.html" style="--d:#FF9CCB">繁中作者私心推薦</a><a href="/poll/" style="--d:#FFE08A">角色卡民調</a></span>');
+  '<span class="ext"><a href="/WORD/" style="--d:#9BD14B">世界觀總覽</a><a href="/pick/" style="--d:#FF9CCB">繁中作者私心推薦</a><a href="/poll/" style="--d:#FFE08A">角色卡民調</a></span>');
 fb.addEventListener('click', e => {
   const b = e.target.closest('[data-f]'); if (!b) return;
   fb.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
