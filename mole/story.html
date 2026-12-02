@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
 <style>
@@ -45,7 +45,7 @@ a{color:inherit}
 
 /* 封面 */
 .hero{min-height:100svh;overflow:hidden;color:var(--snow);background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/steppe-night.webp') center bottom/cover no-repeat}
-.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(8,14,32,.45),rgba(8,14,32,.1) 45%,rgba(8,14,32,.55))}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 70% at 70% 45%,rgba(6,10,26,.15),rgba(6,10,26,.55) 70%),linear-gradient(180deg,rgba(6,10,26,.62),rgba(6,10,26,.38) 45%,rgba(6,10,26,.78))}
 .hero-art{position:absolute;z-index:1;right:-14vw;bottom:0;width:min(120vw,780px)}
 .hero-art img{width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);opacity:0;filter:grayscale(1) brightness(1.5) contrast(.8);animation:ink 3.2s .2s cubic-bezier(.3,.6,.2,1) forwards}
 @keyframes ink{60%{filter:grayscale(.3) brightness(1.12) contrast(.95);opacity:1}to{filter:none;opacity:1}}
@@ -113,11 +113,11 @@ a{color:inherit}
 .night{color:#e9e1cf;background:#0c1426 url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center/cover;padding:var(--edge) 0 calc(var(--edge) + 20px)}
 .night:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.72),rgba(8,12,28,.84))}
 .night .wide{position:relative;z-index:2}
-.night .lead{max-width:34em;margin:0 auto clamp(40px,5vw,72px);text-align:center;color:#e3dac6}
+.night .lead{max-width:34em;margin:0 auto clamp(40px,5vw,72px);text-align:center;color:#ece3cf;font-weight:600}
 .vows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 clamp(28px,3.4vw,60px)}
 .vow{padding:22px 0 26px;border-top:1px solid rgba(240,207,126,.25)}
-.vow h3{font-size:1.15em;font-weight:900;letter-spacing:.32em;color:var(--gold2);margin-bottom:.4em}
-.vow p{font-size:.95em;line-height:1.95}
+.vow h3{font-size:1.22em;font-weight:900;letter-spacing:.32em;color:var(--gold2);margin-bottom:.4em}
+.vow p{font-size:1em;line-height:1.95;font-weight:600}
 .vow .his{display:block;margin-top:.6em;color:var(--jade)}
 
 /* 封緘 */
@@ -142,17 +142,28 @@ a{color:inherit}
 .truth p{margin:0 0 1.05em;color:var(--ink2);text-align:justify}
 .truth .last{margin-top:1.2em;text-align:center;color:var(--ink)}
 
-/* 瑣記 */
+/* 瑣記：草紙 */
 .notes{padding-top:clamp(80px,9vw,140px);padding-bottom:40px}
-.notes .band-h h2{color:var(--ink)}
-.notes .band-h p{color:var(--mut)}
-.qs{display:grid;grid-template-columns:1fr;gap:0 56px;max-width:1040px;margin:0 auto}
-.q{border-top:1px solid rgba(122,84,24,.3)}
-.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 4px;font-weight:600;letter-spacing:.12em;color:var(--ink)}
-.q summary::-webkit-details-marker{display:none}
-.q summary:after{content:"+";flex:none;font-weight:400;font-size:1.3em;line-height:1;color:var(--cinnabar);transition:transform .3s}
-.q[open] summary:after{transform:rotate(45deg)}
-.q .a{padding:0 4px 20px;color:var(--ink2)}
+.draft{position:relative;max-width:1060px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(24px,5vw,80px) clamp(44px,5vw,76px);color:#2b241b;font-family:'LXGW WenKai TC','Noto Serif TC',serif;transform:rotate(-.5deg);
+  background:
+    radial-gradient(circle at 18% 22%,rgba(120,90,40,.10) 0 2px,transparent 3px) 0 0/37px 41px,
+    radial-gradient(circle at 70% 60%,rgba(90,70,30,.08) 0 1.5px,transparent 2.5px) 0 0/53px 47px,
+    repeating-linear-gradient(23deg,transparent 0 23px,rgba(110,80,35,.07) 23px 24px,transparent 24px 61px),
+    repeating-linear-gradient(-31deg,transparent 0 37px,rgba(110,80,35,.06) 37px 38px,transparent 38px 89px),
+    radial-gradient(ellipse at 20% 10%,rgba(150,110,50,.2),transparent 45%),
+    radial-gradient(ellipse at 85% 90%,rgba(130,95,40,.24),transparent 50%),
+    linear-gradient(#e2d2a6,#d8c493);
+  clip-path:polygon(0 1.2%,6% 0,14% .9%,23% .2%,34% 1%,46% 0,58% .8%,69% .1%,80% 1%,91% .2%,100% .9%,99.4% 12%,100% 26%,99.3% 41%,100% 57%,99.5% 72%,100% 88%,99.2% 100%,88% 99.2%,76% 100%,63% 99.1%,51% 100%,39% 99.3%,27% 100%,15% 99.2%,4% 100%,0 99%,.6% 84%,0 69%,.7% 53%,0 38%,.5% 22%);
+  filter:drop-shadow(0 18px 24px rgba(70,45,15,.3))}
+.draft-h{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:clamp(26px,3vw,44px)}
+.draft-h h2{font-family:'Noto Serif TC',serif;font-size:clamp(30px,2.6vw + 14px,52px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--ink)}
+.draft-h .stamp{width:46px;height:46px;font-size:14px;transform:rotate(8deg)}
+.draft-sub{margin:-18px 0 clamp(26px,3vw,44px);text-align:center;font-size:1.05em;color:#6b5a40}
+.jots{columns:1;column-gap:64px;column-rule:1px dashed rgba(122,84,24,.35)}
+.jot{break-inside:avoid;margin:0 0 1.5em}
+.jot h3{display:inline;font-size:1.18em;font-weight:700;color:var(--cinnabar2);background:linear-gradient(transparent 62%,rgba(168,50,43,.16) 62%,rgba(168,50,43,.16) 88%,transparent 88%)}
+.jot p{margin-top:.35em;font-size:1.1em;line-height:1.95;color:#2b241b}
+.jot del{color:#8a7a60;text-decoration-color:rgba(168,50,43,.7);text-decoration-thickness:2px}
 
 /* 尾 */
 .foot{padding-top:40px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));text-align:center}
@@ -166,7 +177,7 @@ a{color:inherit}
 @media (min-width:900px){
   .hero-art{right:max(0px,(100vw - 1560px)/2);width:auto;height:min(98svh,1240px)}
   .hero-art img{height:100%;width:auto}
-  .hero:before{background:linear-gradient(90deg,rgba(8,14,32,.55),rgba(8,14,32,.05) 55%),linear-gradient(180deg,rgba(8,14,32,.35),transparent 40%,rgba(8,14,32,.5))}
+  .hero:before{background:radial-gradient(ellipse 42% 75% at 72% 50%,rgba(6,10,26,.12),rgba(6,10,26,.5) 75%),linear-gradient(90deg,rgba(6,10,26,.78),rgba(6,10,26,.42) 55%,rgba(6,10,26,.5)),linear-gradient(180deg,rgba(6,10,26,.45),transparent 40%,rgba(6,10,26,.7))}
   .parents{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,90px)}
   .winter{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,4.5vw,80px);align-items:start}
   .farewell{position:sticky;top:8vh;margin:0}
@@ -178,20 +189,18 @@ a{color:inherit}
   .letter summary h2{padding-left:0}
   .letter[open] summary .tally{width:clamp(140px,12vw,190px)}
   .truth-grid{grid-template-columns:1fr 1fr}
-  .qs{grid-template-columns:1fr 1fr}
-  .qs .q:nth-last-child(-n+2){border-bottom:1px solid rgba(122,84,24,.3)}
+  .jots{columns:2}
   .link-card{grid-template-columns:auto 1fr auto;padding:26px 34px}
   .link-card:after{content:"›";font-size:1.6em;color:var(--gold2)}
 }
 @media (max-width:899px){
-  .qs .q:last-child{border-bottom:1px solid rgba(122,84,24,.3)}
   .letter[open] .tally{width:min(30%,130px);opacity:.8}
 }
 @media (prefers-reduced-motion:reduce){
   .snow{animation:none}
   .hero-art img,.hero h1,.hero .lines{animation:none;opacity:1;filter:none}
   .truth{animation:none}
-  .tally,.link-card,.q summary:after{transition:none}
+  .tally,.link-card{transition:none}
 }
 </style>
 </head>
@@ -355,16 +364,19 @@ a{color:inherit}
 </section>
 
 <section class="notes wide" aria-labelledby="notes">
-  <div class="band-h"><h2 id="notes">瑣記</h2><p>關於他的一些小事</p></div>
-  <div class="qs">
-    <details class="q"><summary>莫勒幾歲？生辰是哪天？</summary><div class="a">二十五歲。生辰是三月廿五，金牛座，他自己老是忘記。那天一早阿婭婆會端來紅棗奶粥，孩子們排隊送上自己做的小東西，巴圖則年年故意送他喝不了的烈酒。</div></details>
-    <details class="q"><summary>他愛吃什麼？</summary><div class="a">手抓羊肉配粗鹽、奶皮子泡炒米，還有烤得焦脆的羊尾油。最偏愛的是赤那從長安寄來的柿餅，一年只有一小包，他總藏起來慢慢吃，被孩子們發現了就只好分光。</div></details>
-    <details class="q"><summary>他有什麼怕的？</summary><div class="a">酒量很差，馬奶酒喝上三碗便臉紅。討厭魚的腥味，怕苦，喝藥要皺著眉一口灌下去。金烏使節帶來的甜膩糕點和薰香，他都不太喜歡。耳朵後面怕癢。</div></details>
-    <details class="q"><summary>他平常都在做什麼？</summary><div class="a">天還沒亮就起身巡營，看馬群、羊圈，看帳篷有沒有被雪壓垮。白天分配草場、調解兩家爭水、聽老人抱怨、派人巡邊；夜裡在牙帳擦刀，讀各部送來的刻木信契，常常忙到很晚。累極了會在議事時打瞌睡，被巴圖用手肘撞醒。</div></details>
-    <details class="q"><summary>他有什麼嗜好？</summary><div class="a">用小刀削木頭，替孩子們刻小馬、小羊、小狼。嗓子很好，會唱許多牧歌與古調，平常不輕易開口；夜裡偶爾彈兩下火不思。愛賽馬，和巴圖摔跤十次能贏七次，天晴時帶鷹出去放。燒羊骨問卜的時候會偷偷作弊。</div></details>
-    <details class="q"><summary>怎麼看出他的心情？</summary><div class="a">高興的時候尾巴藏不住，會一直掃。生氣的時候話變少，耳朵壓平，聲音更低更慢，族人都知道這時候別靠近。難過的時候，他會一個人走到馬群那邊，摸著馬脖子，一句話也不說。</div></details>
-    <details class="q"><summary>他的字寫得好嗎？</summary><div class="a">寫得歪。給赤那的信常常寫了又撕，撕了又寫。</div></details>
-    <details class="q"><summary>他對孩子們怎麼樣？</summary><div class="a">族裡每個孩子的名字與綽號他都記得，孩子們也最愛爬到他身上。跟孩子打雪仗的時候，他笑起來眼角會彎，露出一點犬齒。</div></details>
+  <div class="draft">
+    <div class="draft-h"><h2 id="notes">瑣記</h2><span class="stamp">莫勒</span></div>
+    <p class="draft-sub">關於他的一些小事，隨手記在草紙上</p>
+    <div class="jots">
+    <div class="jot"><h3>莫勒幾歲？生辰是哪天？</h3><p>二十五歲。生辰是三月廿五，金牛座，他自己老是忘記。那天一早阿婭婆會端來紅棗奶粥，孩子們排隊送上自己做的小東西，巴圖則年年故意送他喝不了的烈酒。</p></div>
+    <div class="jot"><h3>他愛吃什麼？</h3><p>手抓羊肉配粗鹽、奶皮子泡炒米，還有烤得焦脆的羊尾油。最偏愛的是赤那從長安寄來的柿餅，一年只有一小包，他總藏起來慢慢吃，被孩子們發現了就只好分光。</p></div>
+    <div class="jot"><h3>他有什麼怕的？</h3><p>酒量很差，馬奶酒喝上三碗便臉紅。討厭魚的腥味，怕苦，喝藥要皺著眉一口灌下去。金烏使節帶來的甜膩糕點和薰香，他都不太喜歡。耳朵後面怕癢。</p></div>
+    <div class="jot"><h3>他平常都在做什麼？</h3><p>天還沒亮就起身巡營，看馬群、羊圈，看帳篷有沒有被雪壓垮。白天分配草場、調解兩家爭水、聽老人抱怨、派人巡邊；夜裡在牙帳擦刀，讀各部送來的刻木信契，常常忙到很晚。累極了會在議事時打瞌睡，被巴圖用手肘撞醒。</p></div>
+    <div class="jot"><h3>他有什麼嗜好？</h3><p>用小刀削木頭，替孩子們刻小馬、小羊、小狼。嗓子很好，會唱許多牧歌與古調，平常不輕易開口；夜裡偶爾彈兩下火不思。愛賽馬，和巴圖摔跤十次能贏七次，天晴時帶鷹出去放。燒羊骨問卜的時候會偷偷作弊。</p></div>
+    <div class="jot"><h3>怎麼看出他的心情？</h3><p>高興的時候尾巴藏不住，會一直掃。生氣的時候話變少，耳朵壓平，聲音更低更慢，族人都知道這時候別靠近。難過的時候，他會一個人走到馬群那邊，摸著馬脖子，一句話也不說。</p></div>
+    <div class="jot"><h3>他的字寫得好嗎？</h3><p>寫得歪。給赤那的信常常寫了又撕，撕了又寫。</p></div>
+    <div class="jot"><h3>他對孩子們怎麼樣？</h3><p>族裡每個孩子的名字與綽號他都記得，孩子們也最愛爬到他身上。跟孩子打雪仗的時候，他笑起來眼角會彎，露出一點犬齒。</p></div>
+    </div>
   </div>
 </section>
 
