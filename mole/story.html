@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>莫勒｜他不說的事｜抹茶屋</title>
+<meta name="description" content="北地狼族可汗莫勒。名字的由來、那一個冬天、牙帳裡的人、草原上的情話，以及他至今沒有說出口的真相。含劇透。">
+<meta property="og:title" content="莫勒｜他不說的事">
+<meta property="og:description" content="北地古語裡，莫勒是脊梁的意思。這一頁收著他不肯說的事。含劇透。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matchadev01.github.io/mole/story.html">
+<meta property="og:image" content="https://matchadev01.github.io/assets/jinwu/mol-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<style>
+:root{
+  --navy:#101b38;--navy2:#1a2a55;
+  --snow:#f4f1ea;--paper:#f1dcb4;
+  --ink:#1f1b16;--ink2:#3a332a;--mut:#7a6b55;
+  --cinnabar:#a8322b;--cinnabar2:#7f211c;
+  --gold:#c9a24a;--gold2:#f0cf7e;--gold3:#7a5418;
+  --turq:#2f8f8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--paper) url('https://matchadev01.github.io/assets/jinwu/paper.jpg') center top/100% auto repeat-y;color:var(--ink);font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;font-size:clamp(16px,4.2vw,18px);line-height:2;-webkit-font-smoothing:antialiased;letter-spacing:.02em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+
+/* 落雪 */
+.snow{position:fixed;inset:0;z-index:40;pointer-events:none;background:url('https://matchadev01.github.io/assets/jinwu/snow.webp?v=2') repeat;background-size:384px auto;opacity:.75;animation:fall 46s linear infinite}
+@keyframes fall{to{background-position:60px 768px}}
+
+/* 撕紙邊 */
+.band{position:relative;color:var(--snow)}
+.band>.tear{position:absolute;left:0;width:100%;height:auto;z-index:3;pointer-events:none}
+.band>.tear.t{top:0;transform:translateY(-62%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+.band>.tear.b{bottom:0;transform:translateY(62%);-webkit-mask-image:linear-gradient(to top,transparent,#000 35%);mask-image:linear-gradient(to top,transparent,#000 35%)}
+
+/* 封面 */
+.hero{min-height:100svh;background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/320px auto repeat;overflow:hidden;display:grid;grid-template-columns:1fr;align-items:end}
+.hero-art{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-start}
+.hero-art img{width:min(118vw,760px);margin-right:-12vw;margin-top:-2vh;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 58% 42%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 58% 42%,#000 55%,transparent 100%);opacity:0;filter:grayscale(1) brightness(1.6) contrast(.8);animation:ink 3.2s .2s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes ink{60%{filter:grayscale(.3) brightness(1.15) contrast(.95);opacity:1}to{filter:none;opacity:1}}
+.hero-text{position:relative;z-index:2;display:flex;align-items:flex-end;gap:18px;padding:0 6vw 15vh}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(84px,24vw,168px);font-weight:900;line-height:1;letter-spacing:.06em;color:var(--snow);text-shadow:0 4px 30px rgba(6,10,24,.9);opacity:0;animation:rise 1.6s 1.4s ease-out forwards}
+.hero .lines{writing-mode:vertical-rl;font-size:clamp(15px,4vw,18px);line-height:2.1;letter-spacing:.32em;color:#d9d2bf;text-shadow:0 2px 12px rgba(6,10,24,.95);opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
+.hero .lines b{font-weight:600;color:var(--gold2)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.warn{position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));left:16px;display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.2em;color:#e6dcc4}
+.stamp{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:5px;background:var(--cinnabar);color:#fbf4e6;font-size:13px;font-weight:900;line-height:1.05;letter-spacing:0;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px var(--cinnabar),inset 0 0 0 3px rgba(251,244,230,.85);transform:rotate(-5deg)}
+
+/* 紙卷正文 */
+.scroll{max-width:780px;margin:0 auto;padding:clamp(88px,16vw,150px) clamp(18px,5vw,40px) clamp(80px,14vw,130px)}
+.chapter{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,4vw,40px);margin-bottom:clamp(64px,12vw,110px)}
+.chapter:last-child{margin-bottom:0}
+.c-title{writing-mode:vertical-rl;display:flex;align-items:flex-start;gap:14px}
+.c-title h2{font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:.28em;line-height:1;color:var(--ink)}
+.c-title small{font-size:14px;letter-spacing:.4em;color:var(--cinnabar);padding-top:.4em}
+.c-body p{margin:0 0 1.15em;max-width:32em;color:var(--ink2);text-align:justify}
+.c-body p:last-child{margin-bottom:0}
+.c-body .say{color:var(--cinnabar2)}
+.pair{display:grid;grid-template-columns:1fr;gap:28px}
+.who h3{display:flex;align-items:baseline;gap:12px;margin-bottom:.4em;font-size:1.25em;font-weight:900;letter-spacing:.2em;color:var(--ink)}
+.who h3 span{font-size:.62em;font-weight:400;letter-spacing:.2em;color:var(--mut)}
+.cairn{float:right;width:min(44%,220px);margin:-10px -6px 10px 18px;shape-outside:url('https://matchadev01.github.io/assets/jinwu/cairn.webp');shape-margin:10px;filter:drop-shadow(0 8px 14px rgba(60,40,20,.25))}
+.cut{clear:both}
+.quote{margin:1.6em 0;padding:1.2em 1.4em;border-radius:14px;background:rgba(255,250,238,.55);border:1px solid rgba(201,162,74,.55);color:var(--ink)}
+.quote p{margin:0;color:var(--ink)}
+
+/* 紅氈：牙帳裡的人 */
+.felt{background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:clamp(110px,18vw,170px) clamp(16px,5vw,40px) clamp(120px,19vw,180px)}
+.felt .inner{max-width:980px;margin:0 auto}
+.band-h{text-align:center;margin-bottom:clamp(36px,7vw,60px)}
+.band-h h2{font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:.32em;padding-left:.32em;color:var(--gold2)}
+.band-h p{margin-top:.6em;font-size:.95em;letter-spacing:.12em;color:#e8cfb8}
+.side{margin-bottom:clamp(40px,8vw,64px)}
+.side:last-child{margin-bottom:0}
+.side-name{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:15px;letter-spacing:.4em;color:var(--gold2)}
+.side-name:before,.side-name:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(240,207,126,.6))}
+.side-name:after{background:linear-gradient(90deg,rgba(240,207,126,.6),transparent)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px 26px}
+.person{text-align:center}
+.person img{width:min(78%,250px);margin:0 auto -8px;filter:drop-shadow(0 10px 18px rgba(20,4,2,.55))}
+.person h3{font-size:1.3em;font-weight:900;letter-spacing:.3em;padding-left:.3em;color:#fbf0dc}
+.person .role{font-size:13px;letter-spacing:.3em;color:var(--gold2);margin:2px 0 10px}
+.person p{max-width:19em;margin:0 auto;font-size:.95em;line-height:1.95;color:#f0dfcf;text-align:left}
+
+/* 間奏 */
+.interlude{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;padding:clamp(70px,12vw,110px) 20px clamp(80px,13vw,120px);text-align:center}
+.interlude img{width:min(42vw,200px);filter:drop-shadow(0 10px 16px rgba(60,40,20,.28))}
+.interlude p{font-size:.95em;letter-spacing:.2em;color:var(--mut)}
+
+/* 夜色：草原上的情話 */
+.night{background:#0c1426 url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center/cover;padding:clamp(110px,18vw,170px) clamp(16px,5vw,40px) clamp(120px,19vw,180px)}
+.night:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.7),rgba(8,12,28,.82));z-index:0}
+.night .inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.night .lead{max-width:30em;margin:0 auto clamp(36px,7vw,56px);text-align:center;color:#e3dac6}
+.vows{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 40px}
+.vow{padding:20px 0 22px;border-top:1px solid rgba(240,207,126,.25)}
+.vow h3{font-size:1.12em;font-weight:900;letter-spacing:.3em;color:var(--gold2);margin-bottom:.35em}
+.vow p{font-size:.95em;line-height:1.95;color:#e9e1cf}
+.vow .his{display:block;margin-top:.55em;color:#9fd0c8}
+
+/* 封緘 */
+.sealed{max-width:780px;margin:0 auto;padding:clamp(110px,18vw,160px) clamp(18px,5vw,40px) 30px}
+.letter{position:relative;border-radius:16px;background:rgba(255,251,240,.6);border:1px solid rgba(201,162,74,.6);box-shadow:0 18px 40px -22px rgba(70,40,10,.45)}
+.letter summary{list-style:none;cursor:pointer;display:grid;justify-items:center;gap:14px;padding:42px 22px 34px;text-align:center}
+.letter summary::-webkit-details-marker{display:none}
+.letter summary h2{font-size:clamp(26px,6.5vw,36px);font-weight:900;letter-spacing:.32em;padding-left:.32em;color:var(--ink)}
+.letter summary .hint{max-width:24em;font-size:.95em;color:var(--mut)}
+.arrow-seal{position:relative;width:min(100%,360px);height:90px}
+.arrow-seal .shaft{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,#6e4e1f,#efd38c 30%,#c9a24a 70%,#6e4e1f)}
+.arrow-seal .head{position:absolute;right:-2px;top:50%;width:26px;height:20px;margin-top:-10px;background:linear-gradient(90deg,#c9a24a,#f6e3a8);clip-path:polygon(0 0,100% 50%,0 100%,22% 50%)}
+.arrow-seal .fletch{position:absolute;left:0;top:50%;width:34px;height:22px;margin-top:-11px;background:linear-gradient(90deg,#3a2a18,#7a5418);clip-path:polygon(0 0,100% 40%,100% 60%,0 100%,30% 50%)}
+.wax{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 36% 32%,#d0544a,var(--cinnabar) 45%,var(--cinnabar2) 80%);box-shadow:0 0 0 5px rgba(168,50,43,.25),0 6px 14px rgba(90,20,15,.45),inset 0 -4px 8px rgba(60,10,8,.45);display:flex;align-items:center;justify-content:center;transition:transform .5s ease}
+.wax:before{content:"";position:absolute;inset:11px;border-radius:50%;border:1.5px solid rgba(255,220,200,.45)}
+.wax span{font-size:30px;font-weight:900;color:#f8dccf;text-shadow:0 1px 0 rgba(90,20,15,.6)}
+.letter summary:hover .wax{transform:rotate(-8deg) scale(1.04)}
+.open-btn{display:inline-block;margin-top:2px;padding:.5em 1.6em;border-radius:999px;background:var(--navy);color:var(--snow);font-size:.95em;letter-spacing:.3em;padding-left:1.9em}
+.letter[open] .open-btn{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px rgba(122,107,85,.4)}
+.letter[open] .wax{transform:translate(-160%,0) rotate(-24deg);opacity:.35}
+.truth{padding:4px clamp(22px,6vw,56px) 46px;animation:unfold .8s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.truth h3{margin:1.6em 0 .6em;font-size:1.15em;font-weight:900;letter-spacing:.25em;color:var(--cinnabar)}
+.truth h3:first-child{margin-top:.4em}
+.truth p{margin:0 0 1.1em;color:var(--ink2);text-align:justify}
+.letter-label .when-open{display:none}
+.letter[open] .letter-label .when-open{display:inline}
+.letter[open] .letter-label .when-closed{display:none}
+
+/* 瑣記 */
+.notes{max-width:780px;margin:0 auto;padding:clamp(70px,12vw,110px) clamp(18px,5vw,40px) 40px}
+.notes .band-h h2{color:var(--ink)}
+.notes .band-h p{color:var(--mut)}
+.q{border-top:1px solid rgba(122,84,24,.3)}
+.q:last-of-type{border-bottom:1px solid rgba(122,84,24,.3)}
+.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;font-weight:600;letter-spacing:.12em;color:var(--ink)}
+.q summary::-webkit-details-marker{display:none}
+.q summary:after{content:"+";flex:none;font-weight:400;font-size:1.3em;line-height:1;color:var(--cinnabar);transition:transform .3s}
+.q[open] summary:after{transform:rotate(45deg)}
+.q .a{padding:0 4px 18px;color:var(--ink2)}
+.q .a p{margin:0 0 .8em}
+.q .a p:last-child{margin:0}
+
+/* 尾 */
+.foot{max-width:780px;margin:0 auto;padding:40px clamp(18px,5vw,40px) calc(90px + env(safe-area-inset-bottom,0px));text-align:center}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:46px}
+.links a{display:block;padding:18px 20px;border-radius:14px;text-decoration:none;text-align:left;transition:transform .25s}
+.links a:hover{transform:translateY(-2px)}
+.links .l1{background:var(--navy);color:var(--snow)}
+.links .l2{background:var(--cinnabar);color:#fbf0e4}
+.links b{display:block;font-size:1.1em;letter-spacing:.25em;margin-bottom:.2em}
+.links span{font-size:.9em;opacity:.85;line-height:1.7;display:block}
+.colophon{font-size:14px;letter-spacing:.5em;padding-left:.5em;color:#a08e70}
+
+@media (min-width:720px){
+  .hero-art img{width:min(70vw,820px);margin-right:-2vw;margin-top:0}
+  .hero-text{padding:0 9vw 14vh}
+  .pair{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .snow{animation:none}
+  .hero-art img,.hero h1,.hero .lines{animation:none;opacity:1;filter:none}
+  .truth{animation:none}
+  .wax,.links a,.q summary:after{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<header class="band hero">
+  <div class="warn"><span class="stamp">劇透</span>含劇透，建議玩過再看</div>
+  <div class="hero-art"><img src="https://matchadev01.github.io/assets/jinwu/mol-portrait.webp" alt="莫勒，白狼族的可汗，白髮披著狼皮大氅" width="832" height="1216"></div>
+  <div class="hero-text">
+    <h1>莫勒</h1>
+    <p class="lines">北地古語裡　莫勒是<b>脊梁</b><br>這一頁收著　他不肯說的事</p>
+  </div>
+  <img class="tear b" src="https://matchadev01.github.io/assets/jinwu/tear-bottom.webp?v=1" alt="">
+</header>
+
+<main>
+<div class="scroll">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="c-title"><h2 id="c1">名字</h2><small>父與母</small></div>
+    <div class="c-body">
+      <p>莫勒這個名字，是父親毗伽替他取的。北地的古語裡，這兩個字是脊梁的意思；父親給長子取這樣的名字，盼的是他將來撐得起一族的重量。</p>
+      <div class="pair">
+        <div class="who">
+          <h3>毗伽<span>前任可汗　有智慧的人</span></h3>
+          <p>毗伽是白狼，生得溫和，說話也慢，在草原上倒更像一個讀書人。他的帳裡常年擺著一副棋盤，閒時煮茶下棋，夜裡便圍著火塘講狼祖的故事；後來族人圍火聽老人說古的習慣，便是從他開始的。</p>
+          <p>他極少動怒，真正生氣的時候反而安靜下來。莫勒的刀法是他手把手教的，腰間那把彎刀也是他留下的遺物。莫勒長得像父親，連生氣時話越說越少、聲音越壓越低，都是學他的。</p>
+        </div>
+        <div class="who">
+          <h3>布莉瑪<span>可敦　母狼</span></h3>
+          <p>布莉瑪自北地另一支部族和親而來，身形纖長，一雙冰藍的眼睛，五官生得銳利，赤那像她。她初入狼帳時處處頂撞毗伽，毗伽卻從不惱，只是每晚講故事給她聽，日子久了，兩人竟成了草原上出了名的恩愛夫妻。</p>
+          <p>她嗓門大，愛笑，常哼牧歌，罵完了人又偷偷塞東西給對方。騎射不輸族中男兒，莫勒的弓便是她教的。莫勒束髮的那條皮繩，是她留下的。</p>
+        </div>
+      </div>
+      <div class="quote"><p>布莉瑪久病多年，身子一年虛過一年，卻仍硬撐著出去騎馬。莫勒十六歲那年冬天，她終究沒能熬過去。從那以後，莫勒把母親教他的弓，一箭一箭教給了十歲的赤那；他是赤那的哥哥，也成了半個阿爸。</p></div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="c-title"><h2 id="c2">那一個冬天</h2><small>戰敗與質子</small></div>
+    <div class="c-body">
+      <img class="cairn" src="https://matchadev01.github.io/assets/jinwu/cairn.webp" alt="雪地裡堆起的殺人石，石堆上插著一把刀" width="1024" height="1536" loading="lazy">
+      <p>莫勒二十歲那年，北地敗給了金烏。毗伽重傷回營，人已油盡燈枯。莫勒白天替父親處理族務，夜裡守在床邊，眼看著父親的氣息一日弱過一日。</p>
+      <p>戰敗的一方要送質子。父親已經起不了身，是莫勒點了頭，讓十四歲的赤那去長安。送行那天他始終沒有掉一滴眼淚，直到再也望不見弟弟的身影，才轉身回帳，將所有的情緒一口吞了下去。毗伽撐過了那個冬天才走，臨終前握著他的手，斷斷續續只叮囑了一句：<span class="say">「撐住。」</span></p>
+      <p>那個冬天，族人四散，糧草告急。莫勒一帳一帳把人找回來，分食時先給老弱，自己最後才吃，即便如此，仍有人凍死，也有人餓死。他後來說起許多事都很平靜，唯獨這段日子，他從不多提。</p>
+      <p>也是在那一年，他放過了一個跪地求饒的敵軍斥候。那人轉身便引來了夜襲，營裡染了血。自此以後，莫勒對敵人再不給第二次機會。</p>
+      <div class="quote cut"><p>北地人死後，墓前會立起石頭，殺一個敵人便立一塊，石頭的數目就是一生的分量。族人提起莫勒，總說他將來墓前的石頭，大概會排得比誰都長。</p></div>
+      <p>赤那在長安為質的那幾年，莫勒在帳外站過許多個整夜，暗中為弟弟布下好幾條退路，也與長安的太子有過極隱密的書信往來。直到三年前赤那脫身、北地與大烏朝議和，他才受封為可汗。</p>
+      <p>如今弟弟仍留在長安讀書，聽說已有了心上人，他心頭繃了多年的那根弦，總算鬆了一些。赤那的信寫得不多，每一封他都會讀上許多遍。所以第一次看見你頸上的銅項圈時，他想起的是赤那十四歲那年，在長安的秋獵上被人當眾丟了一只金項圈的事。</p>
+    </div>
+  </section>
+
+</div>
+
+<section class="band felt" aria-labelledby="people">
+  <img class="tear t" src="https://matchadev01.github.io/assets/jinwu/tear-top.webp?v=1" alt="">
+  <div class="inner">
+    <div class="band-h"><h2 id="people">牙帳裡的人</h2><p>你在北地會遇見的人</p></div>
+    <div class="side">
+      <div class="side-name">狼族</div>
+      <div class="people">
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-batu.webp" alt="巴圖，黑髮的狼衛長" width="520" height="520" loading="lazy">
+          <h3>巴圖</h3><div class="role">狼衛長</div>
+          <p>與莫勒一起長大的兄弟，兩人吵嘴打架的次數，遠比說心裡話多。他對豺族恨意最深，一開始也最防你。服從可汗，卻會當面頂撞；宴席上莫勒喝不了的酒，多半偷偷倒進了他的碗裡。</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-aya.webp" alt="阿婭婆，裹著白頭巾的老婦人" width="520" height="520" loading="lazy">
+          <h3>阿婭婆</h3><div class="role">照料你起居的人</div>
+          <p>丈夫與兒子都死在豺族手下。她嘴上刻薄，手上卻照顧得周到，冷了塞手爐，餓了端奶茶，嘴裡照樣唸個不停。她是布莉瑪的好友，看著莫勒長大，也是莫勒唯一會乖乖聽話的人。</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-chinua.webp" alt="赤那，白髮藍眼的少年" width="520" height="520" loading="lazy">
+          <h3>赤那</h3><div class="role">莫勒的弟弟</div>
+          <p>如今已是自由身，與赫連燿一同留在長安讀書，極少回北地。他不會出現在冬營裡，只會出現在信上，出現在莫勒偷偷藏起來的那一小包柿餅裡。</p>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="side-name">豺族</div>
+      <div class="people">
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-kule.webp" alt="庫勒，戴毛帽的紅髮男子" width="520" height="520" loading="lazy">
+          <h3>庫勒</h3><div class="role">你的叔父　豺族首領</div>
+          <p>兄長戰死後繼任首領，今冬與狼族簽下和約，將你送進狼帳。他笑臉迎人，說話滴水不漏。送行那天，是他當著全族的面替你扣上了銅項圈。</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-yana.webp" alt="雅娜，紅髮的女子" width="520" height="520" loading="lazy">
+          <h3>雅娜</h3><div class="role">你的繼母　叔父的可敦</div>
+          <p>父親死後，她依收繼婚改嫁叔父。你的嫁衣是她親手換上的，最後一顆扣子繫好時，她只對你說了一句：<span style="color:var(--gold2)">「別回來。」</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="tear b" src="https://matchadev01.github.io/assets/jinwu/tear-bottom.webp?v=1" alt="">
+</section>
+
+<div class="interlude" aria-hidden="true">
+  <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
+  <p>牙帳前立著一桿狼頭纛，金狼頭正對著北風。</p>
+</div>
+
+<section class="band night" aria-labelledby="vows">
+  <img class="tear t" src="https://matchadev01.github.io/assets/jinwu/tear-top.webp?v=1" alt="">
+  <div class="inner">
+    <div class="band-h"><h2 id="vows">草原上的情話</h2></div>
+    <p class="lead">北地人不把愛掛在嘴上，心事都託在物件裡，唱進歌裡。和親給的不過是一個名分，所以成了親的夫妻，夜裡照樣在帳外唱歌、替對方解下髮繩；草原上的老人說，這叫把婚事做成真的。</p>
+    <div class="vows">
+      <div class="vow"><h3>解髮繩</h3><p>狼族的長辮只容至親之人觸碰。解下束髮的皮繩繫在誰的腕上，便是許了誰一生。<span class="his">莫勒那一條，是母親的遺物。</span></p></div>
+      <div class="vow"><h3>縫護腕</h3><p>替心上人縫一副護腕，針腳歪斜也無妨，要看的是對方肯不肯日日戴在身上，任旁人如何取笑也不摘。</p></div>
+      <div class="vow"><h3>狼牙</h3><p>少年頭一回獨自獵得野狼，便把狼牙串成項鍊戴一輩子。摘下來交到誰手上，便是將性命交給了誰。<span class="his">莫勒頸上那串，是十五歲那年獵的。</span></p></div>
+      <div class="vow"><h3>夜歌</h3><p>冬夜裡立在心上人帳外唱歌，帳簾不掀，歌便不停；今夜不掀，明夜再來。<span class="his">阿婭婆年輕時，有人在她帳外唱了整整一個冬天。</span></p></div>
+      <div class="vow"><h3>刻名箭</h3><p>正月賽會上，把心上人的名字刻在箭桿上射出去，箭飛得越遠，情意越深。射完還得親自尋回那支箭，雙手奉給對方。</p></div>
+      <div class="vow"><h3>跳火堆</h3><p>開春轉場前一夜，全族依次躍過大火，喊出心願。兩個人牽著手一同躍過，這一年便不會分開。<span class="his">莫勒總是最後一個跳。</span></p></div>
+      <div class="vow"><h3>星星</h3><p>草原上的人相信死後會化作星星。相愛的兩人一起揀定一顆，約好誰先走了，便到那顆星底下等另一個。<span class="his">他的父母，在天上各有一顆。</span></p></div>
+      <div class="vow"><h3>合火</h3><p>成親那日，兩家各從火塘取一把火，合成新帳的第一把火。火一旦合了，便再分不出哪一簇來自誰家。<span class="his">你沒有娘家火可帶，是阿婭婆替你取了這一把。</span></p></div>
+      <div class="vow"><h3>踏雪印</h3><p>雪地裡踩著對方的腳印走，便是願意同走一條路。狼一生只認一個伴侶，認定了的人，他會放慢腳步等你跟上。</p></div>
+    </div>
+  </div>
+  <img class="tear b" src="https://matchadev01.github.io/assets/jinwu/tear-bottom.webp?v=1" alt="">
+</section>
+
+<section class="sealed" aria-labelledby="truth">
+  <details class="letter">
+    <summary>
+      <h2 id="truth">封緘</h2>
+      <div class="arrow-seal" aria-hidden="true"><div class="shaft"></div><div class="fletch"></div><div class="head"></div><div class="wax"><span>狼</span></div></div>
+      <p class="hint">北地的信契刻木為數，附一支金鏃箭，以蠟封緘。這一封裡寫的，是莫勒到現在都沒有對你說出口的事。</p>
+      <span class="open-btn letter-label"><span class="when-closed">揭開蠟封</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="truth">
+      <h3>你父親是怎麼死的</h3>
+      <p>三年前，豺族與狼族交戰，你的父親率前鋒迎敵。叔父庫勒卻在陣中撤走了自己的人馬，讓兄長孤軍深入，再從背後放箭。那支致命的箭自背後射入，箭羽是豺族的。</p>
+      <p>莫勒那天就在陣前，看得一清二楚。仗打完以後，是他替你父親收的屍。豺族對外宣稱首領死於狼箭，叔父送你出嫁前，也是這樣告訴你的。</p>
+      <h3>他為什麼不說</h3>
+      <p>他手上沒有證據，你未必肯信。更要緊的是，你一旦知道了真相，便成了叔父非除掉不可的人。所以他寧可讓你恨著他。你還以為他殺了你父親的時候，咬他、打他、罵他，他都受著，一句也不解釋。</p>
+      <h3>叔父的局</h3>
+      <p>雅娜在前任首領生前便與庫勒有私情，兄長之死，與他們兩人都脫不了干係。至於這一紙和約，本來就是一個局：庫勒打算在三月底開春轉場時毀約犯邊。按草原的規矩，盟約破裂，質子可殺；狼族殺了你，叔父既除掉了前任的血脈，又能以狼族殺害豺族嫡子為由，煽動諸部共討狼族。</p>
+      <p>莫勒早就看穿了，也早就知道你是被丟出來的那顆棋子。他暗中加派狼衛守邊，盯緊隨你而來的豺族使者，卻始終沒有動你。這裡頭一半是算計，另一半是別的什麼，連他自己也分不清。</p>
+      <h3>開春以後</h3>
+      <p>豺族一旦犯邊，族中必定有人要求照規矩殺了你。到那時，他會怎麼做，取決於你們之間已經走到了哪一步。</p>
+    </div>
+  </details>
+</section>
+
+<section class="notes" aria-labelledby="notes">
+  <div class="band-h"><h2 id="notes">瑣記</h2><p>關於他的一些小事</p></div>
+  <details class="q"><summary>莫勒幾歲？生辰是哪天？</summary><div class="a"><p>二十五歲。生辰是三月廿五，金牛座，他自己老是忘記。那天一早阿婭婆會端來紅棗奶粥，孩子們排隊送上自己做的小東西，巴圖則年年故意送他喝不了的烈酒。</p></div></details>
+  <details class="q"><summary>他愛吃什麼？</summary><div class="a"><p>手抓羊肉配粗鹽、奶皮子泡炒米，還有烤得焦脆的羊尾油。最偏愛的是赤那從長安寄來的柿餅，一年只有一小包，他總藏起來慢慢吃，被孩子們發現了就只好分光。</p></div></details>
+  <details class="q"><summary>他有什麼怕的？</summary><div class="a"><p>酒量很差，馬奶酒喝上三碗便臉紅。討厭魚的腥味，怕苦，喝藥要皺著眉一口灌下去。金烏使節帶來的甜膩糕點和薰香，他都不太喜歡。耳朵後面怕癢。</p></div></details>
+  <details class="q"><summary>他平常都在做什麼？</summary><div class="a"><p>天還沒亮就起身巡營，看馬群、羊圈，看帳篷有沒有被雪壓垮。白天分配草場、調解兩家爭水、聽老人抱怨、派人巡邊；夜裡在牙帳擦刀，讀各部送來的刻木信契，常常忙到很晚。累極了會在議事時打瞌睡，被巴圖用手肘撞醒。</p></div></details>
+  <details class="q"><summary>他有什麼嗜好？</summary><div class="a"><p>用小刀削木頭，替孩子們刻小馬、小羊、小狼。嗓子很好，會唱許多牧歌與古調，平常不輕易開口；夜裡偶爾彈兩下火不思。愛賽馬，和巴圖摔跤十次能贏七次，天晴時帶鷹出去放。燒羊骨問卜的時候會偷偷作弊。</p></div></details>
+  <details class="q"><summary>怎麼看出他的心情？</summary><div class="a"><p>高興的時候尾巴藏不住，會一直掃。生氣的時候話變少，耳朵壓平，聲音更低更慢，族人都知道這時候別靠近。難過的時候，他會一個人走到馬群那邊，摸著馬脖子，一句話也不說。</p></div></details>
+  <details class="q"><summary>他的字寫得好嗎？</summary><div class="a"><p>寫得歪。給赤那的信常常寫了又撕，撕了又寫。</p></div></details>
+</section>
+
+<footer class="foot">
+  <div class="links">
+    <a class="l1" href="https://cherrienoir.neocities.org/dawu/" target="_blank" rel="noopener"><b>大烏朝名冊</b><span>大烏朝的世界觀與角色名帖，由櫻桃製作</span></a>
+  </div>
+  <div class="colophon">金烏　北地卷</div>
+</footer>
+</main>
+
+<a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script>
+</body>
+</html>
