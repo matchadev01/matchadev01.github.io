@@ -56,7 +56,7 @@ a{color:inherit}
 .stamp{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:5px;background:var(--cinnabar);color:#fbf4e6;font-size:13px;font-weight:900;line-height:1.05;letter-spacing:0;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px var(--cinnabar),inset 0 0 0 3px rgba(251,244,230,.85);transform:rotate(-5deg)}
 
 /* 紙卷正文 */
-.scroll{max-width:780px;margin:0 auto;padding:clamp(88px,16vw,150px) clamp(18px,5vw,40px) clamp(80px,14vw,130px)}
+.scroll{max-width:780px;margin:0 auto;padding:calc(13vw + 44px) clamp(18px,5vw,40px) calc(13vw + 40px)}
 .chapter{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,4vw,40px);margin-bottom:clamp(64px,12vw,110px)}
 .chapter:last-child{margin-bottom:0}
 .c-title{writing-mode:vertical-rl;display:flex;align-items:flex-start;gap:14px}
@@ -74,7 +74,7 @@ a{color:inherit}
 .quote p{margin:0;color:var(--ink)}
 
 /* 紅氈：牙帳裡的人 */
-.felt{background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:clamp(110px,18vw,170px) clamp(16px,5vw,40px) clamp(120px,19vw,180px)}
+.felt{background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:calc(13vw + 56px) clamp(16px,5vw,40px) calc(13vw + 64px)}
 .felt .inner{max-width:980px;margin:0 auto}
 .band-h{text-align:center;margin-bottom:clamp(36px,7vw,60px)}
 .band-h h2{font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:.32em;padding-left:.32em;color:var(--gold2)}
@@ -92,12 +92,12 @@ a{color:inherit}
 .person p{max-width:19em;margin:0 auto;font-size:.95em;line-height:1.95;color:#f0dfcf;text-align:left}
 
 /* 間奏 */
-.interlude{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;padding:clamp(70px,12vw,110px) 20px clamp(80px,13vw,120px);text-align:center}
-.interlude img{width:min(42vw,200px);filter:drop-shadow(0 10px 16px rgba(60,40,20,.28))}
+.interlude{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;padding:calc(13vw + 40px) 20px calc(13vw + 56px);text-align:center}
+.interlude img{width:clamp(150px,20vw,300px);filter:drop-shadow(0 10px 16px rgba(60,40,20,.28))}
 .interlude p{font-size:.95em;letter-spacing:.2em;color:var(--mut)}
 
 /* 夜色：草原上的情話 */
-.night{background:#0c1426 url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center/cover;padding:clamp(110px,18vw,170px) clamp(16px,5vw,40px) clamp(120px,19vw,180px)}
+.night{background:#0c1426 url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center/cover;padding:calc(13vw + 56px) clamp(16px,5vw,40px) calc(13vw + 64px)}
 .night:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.7),rgba(8,12,28,.82));z-index:0}
 .night .inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
 .night .lead{max-width:30em;margin:0 auto clamp(36px,7vw,56px);text-align:center;color:#e3dac6}
@@ -108,7 +108,7 @@ a{color:inherit}
 .vow .his{display:block;margin-top:.55em;color:#9fd0c8}
 
 /* 封緘 */
-.sealed{max-width:780px;margin:0 auto;padding:clamp(110px,18vw,160px) clamp(18px,5vw,40px) 30px}
+.sealed{max-width:780px;margin:0 auto;padding:calc(13vw + 48px) clamp(18px,5vw,40px) 30px}
 .letter{position:relative;border-radius:16px;background:rgba(255,251,240,.6);border:1px solid rgba(201,162,74,.6);box-shadow:0 18px 40px -22px rgba(70,40,10,.45)}
 .letter summary{list-style:none;cursor:pointer;display:grid;justify-items:center;gap:14px;padding:42px 22px 34px;text-align:center}
 .letter summary::-webkit-details-marker{display:none}
