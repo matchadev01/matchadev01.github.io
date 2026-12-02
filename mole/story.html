@@ -46,13 +46,14 @@ a{color:inherit}
 
 /* 封面 */
 .hero{min-height:100svh;overflow:hidden;color:var(--snow);background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/steppe-night.webp') center bottom/cover no-repeat}
-.hero:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 70% at 70% 45%,rgba(6,10,26,.15),rgba(6,10,26,.55) 70%),linear-gradient(180deg,rgba(6,10,26,.62),rgba(6,10,26,.38) 45%,rgba(6,10,26,.78))}
-.hero-art{position:absolute;z-index:1;right:-14vw;bottom:0;width:min(120vw,780px)}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(6,10,26,.7),transparent 60%),radial-gradient(ellipse 60% 70% at 70% 45%,rgba(6,10,26,.15),rgba(6,10,26,.55) 70%),linear-gradient(180deg,rgba(6,10,26,.62),rgba(6,10,26,.38) 45%,rgba(6,10,26,.78))}
+.hero-art{position:absolute;z-index:1;right:-12vw;top:4svh;width:min(106vw,640px)}
+.hero-art img{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 92%)!important;mask-image:linear-gradient(to bottom,#000 58%,transparent 92%)!important}
 .hero-art img{width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);opacity:0;filter:grayscale(1) brightness(1.5) contrast(.8);animation:ink 3.2s .2s cubic-bezier(.3,.6,.2,1) forwards}
 @keyframes ink{60%{filter:grayscale(.3) brightness(1.12) contrast(.95);opacity:1}to{filter:none;opacity:1}}
 .hero-text{position:absolute;z-index:2;left:clamp(20px,7vw,140px);bottom:clamp(90px,16vh,190px);display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,30px)}
 .hero h1{writing-mode:vertical-rl;font-size:clamp(84px,11vw,210px);font-weight:900;line-height:1;letter-spacing:.06em;color:var(--snow);text-shadow:0 6px 40px rgba(4,8,22,.85);opacity:0;animation:rise 1.6s 1.4s ease-out forwards}
-.hero .lines{writing-mode:vertical-rl;font-size:clamp(15px,1.2vw + 8px,22px);line-height:2.2;letter-spacing:.32em;color:#e4ddcb;text-shadow:0 2px 14px rgba(4,8,22,.95);opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
+.hero .lines{position:relative;z-index:2;writing-mode:vertical-rl;font-size:clamp(15px,1.2vw + 8px,22px);line-height:1.9;letter-spacing:.32em;color:#e4ddcb;text-shadow:0 2px 14px rgba(4,8,22,.95);opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
 .hero .lines b{font-weight:600;color:var(--gold2)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .warn{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));left:clamp(16px,3vw,40px);display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.2em;color:#e6dcc4;text-shadow:0 1px 8px rgba(4,8,22,.9)}
@@ -142,6 +143,7 @@ a{color:inherit}
 .truth .col>h3:first-child{margin-top:.2em}
 .truth p{margin:0 0 1.05em;color:var(--ink2);text-align:justify}
 .truth .last{margin-top:1.2em;text-align:center;color:var(--ink)}
+.truth .coda{max-width:30em;margin:1.4em auto 0;padding-top:1.2em;border-top:1px solid rgba(168,50,43,.25);text-align:center;font-weight:600;letter-spacing:.08em;color:var(--cinnabar2)}
 
 /* 瑣記：掛軸 */
 .notes{padding-top:clamp(90px,10vw,150px);padding-bottom:50px}
@@ -183,7 +185,8 @@ a{color:inherit}
 
 /* 寬螢幕 */
 @media (min-width:900px){
-  .hero-art{right:max(0px,(100vw - 1560px)/2);width:auto;height:min(98svh,1240px)}
+  .hero-art{right:max(0px,(100vw - 1560px)/2);top:auto;bottom:0;width:auto;height:min(98svh,1240px)}
+  .hero-art img{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)!important;mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)!important}
   .hero-art img{height:100%;width:auto}
   .hero:before{background:radial-gradient(ellipse 42% 75% at 72% 50%,rgba(6,10,26,.12),rgba(6,10,26,.5) 75%),linear-gradient(90deg,rgba(6,10,26,.78),rgba(6,10,26,.42) 55%,rgba(6,10,26,.5)),linear-gradient(180deg,rgba(6,10,26,.45),transparent 40%,rgba(6,10,26,.7))}
   .parents{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,90px)}
@@ -206,6 +209,12 @@ a{color:inherit}
   .link-card{grid-template-columns:auto 1fr auto;padding:26px 34px}
   .link-card:after{content:"›";font-size:1.6em;color:var(--gold2)}
 }
+@media (max-width:899px) and (max-height:720px){
+  .hero-art{width:min(92vw,520px);right:-8vw}
+  .hero h1{font-size:72px}
+  .hero .lines{font-size:13px}
+  .hero-text{bottom:80px}
+}
 @media (max-width:899px){
   .letter[open] .tally{width:min(30%,130px);opacity:.8}
 }
@@ -226,7 +235,7 @@ a{color:inherit}
   <div class="hero-art"><img src="https://matchadev01.github.io/assets/jinwu/mol-portrait.webp" alt="莫勒，白狼族的可汗，白髮披著狼皮大氅" width="832" height="1216"></div>
   <div class="hero-text">
     <h1>莫勒</h1>
-    <p class="lines">北地古語裡　莫勒是<b>脊梁</b><br>這一頁收著　他不肯說的事</p>
+    <p class="lines">北地古語中，<br>「莫勒」意為「<b>脊梁</b>」。<br>這一卷所載，<br>皆是他緘口不言的過往。</p>
   </div>
 </header>
 
@@ -236,22 +245,22 @@ a{color:inherit}
   <div class="ch-grid">
     <div class="c-title"><h2 id="c1">名字</h2><small>父與母</small></div>
     <div class="prose">
-      <p>莫勒這個名字，是父親毗伽替他取的。北地的古語裡，這兩個字是脊梁的意思；父親給長子取這樣的名字，盼的是他將來撐得起一族的重量。</p>
+      <p>莫勒之名，乃其父毗伽所賜。北地古語中，此二字作「脊梁」解。父為長子定名如此，所期者，唯願他來日能以雙肩撐起一族之重。</p>
       <div class="parents">
         <div class="parent">
           <img class="ring" src="https://matchadev01.github.io/assets/jinwu/npc-bilge.webp" alt="毗伽，白髮綠眼的前任可汗" width="600" height="600" loading="lazy">
-          <h3>毗伽<span>前任可汗　有智慧的人</span></h3>
-          <p>毗伽是白狼，生得溫和，說話也慢，在草原上倒更像一個讀書人。他的帳裡常年擺著一副棋盤，閒時煮茶下棋，夜裡便圍著火塘講狼祖的故事；後來族人圍火聽老人說古的習慣，便是從他開始的。</p>
-          <p>他極少動怒，真正生氣的時候反而安靜下來。莫勒的刀法是他手把手教的，腰間那把彎刀也是他留下的遺物。莫勒長得像父親，連生氣時話越說越少、聲音越壓越低，都是學他的。</p>
+          <h3>毗伽<span>前任可汗・智者</span></h3>
+          <p>毗伽乃白狼一族，性情溫厚，語調舒緩，置身大漠草原之上，反倒透著幾分中原書生的儒雅。他帳中常年陳設棋枰一具，閒暇時煮茶對弈；入夜則圍坐火塘之畔，娓娓道來狼祖舊事。日後族人圍爐聽古之風，便是由他而起。</p>
+          <p>他平生極少動怒，一旦真正慍怒，反倒愈發沉靜。莫勒一身刀法皆由他親授，腰間所佩彎刀亦是其遺物。莫勒容貌肖父，連同動怒時寡言少語、聲線愈壓愈低的習性，亦如出一轍。</p>
         </div>
         <div class="parent">
           <img class="ring" src="https://matchadev01.github.io/assets/jinwu/npc-borima.webp" alt="布莉瑪，白髮冰藍眼的可敦，背著箭袋" width="600" height="600" loading="lazy">
-          <h3>布莉瑪<span>可敦　母狼</span></h3>
-          <p>布莉瑪自北地另一支部族和親而來，身形纖長，一雙冰藍的眼睛，五官生得銳利，赤那像她。她初入狼帳時處處頂撞毗伽，毗伽卻從不惱，只是每晚講故事給她聽，日子久了，兩人竟成了草原上出了名的恩愛夫妻。</p>
-          <p>她嗓門大，愛笑，常哼牧歌，罵完了人又偷偷塞東西給對方。騎射不輸族中男兒，莫勒的弓便是她教的。莫勒束髮的那條皮繩，是她留下的。</p>
+          <h3>布莉瑪<span>可敦・母狼</span></h3>
+          <p>布莉瑪自北地他部和親而來，身姿修長，雙眸如冰藍寒星，眉眼生得鋒利，幼子赤那便極似她。初入狼帳時，她事事與毗伽針鋒相對，毗伽卻從不見怪，唯每夜為她說書解悶。歲月流轉，二人竟成了草原上人人稱羨的伉儷。</p>
+          <p>她嗓音清亮，爽朗愛笑，常低哼牧歌；每每嘴上斥責過人，轉身又悄悄塞去吃食。其騎射之術不讓鬚眉，莫勒的弓法便出於她手，而莫勒束髮所用的那條舊皮繩，亦是她留下的念想。</p>
         </div>
       </div>
-      <div class="quote"><p>布莉瑪久病多年，身子一年虛過一年，卻仍硬撐著出去騎馬。莫勒十六歲那年冬天，她終究沒能熬過去。從那以後，莫勒把母親教他的弓，一箭一箭教給了十歲的赤那；他是赤那的哥哥，也成了半個阿爸。</p></div>
+      <div class="quote"><p>布莉瑪沉痾纏身多年，身子漸漸耗弱，卻仍硬撐著策馬馳騁。莫勒十六歲那年寒冬，她終究沒能熬過。自此以後，莫勒便將母親所授弓術，一箭一箭悉數傳予年僅十歲的赤那。他是赤那的長兄，亦成了這孩子半個阿爸。</p></div>
     </div>
   </div>
 </section>
@@ -262,19 +271,19 @@ a{color:inherit}
     <div class="winter">
       <figure class="farewell">
         <img src="https://matchadev01.github.io/assets/jinwu/winter-farewell.webp?v=2" alt="風雪裡，白色長髮的莫勒背對著畫面，望著遠去的送質隊伍" width="832" height="1216" loading="lazy">
-        <figcaption>送行那天，他始終沒有回頭看任何人。</figcaption>
+        <figcaption>送行那日，他始終未曾回首看過任何人。</figcaption>
       </figure>
       <div class="prose">
-        <p>莫勒二十歲那年，北地敗給了金烏。毗伽重傷回營，人已油盡燈枯。莫勒白天替父親處理族務，夜裡守在床邊，眼看著父親的氣息一日弱過一日。</p>
-        <p>戰敗的一方要送質子。父親已經起不了身，是莫勒點了頭，讓十四歲的赤那去長安。送行那天他始終沒有掉一滴眼淚，直到再也望不見弟弟的身影，才轉身回帳，將所有的情緒一口吞了下去。毗伽撐過了那個冬天才走，臨終前握著他的手，斷斷續續只叮囑了一句：<span class="say">「撐住。」</span></p>
-        <p>那個冬天，族人四散，糧草告急。莫勒一帳一帳把人找回來，分食時先給老弱，自己最後才吃，即便如此，仍有人凍死，也有人餓死。他後來說起許多事都很平靜，唯獨這段日子，他從不多提。</p>
-        <p>也是在那一年，他放過了一個跪地求饒的敵軍斥候。那人轉身便引來了夜襲，營裡染了血。自此以後，莫勒對敵人再不給第二次機會。</p>
+        <p>莫勒二十歲那年，北地兵敗於金烏。毗伽重傷還營，已是油盡燈枯之象。莫勒白日替父執掌族務，入夜便守在榻前，眼睜睜看著父親氣息漸消。</p>
+        <p>戰敗之部須遣質子。彼時父親已病重難起，是莫勒親自頷首，允了十四歲的赤那遠赴長安。送行當日，他硬是未落半滴眼淚，直至再也望不見幼弟的身影，方才轉身回帳，將滿腔悲慟盡數嚥入腹中。毗伽苦撐過那個寒冬方才撒手人寰，彌留之際緊握他的手，氣若遊絲，唯留下一句叮囑：<span class="say">「撐住。」</span></p>
+        <p>那年冬天，族人流離失散，糧草告急。莫勒冒著風雪四處尋回散落的族人；分食之時，必先緊著老弱，自己總是最後才動筷。即便如此，嚴冬之下依舊有人凍斃，亦有人餓殍。日後他談及諸多往事皆能雲淡風輕，唯獨那段歲月，他從不肯多言半句。</p>
+        <p>亦是在那一年，他心軟放過一名跪地求饒的敵軍斥候。不料那人轉身便引兵夜襲，致使營中血流成河。自此之後，莫勒面對仇敵，再不留半分餘地。</p>
         <div class="cairn-row">
           <img src="https://matchadev01.github.io/assets/jinwu/cairn.webp" alt="雪地裡堆起的殺人石，石堆上插著一把刀" width="1024" height="1536" loading="lazy">
-          <div class="quote"><p>北地人死後，墓前會立起石頭，殺一個敵人便立一塊，石頭的數目就是一生的分量。族人提起莫勒，總說他將來墓前的石頭，大概會排得比誰都長。</p></div>
+          <div class="quote"><p>北地舊俗，人死後墓前皆須壘石，生前每斬一敵便立一石，石堆之長短，便是此生功過之分量。族人私下談起莫勒，總道他日他百年之後，墓前所立之石，怕是要排得比誰都長。</p></div>
         </div>
-        <p>赤那在長安為質的那幾年，莫勒在帳外站過許多個整夜，暗中為弟弟布下好幾條退路，也與長安的太子有過極隱密的書信往來。直到三年前赤那脫身、北地與大烏朝議和，他才受封為可汗。</p>
-        <p>如今弟弟仍留在長安讀書，聽說已有了心上人，他心頭繃了多年的那根弦，總算鬆了一些。赤那的信寫得不多，每一封他都會讀上許多遍。所以第一次看見你頸上的銅項圈時，他想起的是赤那十四歲那年，在長安的秋獵上被人當眾丟了一只金項圈的事。</p>
+        <p>赤那入長安為質的那些年，莫勒曾無數次立於帳外枯等至天明，暗中為幼弟鋪設數條退路，甚至與長安太子有過極為隱密的鴻雁往來。直至三年前赤那得以脫身、北地與大烏朝議和，他方才正式受封為可汗。</p>
+        <p>如今幼弟仍留居長安求學，聽聞已有心儀之人，他心頭緊繃多年的那根弦，總算稍稍鬆緩了幾分。赤那家書寥寥，可每一封他皆要反覆展讀多遍。是以初見你頸間那枚銅項圈時，他腦海中浮現的，便是十四歲的赤那在長安秋獵之上，被人當眾擲去一隻金項圈的舊事。</p>
       </div>
     </div>
   </div>
@@ -282,24 +291,24 @@ a{color:inherit}
 
 <section class="band mt mb felt" aria-labelledby="people">
   <div class="wide">
-    <div class="band-h"><h2 id="people">牙帳裡的人</h2><p>你在北地會遇見的人</p></div>
+    <div class="band-h"><h2 id="people">牙帳裡的人</h2><p>你在北地將會遇見的故人與新識。</p></div>
     <div class="side">
       <div class="side-name">狼族</div>
       <div class="people">
         <div class="person">
           <img src="https://matchadev01.github.io/assets/jinwu/npc-batu.webp" alt="巴圖，黑髮的狼衛長" width="520" height="520" loading="lazy">
           <h3>巴圖</h3><div class="role">狼衛長</div>
-          <p>與莫勒一起長大的兄弟，兩人吵嘴打架的次數，遠比說心裡話多。他對豺族恨意最深，一開始也最防你。服從可汗，卻會當面頂撞；宴席上莫勒喝不了的酒，多半偷偷倒進了他的碗裡。</p>
+          <p>與莫勒自幼一同長大的生死兄弟，二人平日拌嘴角力的次數，遠多過促膝長談。他對豺族恨之入骨，初見時亦對你防備最深。他雖誓死效忠可汗，卻也敢當面頂撞；每逢宴飲，莫勒不勝酒力之時，杯中烈酒多半皆悄悄傾入了他的碗中。</p>
         </div>
         <div class="person">
           <img src="https://matchadev01.github.io/assets/jinwu/npc-aya.webp" alt="阿婭婆，裹著白頭巾的老婦人" width="520" height="520" loading="lazy">
-          <h3>阿婭婆</h3><div class="role">照料你起居的人</div>
-          <p>丈夫與兒子都死在豺族手下。她嘴上刻薄，手上卻照顧得周到，冷了塞手爐，餓了端奶茶，嘴裡照樣唸個不停。她是布莉瑪的好友，看著莫勒長大，也是莫勒唯一會乖乖聽話的人。</p>
+          <h3>阿婭婆</h3><div class="role">照料你起居的老人</div>
+          <p>夫君與獨子皆喪命於豺族刀下。她言語刻薄不饒人，手底下卻照料得無微不至——天寒便塞來手爐，腹飢便端上熱奶茶，嘴裡依舊絮叨不停。她是布莉瑪生前摯友，看著莫勒長大，亦是這草原上唯一能讓莫勒乖乖聽話之人。</p>
         </div>
         <div class="person">
           <img src="https://matchadev01.github.io/assets/jinwu/npc-chinua.webp" alt="赤那，白髮藍眼的少年" width="520" height="520" loading="lazy">
-          <h3>赤那</h3><div class="role">莫勒的弟弟</div>
-          <p>如今已是自由身，與赫連燿一同留在長安讀書，極少回北地。他不會出現在冬營裡，只會出現在信上，出現在莫勒偷偷藏起來的那一小包柿餅裡。</p>
+          <h3>赤那</h3><div class="role">莫勒之弟</div>
+          <p>如今已是自由之身，與赫連燿同留長安攻讀，極少返回北地。他不會現身於冬營之中，唯獨存在於一紙家書裡，存在於莫勒偷偷藏起的那一小包柿餅裡。</p>
         </div>
       </div>
     </div>
@@ -308,13 +317,13 @@ a{color:inherit}
       <div class="people two">
         <div class="person">
           <img src="https://matchadev01.github.io/assets/jinwu/npc-kule.webp" alt="庫勒，戴毛帽的紅髮男子" width="520" height="520" loading="lazy">
-          <h3>庫勒</h3><div class="role">你的叔父　豺族首領</div>
-          <p>兄長戰死後繼任首領，今冬與狼族簽下和約，將你送進狼帳。他笑臉迎人，說話滴水不漏。送行那天，是他當著全族的面替你扣上了銅項圈。</p>
+          <h3>庫勒</h3><div class="role">你的叔父・豺族首領</div>
+          <p>兄長戰死沙場後繼任首領之位，今冬與狼族締結和約，將你送入狼帳。他平日裡笑面迎人，言辭滴水不漏。送親那日，正是他當著全族之面，親手為你扣上了那枚銅項圈。</p>
         </div>
         <div class="person">
           <img src="https://matchadev01.github.io/assets/jinwu/npc-yana.webp" alt="雅娜，紅髮的女子" width="520" height="520" loading="lazy">
-          <h3>雅娜</h3><div class="role">你的繼母　叔父的可敦</div>
-          <p>父親死後，她依收繼婚改嫁叔父。你的嫁衣是她親手換上的，最後一顆扣子繫好時，她只對你說了一句：<span style="color:var(--gold2)">「別回來。」</span></p>
+          <h3>雅娜</h3><div class="role">你的繼母・叔父的可敦</div>
+          <p>你父親身故後，她依草原收繼婚舊俗改嫁叔父。你出嫁所穿的嫁衣由她親手替你換上，待最後一顆盤扣繫妥時，她只對你說了一句：<span style="color:var(--gold2)">「別回來。」</span></p>
         </div>
       </div>
     </div>
@@ -323,23 +332,23 @@ a{color:inherit}
 
 <div class="interlude">
   <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
-  <p>牙帳前立著一桿狼頭纛<br>金狼頭正對著北風</p>
+  <p>牙帳之前，高矗一桿狼頭大纛，<br>鎏金狼首正迎著凜冽北風。</p>
 </div>
 
 <section class="band mt mb night" aria-labelledby="vows">
   <div class="wide">
     <div class="band-h"><h2 id="vows">草原上的情話</h2></div>
-    <p class="lead">北地人不把愛掛在嘴上，心事都託在物件裡，唱進歌裡。和親給的不過是一個名分，所以成了親的夫妻，夜裡照樣在帳外唱歌、替對方解下髮繩；草原上的老人說，這叫把婚事做成真的。</p>
+    <p class="lead">北地兒女從不將情愛掛在嘴邊，滿腔心事皆寄託於器物之中，吟唱進歌謠裡。和親所予不過一紙空名，是以成了親的夫妻，入夜依舊會在帳外高歌、親手替彼此解下髮繩；草原上的長者常道，這才叫「把婚事做成真的」。</p>
     <div class="vows">
-      <div class="vow"><h3>解髮繩</h3><p>狼族的長辮只容至親之人觸碰。解下束髮的皮繩繫在誰的腕上，便是許了誰一生。<span class="his">莫勒那一條，是母親的遺物。</span></p></div>
-      <div class="vow"><h3>縫護腕</h3><p>替心上人縫一副護腕，針腳歪斜也無妨，要看的是對方肯不肯日日戴在身上，任旁人如何取笑也不摘。</p></div>
-      <div class="vow"><h3>狼牙</h3><p>少年頭一回獨自獵得野狼，便把狼牙串成項鍊戴一輩子。摘下來交到誰手上，便是將性命交給了誰。<span class="his">莫勒頸上那串，是十五歲那年獵的。</span></p></div>
-      <div class="vow"><h3>夜歌</h3><p>冬夜裡立在心上人帳外唱歌，帳簾不掀，歌便不停；今夜不掀，明夜再來。<span class="his">阿婭婆年輕時，有人在她帳外唱了整整一個冬天。</span></p></div>
-      <div class="vow"><h3>刻名箭</h3><p>正月賽會上，把心上人的名字刻在箭桿上射出去，箭飛得越遠，情意越深。射完還得親自尋回那支箭，雙手奉給對方。</p></div>
-      <div class="vow"><h3>跳火堆</h3><p>開春轉場前一夜，全族依次躍過大火，喊出心願。兩個人牽著手一同躍過，這一年便不會分開。<span class="his">莫勒總是最後一個跳。</span></p></div>
-      <div class="vow"><h3>星星</h3><p>草原上的人相信死後會化作星星。相愛的兩人一起揀定一顆，約好誰先走了，便到那顆星底下等另一個。<span class="his">他的父母，在天上各有一顆。</span></p></div>
-      <div class="vow"><h3>合火</h3><p>成親那日，兩家各從火塘取一把火，合成新帳的第一把火。火一旦合了，便再分不出哪一簇來自誰家。<span class="his">你沒有娘家火可帶，是阿婭婆替你取了這一把。</span></p></div>
-      <div class="vow"><h3>踏雪印</h3><p>雪地裡踩著對方的腳印走，便是願意同走一條路。狼一生只認一個伴侶，認定了的人，他會放慢腳步等你跟上。</p></div>
+      <div class="vow"><h3>解髮繩</h3><p>狼族長辮唯容至親之人觸碰。解下束髮皮繩繫於誰的腕間，便是許了誰一生一世。<span class="his">莫勒髮間那一條，乃是亡母遺物。</span></p></div>
+      <div class="vow"><h3>縫護腕</h3><p>替心上人親手縫製一副護腕，針腳歪斜亦無妨，所看重者，乃對方是否肯日日佩戴於身，任憑旁人如何取笑亦不肯摘下。</p></div>
+      <div class="vow"><h3>狼牙</h3><p>草原少年頭一回獨力獵得野狼，便會將狼牙串作項鍊佩戴終生。若將其摘下交予誰的手中，便是將性命全數託付給了誰。<span class="his">莫勒頸間所懸那串，是他十五歲那年親手獵得。</span></p></div>
+      <div class="vow"><h3>夜歌</h3><p>寒冬深夜立於心上人帳外低吟情歌，帳簾一日不掀，歌聲便一日不歇；今夜不掀，明夜再來。<span class="his">阿婭婆年少時，便曾有人在她帳外整整唱了一整個寒冬。</span></p></div>
+      <div class="vow"><h3>刻名箭</h3><p>正月賽會之上，將心上人之名刻於箭桿之上張弓射出，箭矢飛得愈遠，情意便愈深沉。射罷還須親自尋回那支箭，雙手鄭重奉予對方。</p></div>
+      <div class="vow"><h3>跳火堆</h3><p>開春轉場前夕，全族老少依序躍過熊熊篝火，高聲喊出心中祈願。若兩人十指緊扣一同躍過，這一年便永不分離。<span class="his">莫勒向來是最後一個躍過火堆之人。</span></p></div>
+      <div class="vow"><h3>星星</h3><p>草原人深信人死後魂魄將化作天上星辰。相愛之人會共同揀定一顆星子，約好誰先走一步，便先去那顆星子底下靜候另一人。<span class="his">他的雙親，在夜空中便各佔了一顆。</span></p></div>
+      <div class="vow"><h3>合火</h3><p>成親當日，兩家各從自家火塘取一簇火種，合為新帳的第一把爐火。火焰既已相融，便再也分不清哪一簇出自誰家。<span class="his">你無娘家火種可帶，是阿婭婆替你取來了這一把。</span></p></div>
+      <div class="vow"><h3>踏雪印</h3><p>茫茫雪原之上，一步一步踩著對方的足跡前行，便是甘願同走一條路。孤狼一生唯認一個伴侶，既已認定之人，他便會放緩腳步，靜待你跟上。</p></div>
     </div>
   </div>
 </section>
@@ -349,25 +358,26 @@ a{color:inherit}
     <summary>
       <img class="tally" src="https://matchadev01.github.io/assets/jinwu/tally.webp" alt="以皮繩捆起的刻木信契，綁著一支金鏃箭，蓋著朱紅狼紋蠟封" width="560" height="818" loading="lazy">
       <h2 id="truth">封緘</h2>
-      <p class="hint">北地的信契刻木為數，附一支金鏃箭，以蠟封緘。這一封裡寫的，是莫勒到現在都沒有對你說出口的事。</p>
+      <p class="hint">刻木為信，佐以金鏃箭一支，蠟印既落，便再難回頭。這封書裡所藏，皆是莫勒至今未曾對你吐露半字的死局。</p>
       <span class="open-btn"><span class="when-closed">揭開蠟封</span><span class="when-open">收起</span></span>
     </summary>
     <div class="truth">
       <div class="truth-grid">
         <div class="col">
-          <h3>你父親是怎麼死的</h3>
-          <p>三年前，豺族與狼族交戰，你的父親率前鋒迎敵。叔父庫勒卻在陣中撤走了自己的人馬，讓兄長孤軍深入，再從背後放箭。那支致命的箭自背後射入，箭羽是豺族的。</p>
-          <p>莫勒那天就在陣前，看得一清二楚。仗打完以後，是他替你父親收的屍。豺族對外宣稱首領死於狼箭，叔父送你出嫁前，也是這樣告訴你的。</p>
-          <h3>他為什麼不說</h3>
-          <p>他手上沒有證據，你未必肯信。更要緊的是，你一旦知道了真相，便成了叔父非除掉不可的人。所以他寧可讓你恨著他。你還以為他殺了你父親的時候，咬他、打他、罵他，他都受著，一句也不解釋。</p>
+          <h3>你父親之死</h3>
+          <p>三年前那一戰，豺狼交鋒，你父親親率前鋒衝陣。庫勒卻在陣中擅自撤走麾下人馬，放任兄長孤軍陷陣，隨即自背後放冷箭暗算。奪命羽箭穿心而過，箭尾所綴，正是豺族箭羽。</p>
+          <p>莫勒當時便立於陣前，把這場算計看得清清楚楚。戰事落幕，亦是他親手替你父親收斂遺骸。豺族對外咬定首領死於狼箭，庫勒送你出嫁前夕，亦是這般面不改色地瞞著你。</p>
+          <h3>他為何緘口不言</h3>
+          <p>他手裡沒有實據，說出口你也未必信。更要緊的是，一旦你知曉真相，便會立刻成為庫勒必除而後快的死靶子。他寧可把罵名往身上扛，任由你恨他入骨。從前你誤認他是殺父仇人，又咬又打、百般咒罵，他全都吞下來，半句不曾替自己辯白。</p>
         </div>
         <div class="col">
-          <h3>叔父的局</h3>
-          <p>雅娜在前任首領生前便與庫勒有私情，兄長之死，與他們兩人都脫不了干係。至於這一紙和約，本來就是一個局：庫勒打算在三月底開春轉場時毀約犯邊。按草原的規矩，盟約破裂，質子可殺；狼族殺了你，叔父既除掉了前任的血脈，又能以狼族殺害豺族嫡子為由，煽動諸部共討狼族。</p>
-          <p>莫勒早就看穿了，也早就知道你是被丟出來的那顆棋子。他暗中加派狼衛守邊，盯緊隨你而來的豺族使者，卻始終沒有動你。這裡頭一半是算計，另一半是別的什麼，連他自己也分不清。</p>
+          <h3>叔父的棋局</h3>
+          <p>雅娜早在前任首領尚在世時，便已與庫勒暗通款曲，你兄長之死，這二人皆難辭其咎。至於這紙和親盟約，打從一開始便是一場借刀殺人的局——庫勒算準三月底開春轉場之際便撕毀盟約、揮軍犯邊。依草原鐵律，盟約既毀，質子必死；你一旦死在狼族手裡，庫勒既除掉了前任血脈，又能以「狼族虐殺豺族嫡子」為由，順理成章煽動諸部共伐狼族。</p>
+          <p>莫勒早就看穿這是個局，也清楚你不過是被人隨手拋上棋盤的一枚棄子。他暗中加派狼衛守邊，死盯著隨你入帳的豺族使者，卻始終沒有動你分毫。這其中幾分算計、幾分難言之隱，連他自己也說不清。</p>
         </div>
       </div>
-      <p class="last">豺族一旦犯邊，族中必定有人要求照規矩殺了你。到那時他會怎麼做，取決於你們之間已經走到了哪一步。</p>
+      <p class="last">豺族一旦悍然犯邊，狼族帳中必定有人請命依律處決你。到那一日，他究竟會保你還是棄你，全看你們走到哪一步了。</p>
+      <p class="coda">朔冰未解，弦滿將發；及至鋒刃抵喉，所護者究為狼族江山，抑或爾這條本該斷送之命，唯天道靜觀其拔刀。</p>
     </div>
   </details>
 </section>
@@ -380,16 +390,16 @@ a{color:inherit}
       <div class="mount">
         <span class="ribbon l" aria-hidden="true"></span><span class="ribbon r" aria-hidden="true"></span>
         <div class="core"><div class="core-in">
-          <div class="core-title"><h2 id="notes">瑣記</h2><span class="stamp">莫勒</span><small>關於他的一些小事</small></div>
+          <div class="core-title"><h2 id="notes">瑣記</h2><span class="stamp">莫勒</span><small>莫勒二三事</small></div>
           <div class="jots">
-    <div class="jot"><h3>莫勒幾歲？生辰是哪天？</h3><p>二十五歲。生辰是三月廿五，金牛座，他自己老是忘記。那天一早阿婭婆會端來紅棗奶粥，孩子們排隊送上自己做的小東西，巴圖則年年故意送他喝不了的烈酒。</p></div>
-    <div class="jot"><h3>他愛吃什麼？</h3><p>手抓羊肉配粗鹽、奶皮子泡炒米，還有烤得焦脆的羊尾油。最偏愛的是赤那從長安寄來的柿餅，一年只有一小包，他總藏起來慢慢吃，被孩子們發現了就只好分光。</p></div>
-    <div class="jot"><h3>他有什麼怕的？</h3><p>酒量很差，馬奶酒喝上三碗便臉紅。討厭魚的腥味，怕苦，喝藥要皺著眉一口灌下去。金烏使節帶來的甜膩糕點和薰香，他都不太喜歡。耳朵後面怕癢。</p></div>
-    <div class="jot"><h3>他平常都在做什麼？</h3><p>天還沒亮就起身巡營，看馬群、羊圈，看帳篷有沒有被雪壓垮。白天分配草場、調解兩家爭水、聽老人抱怨、派人巡邊；夜裡在牙帳擦刀，讀各部送來的刻木信契，常常忙到很晚。累極了會在議事時打瞌睡，被巴圖用手肘撞醒。</p></div>
-    <div class="jot"><h3>他有什麼嗜好？</h3><p>用小刀削木頭，替孩子們刻小馬、小羊、小狼。嗓子很好，會唱許多牧歌與古調，平常不輕易開口；夜裡偶爾彈兩下火不思。愛賽馬，和巴圖摔跤十次能贏七次，天晴時帶鷹出去放。燒羊骨問卜的時候會偷偷作弊。</p></div>
-    <div class="jot"><h3>怎麼看出他的心情？</h3><p>高興的時候尾巴藏不住，會一直掃。生氣的時候話變少，耳朵壓平，聲音更低更慢，族人都知道這時候別靠近。難過的時候，他會一個人走到馬群那邊，摸著馬脖子，一句話也不說。</p></div>
-    <div class="jot"><h3>他的字寫得好嗎？</h3><p>寫得歪。給赤那的信常常寫了又撕，撕了又寫。</p></div>
-    <div class="jot"><h3>他對孩子們怎麼樣？</h3><p>族裡每個孩子的名字與綽號他都記得，孩子們也最愛爬到他身上。跟孩子打雪仗的時候，他笑起來眼角會彎，露出一點犬齒。</p></div>
+    <div class="jot"><h3>年歲與生辰</h3><p>年方二十五，生辰在三月廿五，他自己卻總記掛不住。每逢這日清晨，阿婭婆總會端來一碗熱騰騰的紅棗奶粥，族中孩童排著隊送上親手做的小玩意兒，巴圖則年年故意拎來他無福消受的烈酒打趣。</p></div>
+    <div class="jot"><h3>飲食喜好</h3><p>偏愛手抓羊肉佐以粗鹽、奶皮子泡炒米，以及炙烤得焦香酥脆的羊尾油。心頭最愛，仍是赤那自長安寄來的柿餅，一年僅得一小包，他總小心翼翼藏起慢用，若不幸被孩童們尋著，便也只好笑著悉數分食。</p></div>
+    <div class="jot"><h3>所忌與所畏</h3><p>酒量極淺，馬奶酒飲上三碗便雙頰泛紅。極厭魚腥之氣，亦畏苦味，每逢飲湯藥總要緊蹙眉頭一口悶下。金烏使節所贈的甜膩糕點與濃郁薰香，他皆不甚喜。此外，耳後最是怕癢。</p></div>
+    <div class="jot"><h3>日常起居</h3><p>天色未明便起身巡視大營，察看馬群、羊圈，檢視帳篷可曾被積雪壓垮。白日裡分配草場、調停兩家爭水糾紛、耐著性子聽長者絮叨、遣人巡邏邊防；入夜則坐於牙帳內擦拭彎刀，審閱各部送來的刻木信契，往往操勞至深夜。實在困極了，偶爾在議事時打個盹，便會被一旁的巴圖用手肘暗暗撞醒。</p></div>
+    <div class="jot"><h3>閒情雅趣</h3><p>喜以小刀削木，替族中孩童雕琢小馬、小羊與小狼。生得一副好嗓子，熟諳諸多北地牧歌與古調，平日卻不輕易開腔；夜深人靜時，偶爾會撥弄兩下火不思。性喜賽馬，與巴圖摔跤十回能勝七回；逢天色晴朗，便攜獵鷹出帳放飛。唯有在燒羊骨問卜之時，偶爾會偷偷動些手腳。</p></div>
+    <div class="jot"><h3>喜怒哀樂</h3><p>心生歡喜時，身後狼尾總藏不住，忍不住左右輕掃。動怒之際反倒寡言，雙耳向後壓平，嗓音壓得愈發低沉緩慢，族人皆知此時切莫靠近。心中難過時，他便獨自一人行至馬群之畔，靜靜撫摸著馬頸，一言不發。</p></div>
+    <div class="jot"><h3>筆墨造詣</h3><p>字跡寫得歪斜拙樸。寫給幼弟赤那的家書，往往寫了又撕、撕了又重寫。</p></div>
+    <div class="jot"><h3>舐犢之情</h3><p>族中每一個孩童的大名與乳名，他皆牢記於心，孩子們平日亦最愛往他身上攀爬。與孩童打雪仗時，他笑起來眼角微微彎起，唇邊還會露出一點尖尖的犬齒。</p></div>
           </div>
         </div></div>
       </div>
