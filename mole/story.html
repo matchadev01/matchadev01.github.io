@@ -106,6 +106,14 @@ a{color:inherit}
 .person .role{font-size:.8em;letter-spacing:.3em;color:var(--gold2);margin:2px 0 12px}
 .person p{max-width:19em;margin:0 auto;font-size:.95em;line-height:1.95;text-align:left}
 
+/* 北地風俗 */
+.customs{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.custom{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(16px,1.6vw,24px);align-items:start;padding:24px 0 26px;border-top:1px solid rgba(168,50,43,.3)}
+.custom h3{writing-mode:vertical-rl;font-size:clamp(30px,1.4vw + 22px,44px);font-weight:900;line-height:1;letter-spacing:.12em;color:var(--cinnabar)}
+.custom p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
+@media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
+
 /* 間奏：狼頭纛 */
 .interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
@@ -326,6 +334,20 @@ a{color:inherit}
           <p>你父親身故後，她依草原收繼婚舊俗改嫁叔父。你出嫁所穿的嫁衣由她親手替你換上，待最後一顆盤扣繫妥時，她只對你說了一句：<span style="color:var(--gold2)">「別回來。」</span></p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wide" aria-labelledby="customs">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="customs">北地風俗</h2><small>帳中日常</small></div>
+    <div class="customs">
+      <div class="custom"><h3>居</h3><p>圓頂氈帳，帳門朝東迎日。夏逐高山水草，冬遷河谷避寒。</p></div>
+      <div class="custom"><h3>食</h3><p>手抓羊肉、奶皮子、炒米配磚茶。客人跨進帳子，先奉上一碗熱奶茶。</p></div>
+      <div class="custom"><h3>火</h3><p>火塘是帳裡最神聖的所在。不跨火、不潑水，也絕不拿刀撥火。</p></div>
+      <div class="custom"><h3>歌</h3><p>草原上萬事皆可成歌。成親對歌、祭祖唱祭歌，連吵架都能唱著來。</p></div>
+      <div class="custom"><h3>信</h3><p>刻木記數，搭一支金鏃箭，蠟封為信物。</p></div>
+      <div class="custom"><h3>羊拐</h3><p>羊踝骨磨出的小玩意，從垂髫孩童到白髮老人都愛玩，過年時玩得最瘋。</p></div>
     </div>
   </div>
 </section>
