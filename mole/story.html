@@ -233,12 +233,24 @@ a{color:inherit}
   .tally,.link-card{transition:none}
   .js .reel{transition:none}
 }
+
+/* 語言切換 */
+.langs{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;font:600 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+.langs a{padding:6px 11px;border-radius:999px;color:#e6dcc4;text-decoration:none;background:rgba(6,10,26,.5);border:1px solid rgba(240,207,126,.35)}
+.langs a[aria-current]{background:var(--gold2);color:#1f1b16;border-color:var(--gold2)}
+@media (max-width:640px){.langs{top:calc(92px + env(safe-area-inset-top,0px));left:clamp(16px,3vw,40px);right:auto;justify-content:flex-start}}
 </style>
+<link rel="alternate" hreflang="zh-Hant" href="https://matchadev01.github.io/mole/story.html">
+<link rel="alternate" hreflang="en" href="https://matchadev01.github.io/mole/story-en.html">
+<link rel="alternate" hreflang="ja" href="https://matchadev01.github.io/mole/story-ja.html">
+<link rel="alternate" hreflang="ko" href="https://matchadev01.github.io/mole/story-ko.html">
+<link rel="alternate" hreflang="es" href="https://matchadev01.github.io/mole/story-es.html">
 </head>
 <body>
 <div class="snow" aria-hidden="true"></div>
 
 <header class="band mb hero">
+  <nav class="langs" aria-label="Language"><a href="story.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁中</a><a href="story-en.html" lang="en" hreflang="en">EN</a><a href="story-ja.html" lang="ja" hreflang="ja">日本語</a><a href="story-ko.html" lang="ko" hreflang="ko">한국어</a><a href="story-es.html" lang="es" hreflang="es">ES</a></nav>
   <div class="warn"><span class="stamp">劇透</span>含劇透，建議玩過再看</div>
   <div class="hero-art"><img src="https://matchadev01.github.io/assets/jinwu/mol-portrait.webp" alt="莫勒，白狼族的可汗，白髮披著狼皮大氅" width="832" height="1216"></div>
   <div class="hero-text">

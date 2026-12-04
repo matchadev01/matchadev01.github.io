@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>막륵의 이야기｜抹茶屋</title>
+<meta name="description" content="북방 늑대족의 칸, 막륵. 이름의 유래, 그해 겨울, 칸의 천막 사람들, 초원의 사랑 풍습, 그리고 그가 아직 말하지 않은 진실. 스포일러 포함.">
+<meta property="og:title" content="막륵의 이야기">
+<meta property="og:description" content="북방의 옛말로 막륵은 등뼈를 뜻한다. 이 페이지에는 그가 말하지 않는 것들을 담았다. 스포일러 포함.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matchadev01.github.io/mole/story-ko.html">
+<meta property="og:image" content="https://matchadev01.github.io/assets/jinwu/mol-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --navy:#0e1832;--snow:#f4f1ea;--paper:#f1dcb4;
+  --ink:#1f1b16;--ink2:#3a332a;--mut:#7a6b55;
+  --cinnabar:#a8322b;--cinnabar2:#7f211c;
+  --gold2:#f0cf7e;--jade:#9fd0c8;
+  --wide:1240px;
+  --edge:calc(13vw + 44px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--paper) url('https://matchadev01.github.io/assets/jinwu/paper-tile.webp') center top/1600px auto repeat;color:var(--ink);font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-size:clamp(16px,1.05vw + 12px,19px);line-height:2;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+.wide{max-width:var(--wide);margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+
+/* 落雪 */
+.snow{position:fixed;inset:0;z-index:40;pointer-events:none;background:url('https://matchadev01.github.io/assets/jinwu/snow.webp?v=2') repeat;background-size:384px auto;opacity:.7;animation:fall 46s linear infinite}
+@keyframes fall{to{background-position:60px 768px}}
+
+/* 撕紙邊：直接把色塊的上下緣裁成撕紙 */
+.band{position:relative;--eh:calc(100vw * 75 / 1280)}
+.band.mt,.band.mb{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.band.mt.mb{-webkit-mask-image:url('https://matchadev01.github.io/assets/jinwu/edge-top.png'),linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');mask-image:url('https://matchadev01.github.io/assets/jinwu/edge-top.png'),linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');-webkit-mask-size:100% var(--eh),100% calc(100% - 2 * var(--eh) + 2px),100% var(--eh);mask-size:100% var(--eh),100% calc(100% - 2 * var(--eh) + 2px),100% var(--eh);-webkit-mask-position:top,center,bottom;mask-position:top,center,bottom}
+.band.mb:not(.mt){-webkit-mask-image:linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');mask-image:linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');-webkit-mask-size:100% calc(100% - var(--eh) + 1px),100% var(--eh);mask-size:100% calc(100% - var(--eh) + 1px),100% var(--eh);-webkit-mask-position:top,bottom;mask-position:top,bottom}
+
+/* 封面 */
+.hero{min-height:100svh;overflow:hidden;color:var(--snow);background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/steppe-night.webp') center bottom/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(6,10,26,.7),transparent 60%),radial-gradient(ellipse 60% 70% at 70% 45%,rgba(6,10,26,.15),rgba(6,10,26,.55) 70%),linear-gradient(180deg,rgba(6,10,26,.62),rgba(6,10,26,.38) 45%,rgba(6,10,26,.78))}
+.hero-art{position:absolute;z-index:1;right:-12vw;top:4svh;width:min(106vw,640px)}
+.hero-art img{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 92%)!important;mask-image:linear-gradient(to bottom,#000 58%,transparent 92%)!important}
+.hero-art img{width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);opacity:0;filter:grayscale(1) brightness(1.5) contrast(.8);animation:ink 3.2s .2s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes ink{60%{filter:grayscale(.3) brightness(1.12) contrast(.95);opacity:1}to{filter:none;opacity:1}}
+.hero-text{position:absolute;z-index:2;left:clamp(20px,7vw,140px);bottom:clamp(90px,16vh,190px);display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,30px)}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(84px,11vw,210px);font-weight:900;line-height:1;letter-spacing:.06em;color:var(--snow);text-shadow:0 6px 40px rgba(4,8,22,.85);opacity:0;animation:rise 1.6s 1.4s ease-out forwards}
+.hero .lines{position:relative;z-index:2;writing-mode:vertical-rl;font-size:clamp(15px,1.2vw + 8px,22px);line-height:1.9;letter-spacing:.32em;color:#e4ddcb;text-shadow:0 2px 14px rgba(4,8,22,.95);opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
+.hero .lines b{font-weight:600;color:var(--gold2)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.warn{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));left:clamp(16px,3vw,40px);display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.2em;color:#e6dcc4;text-shadow:0 1px 8px rgba(4,8,22,.9)}
+.stamp{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:5px;background:var(--cinnabar);color:#fbf4e6;font-size:13px;font-weight:900;line-height:1.05;letter-spacing:0;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px var(--cinnabar),inset 0 0 0 3px rgba(251,244,230,.85);transform:rotate(-5deg)}
+
+/* 章節（直排標題） */
+.chapter{padding-top:clamp(70px,8vw,130px);padding-bottom:clamp(70px,9vw,140px)}
+.chapter+.chapter{padding-top:0}
+.ch-grid{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,3.4vw,64px)}
+.c-title{writing-mode:vertical-rl;display:flex;align-items:flex-start;gap:16px}
+.c-title h2{font-size:clamp(30px,2.6vw + 14px,56px);font-weight:900;letter-spacing:.3em;line-height:1;color:var(--ink)}
+.c-title small{font-size:clamp(13px,.4vw + 11px,16px);letter-spacing:.45em;color:var(--cinnabar);padding-top:.5em}
+.prose p{margin:0 0 1.15em;max-width:34em;color:var(--ink2);text-align:justify}
+.prose p:last-child{margin-bottom:0}
+.say{color:var(--cinnabar2)}
+.quote{max-width:38em;margin:1.8em 0;padding:1.3em 1.6em;border-radius:16px;background:rgba(255,250,238,.58);border:1px solid rgba(201,162,74,.55)}
+.quote p{margin:0;color:var(--ink);max-width:none}
+
+/* 名字：父與母 */
+.parents{display:grid;grid-template-columns:1fr;gap:44px;margin:2.2em 0 .4em}
+.parent .ring{width:min(72%,290px);margin:0 auto 2px;filter:drop-shadow(0 12px 18px rgba(60,40,20,.28))}
+.parent h3{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:.5em;font-size:1.35em;font-weight:900;letter-spacing:.22em;color:var(--ink);text-align:center}
+.parent h3 span{font-size:.58em;font-weight:400;letter-spacing:.2em;color:var(--mut)}
+.parent p{margin:0 0 1em;color:var(--ink2);text-align:justify}
+
+/* 那一個冬天 */
+.winter{display:grid;grid-template-columns:1fr;gap:0}
+.farewell{margin:0 0 2em}
+.farewell img{width:100%;border-radius:18px;box-shadow:0 26px 50px -26px rgba(20,30,60,.6)}
+.farewell figcaption{margin-top:.9em;text-align:center;font-size:.9em;letter-spacing:.22em;color:var(--mut)}
+.cairn-row{display:grid;grid-template-columns:1fr;align-items:center;gap:6px 28px;margin:1.6em 0}
+.cairn-row img{width:min(56%,240px);margin:0 auto;filter:drop-shadow(0 10px 16px rgba(60,40,20,.25))}
+.cairn-row .quote{margin:0}
+
+/* 紅氈：牙帳裡的人 */
+.felt{color:#f0dfcf;background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:calc(var(--eh) + clamp(50px,6vw,100px)) 0 calc(var(--eh) + clamp(56px,6.5vw,110px))}
+.band-h{text-align:center;margin-bottom:clamp(40px,5vw,80px)}
+.band-h h2{font-size:clamp(30px,2.6vw + 14px,56px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--gold2)}
+.band-h p{margin-top:.5em;letter-spacing:.14em;color:#e8cfb8}
+.side{margin-bottom:clamp(44px,6vw,90px)}
+.side:last-child{margin-bottom:0}
+.side-name{display:flex;align-items:center;gap:16px;margin:0 auto clamp(22px,3vw,40px);max-width:560px;font-size:clamp(15px,.4vw + 13px,18px);letter-spacing:.5em;color:var(--gold2)}
+.side-name:before,.side-name:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(240,207,126,.6))}
+.side-name:after{background:linear-gradient(90deg,rgba(240,207,126,.6),transparent)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px clamp(24px,3vw,56px)}
+.people.two{max-width:860px;margin:0 auto}
+.person{text-align:center}
+.person img{width:min(82%,300px);margin:0 auto -6px;filter:drop-shadow(0 12px 20px rgba(20,4,2,.55))}
+.person h3{font-size:1.35em;font-weight:900;letter-spacing:.3em;padding-left:.3em;color:#fbf0dc}
+.person .role{font-size:.8em;letter-spacing:.3em;color:var(--gold2);margin:2px 0 12px}
+.person p{max-width:19em;margin:0 auto;font-size:.95em;line-height:1.95;text-align:left}
+
+/* 北地風俗 */
+.customs{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.custom{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(16px,1.6vw,24px);align-items:start;padding:24px 0 26px;border-top:1px solid rgba(168,50,43,.3)}
+.custom h3{writing-mode:vertical-rl;font-size:clamp(30px,1.4vw + 22px,44px);font-weight:900;line-height:1;letter-spacing:.12em;color:var(--cinnabar)}
+.custom p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
+@media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
+
+/* 間奏：狼頭纛 */
+.interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
+.interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
+.interlude p{writing-mode:vertical-rl;font-size:clamp(17px,.9vw + 12px,24px);line-height:2.3;letter-spacing:.4em;color:var(--ink2)}
+
+/* 夜色：草原上的情話 */
+.night{color:#e9e1cf;background:radial-gradient(ellipse 58% 75% at 50% 40%,transparent 55%,#0c1426 98%) center top/min(100%,1100px) 100% no-repeat,url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center top/min(100%,1100px) auto no-repeat,#0c1426 url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/320px auto;padding:calc(var(--eh) + clamp(50px,6vw,100px)) 0 calc(var(--eh) + clamp(56px,6.5vw,110px))}
+.night:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.72),rgba(8,12,28,.84))}
+.night .wide{position:relative;z-index:2}
+.night .lead{max-width:34em;margin:0 auto clamp(40px,5vw,72px);text-align:center;color:#ece3cf;font-weight:600}
+.vows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 clamp(28px,3.4vw,60px)}
+.vow{padding:22px 0 26px;border-top:1px solid rgba(240,207,126,.25)}
+.vow h3{font-size:1.22em;font-weight:900;letter-spacing:.32em;color:var(--gold2);margin-bottom:.4em}
+.vow p{font-size:1em;line-height:1.95;font-weight:600}
+.vow .his{display:block;margin-top:.6em;color:var(--jade)}
+
+/* 封緘 */
+.sealed{padding-top:clamp(70px,8vw,130px);padding-bottom:30px}
+.letter{max-width:1040px;margin:0 auto;border-radius:20px;background:rgba(255,251,240,.62);border:1px solid rgba(201,162,74,.6);box-shadow:0 24px 50px -28px rgba(70,40,10,.5)}
+.letter summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr;justify-items:center;gap:16px;padding:44px clamp(22px,5vw,64px) 38px;text-align:center}
+.letter summary::-webkit-details-marker{display:none}
+.tally{width:min(56%,250px);filter:drop-shadow(0 18px 22px rgba(60,30,10,.35));transition:transform .5s ease,width .5s ease}
+.letter summary:hover .tally{transform:rotate(-3deg) scale(1.02)}
+.letter summary h2{font-size:clamp(30px,2.6vw + 14px,52px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--ink)}
+.letter summary .hint{max-width:24em;color:var(--mut)}
+.open-btn{display:inline-block;margin-top:4px;padding:.55em 1.8em .55em 2.1em;border-radius:999px;background:var(--navy);color:var(--snow);font-size:.95em;letter-spacing:.3em}
+.when-open{display:none}
+.letter[open] .when-open{display:inline}
+.letter[open] .when-closed{display:none}
+.letter[open] .open-btn{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px rgba(122,107,85,.4)}
+.truth{padding:0 clamp(22px,5vw,64px) 52px;animation:unfold .8s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.truth-grid{display:grid;grid-template-columns:1fr;gap:0 56px;border-top:1px solid rgba(168,50,43,.25);padding-top:26px}
+.truth h3{margin:1.4em 0 .5em;font-size:1.15em;font-weight:900;letter-spacing:.25em;color:var(--cinnabar)}
+.truth .col>h3:first-child{margin-top:.2em}
+.truth p{margin:0 0 1.05em;color:var(--ink2);text-align:justify}
+.truth .last{margin-top:1.2em;text-align:center;color:var(--ink)}
+.truth .coda{max-width:30em;margin:1.4em auto 0;padding-top:1.2em;border-top:1px solid rgba(168,50,43,.25);text-align:center;font-weight:600;letter-spacing:.08em;color:var(--cinnabar2)}
+
+/* 瑣記：掛軸 */
+.notes{padding-top:clamp(90px,10vw,150px);padding-bottom:50px}
+.hang{position:relative;max-width:1120px;margin:0 auto;padding:0 clamp(18px,3vw,34px)}
+.cord{display:block;width:min(52%,360px);height:auto;margin:0 auto -2px;overflow:visible}
+.rod{position:relative;z-index:2;height:clamp(22px,2.2vw,30px);margin:0 calc(-1 * clamp(18px,3vw,34px));border-radius:999px;background:linear-gradient(#2c1a0d,#6b4423 22%,#9a6a3c 42%,#5a3519 70%,#24140a);box-shadow:0 8px 14px -6px rgba(40,20,5,.55)}
+.rod:before,.rod:after{content:"";position:absolute;top:50%;width:clamp(22px,2.4vw,32px);height:clamp(30px,3vw,40px);margin-top:calc(-.5 * clamp(30px,3vw,40px));border-radius:6px 6px 6px 6px/40%;background:radial-gradient(circle at 40% 30%,#fff3c4,#e1bb63 35%,#9c7428 75%,#5e4214);box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),0 4px 8px rgba(40,20,5,.45)}
+.rod:before{left:-10px}
+.rod:after{right:-10px}
+.rod.bottom{height:clamp(26px,2.6vw,36px)}
+.mount{position:relative;padding:clamp(56px,6vw,90px) clamp(14px,2.2vw,30px) clamp(70px,8vw,120px);background:#0e1832 url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/260px auto;box-shadow:inset 0 0 0 1px rgba(201,162,74,.35),inset 0 0 40px rgba(0,0,0,.45)}
+.mount .ribbon{position:absolute;top:0;width:clamp(16px,1.8vw,24px);height:clamp(56px,6vw,90px);background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/120px auto;box-shadow:inset 1px 0 0 rgba(240,207,126,.6),inset -1px 0 0 rgba(240,207,126,.6)}
+.mount .ribbon.l{left:28%}
+.mount .ribbon.r{right:28%}
+.core{position:relative;padding:3px;background:linear-gradient(135deg,#f0cf7e,#9c7428 50%,#f0cf7e)}
+.core-in{position:relative;display:grid;grid-template-columns:1fr;gap:0 clamp(24px,3vw,48px);padding:clamp(34px,4vw,64px) clamp(22px,4vw,60px);color:#2b241b;font-family:'Gowun Batang','Noto Serif KR',serif;background:#ead6a8 url('https://matchadev01.github.io/assets/jinwu/paper.jpg') center/100% auto;box-shadow:inset 0 0 60px rgba(120,80,30,.28)}
+.core-title{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:clamp(20px,3vw,36px)}
+.core-title h2{font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-size:clamp(32px,2.8vw + 14px,58px);font-weight:900;letter-spacing:.34em;line-height:1;color:var(--ink)}
+.core-title .stamp{width:44px;height:44px;font-size:14px;transform:rotate(6deg)}
+.core-title{flex-wrap:wrap}
+.core-title small{flex-basis:100%;text-align:center;font-size:.95em;color:#6b5a40;letter-spacing:.2em}
+.jots{columns:1;column-gap:56px;column-rule:1px solid rgba(122,84,24,.25)}
+.jot{break-inside:avoid;margin:0 0 1.5em}
+.jot h3{display:inline;font-size:1.18em;font-weight:700;color:var(--cinnabar2);background:linear-gradient(transparent 62%,rgba(168,50,43,.16) 62%,rgba(168,50,43,.16) 88%,transparent 88%)}
+.jot p{margin-top:.35em;font-size:1.08em;line-height:1.95;color:#2b241b}
+/* 展開 */
+.reel{display:grid;grid-template-rows:1fr}
+.reel>div{overflow:hidden;min-height:0}
+.js .reel{grid-template-rows:0fr;transition:grid-template-rows 2.2s cubic-bezier(.45,.05,.2,1)}
+.js .hang.in .reel{grid-template-rows:1fr}
+
+/* 尾 */
+.foot{padding-top:40px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));text-align:center}
+.link-card{display:grid;grid-template-columns:1fr;align-items:center;gap:6px 24px;max-width:1040px;margin:0 auto 50px;padding:22px 26px;border-radius:18px;background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/240px auto;color:var(--snow);text-decoration:none;text-align:left;transition:transform .25s}
+.link-card:hover{transform:translateY(-2px)}
+.link-card b{font-size:1.2em;letter-spacing:.3em;color:var(--gold2)}
+.link-card span{opacity:.88;line-height:1.8}
+.colophon{font-size:14px;letter-spacing:.5em;padding-left:.5em;color:#a08e70}
+
+/* 寬螢幕 */
+@media (min-width:900px){
+  .hero-art{right:max(0px,(100vw - 1560px)/2);top:auto;bottom:0;width:auto;height:min(98svh,1240px)}
+  .hero-art img{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)!important;mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)!important}
+  .hero-art img{height:100%;width:auto}
+  .hero:before{background:radial-gradient(ellipse 42% 75% at 72% 50%,rgba(6,10,26,.12),rgba(6,10,26,.5) 75%),linear-gradient(90deg,rgba(6,10,26,.78),rgba(6,10,26,.42) 55%,rgba(6,10,26,.5)),linear-gradient(180deg,rgba(6,10,26,.45),transparent 40%,rgba(6,10,26,.7))}
+  .parents{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,90px)}
+  .winter{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,4.5vw,80px);align-items:start}
+  .farewell{position:sticky;top:8vh;margin:0}
+  .farewell img{max-height:80vh;width:auto;margin:0 auto}
+  .cairn-row{grid-template-columns:auto 1fr}
+  .cairn-row img{width:clamp(150px,13vw,220px)}
+  .letter summary{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:clamp(30px,4vw,64px);align-items:center}
+  .letter summary .tally{grid-row:1 / span 3;width:clamp(200px,20vw,300px)}
+  .letter summary h2{padding-left:0}
+  .letter[open] summary .tally{width:clamp(140px,12vw,190px)}
+  .truth-grid{grid-template-columns:1fr 1fr}
+  .jots{columns:2}
+  .core-in{grid-template-columns:1fr auto}
+  .core-title{grid-column:2;grid-row:1;writing-mode:vertical-rl;flex-direction:row;justify-content:flex-start;align-items:center;margin:0;padding-left:clamp(20px,2.4vw,40px);border-left:1px solid rgba(122,84,24,.25)}
+  .core-title small{flex-basis:auto;letter-spacing:.4em}
+  .core-title{flex-wrap:nowrap}
+  .jots{grid-column:1;grid-row:1}
+  .link-card{grid-template-columns:auto 1fr auto;padding:26px 34px}
+  .link-card:after{content:"›";font-size:1.6em;color:var(--gold2)}
+}
+@media (max-width:899px) and (max-height:720px){
+  .hero-art{width:min(92vw,520px);right:-8vw}
+  .hero h1{font-size:72px}
+  .hero .lines{font-size:13px}
+  .hero-text{bottom:80px}
+}
+@media (max-width:899px){
+  .letter[open] .tally{width:min(30%,130px);opacity:.8}
+}
+@media (prefers-reduced-motion:reduce){
+  .snow{animation:none}
+  .hero-art img,.hero h1,.hero .lines{animation:none;opacity:1;filter:none}
+  .truth{animation:none}
+  .tally,.link-card{transition:none}
+  .js .reel{transition:none}
+}
+
+body{word-break:keep-all}
+.prose p,.parent p,.custom p,.truth p{text-align:left}
+
+/* 語言切換 */
+.langs{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;font:600 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+.langs a{padding:6px 11px;border-radius:999px;color:#e6dcc4;text-decoration:none;background:rgba(6,10,26,.5);border:1px solid rgba(240,207,126,.35)}
+.langs a[aria-current]{background:var(--gold2);color:#1f1b16;border-color:var(--gold2)}
+@media (max-width:640px){.langs{top:calc(92px + env(safe-area-inset-top,0px));left:clamp(16px,3vw,40px);right:auto;justify-content:flex-start}}
+</style>
+<link rel="alternate" hreflang="zh-Hant" href="https://matchadev01.github.io/mole/story.html">
+<link rel="alternate" hreflang="en" href="https://matchadev01.github.io/mole/story-en.html">
+<link rel="alternate" hreflang="ja" href="https://matchadev01.github.io/mole/story-ja.html">
+<link rel="alternate" hreflang="ko" href="https://matchadev01.github.io/mole/story-ko.html">
+<link rel="alternate" hreflang="es" href="https://matchadev01.github.io/mole/story-es.html">
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<header class="band mb hero">
+  <nav class="langs" aria-label="Language"><a href="story.html" lang="zh-Hant" hreflang="zh-Hant">繁中</a><a href="story-en.html" lang="en" hreflang="en">EN</a><a href="story-ja.html" lang="ja" hreflang="ja">日本語</a><a href="story-ko.html" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="story-es.html" lang="es" hreflang="es">ES</a></nav>
+  <div class="warn"><span class="stamp">劇透</span>스포일러 포함. 플레이 후 감상을 권합니다</div>
+  <div class="hero-art"><img src="https://matchadev01.github.io/assets/jinwu/mol-portrait.webp" alt="흰 늑대족의 칸 막륵. 흰 머리에 늑대 가죽 망토를 둘렀다" width="832" height="1216"></div>
+  <div class="hero-text">
+    <h1>막륵</h1>
+    <p class="lines">북방의 옛말로<br>“막륵”은 <b>등뼈</b>를 뜻한다.<br>이 두루마리에 담긴 것은<br>그가 입을 닫아 온 지난날.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="chapter wide" aria-labelledby="c1">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="c1">이름</h2><small>아버지와 어머니</small></div>
+    <div class="prose">
+      <p>막륵이라는 이름은 아버지 빌게가 지어 준 것이다. 북방의 옛말로 이 두 글자는 “등뼈”를 뜻한다. 맏아들에게 이 이름을 준 아버지의 바람은 오직 하나, 언젠가 그 두 어깨로 온 부족의 무게를 떠받쳐 달라는 것이었다.</p>
+      <div class="parents">
+        <div class="parent">
+          <img class="ring" src="https://matchadev01.github.io/assets/jinwu/npc-bilge.webp" alt="흰 머리에 초록 눈의 선대 칸, 빌게" width="600" height="600" loading="lazy">
+          <h3>빌게<span>선대 칸・현자</span></h3>
+          <p>빌게는 흰 늑대 일족으로, 성품이 온후하고 말씨가 느긋하여 끝없는 초원 위에서 오히려 중원 선비 같은 우아함을 풍겼다. 그의 천막에는 늘 바둑판 하나가 놓여 있어 한가할 때면 차를 끓여 바둑을 두었고, 밤이 되면 화덕 가에 둘러앉아 늑대 조상의 옛이야기를 도란도란 들려주었다. 훗날 부족민이 불가에 모여 옛이야기를 듣는 풍습은 바로 그에게서 비롯되었다.</p>
+          <p>그는 평생 좀처럼 화를 내지 않았고, 정말로 노했을 때는 오히려 더욱 고요해졌다. 막륵의 칼솜씨는 모두 그가 손수 가르친 것이며, 허리에 찬 곡도 또한 그의 유품이다. 막륵은 얼굴이 아버지를 꼭 빼닮았고, 화가 나면 말수가 줄고 목소리가 점점 낮게 가라앉는 버릇까지 그대로 물려받았다.</p>
+        </div>
+        <div class="parent">
+          <img class="ring" src="https://matchadev01.github.io/assets/jinwu/npc-borima.webp" alt="흰 머리에 얼음 같은 푸른 눈의 카툰 부리마. 화살통을 메고 있다" width="600" height="600" loading="lazy">
+          <h3>부리마<span>카툰・어미 늑대</span></h3>
+          <p>부리마는 북방의 다른 부족에서 화친으로 시집왔다. 늘씬한 키에 겨울 별처럼 시린 푸른 눈, 날카로운 이목구비를 지녔고, 막내 치노가 그녀를 쏙 빼닮았다. 늑대의 천막에 처음 들어왔을 때 그녀는 사사건건 빌게와 맞섰지만, 빌게는 한 번도 탓하지 않고 그저 밤마다 이야기를 들려주며 그녀의 마음을 풀어 주었다. 세월이 흐르자 두 사람은 어느새 초원의 모두가 부러워하는 부부가 되어 있었다.</p>
+          <p>목소리가 맑고 시원스레 잘 웃었으며, 늘 목동의 노래를 흥얼거렸다. 입으로는 매섭게 꾸짖어 놓고도 돌아서서는 슬며시 먹을 것을 쥐여 주곤 했다. 말 타고 활 쏘는 솜씨는 사내들에게 뒤지지 않았으니, 막륵의 활은 그녀에게서 배운 것이요, 막륵이 머리를 묶는 낡은 가죽끈 또한 그녀가 남긴 유품이다.</p>
+        </div>
+      </div>
+      <div class="quote"><p>오랜 병에 시달려 몸이 나날이 쇠해 갔지만, 부리마는 그래도 억지로 말을 달렸다. 막륵이 열여섯 되던 해 겨울, 그녀는 끝내 봄을 맞지 못했다. 그 뒤로 막륵은 어머니에게 배운 활솜씨를 한 발 한 발, 고작 열 살이던 치노에게 전해 주었다. 그는 치노의 형이었고, 동시에 이 아이의 반쪽 아버지가 되었다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wide" aria-labelledby="c2">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="c2">그해 겨울</h2><small>패전과 볼모</small></div>
+    <div class="winter">
+      <figure class="farewell">
+        <img src="https://matchadev01.github.io/assets/jinwu/winter-farewell.webp?v=2" alt="눈보라 속, 흰 장발의 막륵이 등을 돌린 채 멀어지는 볼모 행렬을 바라보고 있다" width="832" height="1216" loading="lazy">
+        <figcaption>배웅하던 날, 그는 끝내 누구 하나 돌아보지 않았다.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>막륵이 스무 살 되던 해, 북방은 금오에게 패했다. 빌게는 중상을 입고 진영으로 돌아왔으나, 이미 등잔의 기름이 다해 가는 형국이었다. 막륵은 낮에는 아버지를 대신해 부족의 일을 맡았고, 밤에는 머리맡을 지키며 아버지의 숨이 점점 잦아드는 것을 지켜볼 수밖에 없었다.</p>
+        <p>패한 부족은 볼모를 보내야 했다. 아버지는 이미 자리에서 일어나지 못했기에, 열네 살 치노를 먼 장안으로 보내도록 고개를 끄덕인 사람은 막륵 자신이었다. 배웅하던 날 그는 끝내 눈물 한 방울 흘리지 않았고, 동생의 모습이 더는 보이지 않게 되어서야 몸을 돌려 천막으로 돌아가 가슴 가득한 슬픔을 모두 삼켰다. 빌게는 그 혹독한 겨울을 간신히 넘기고서야 세상을 떠났다. 임종의 자리에서 아들의 손을 꼭 쥐고, 실낱같은 숨으로 단 한마디만을 남겼다.<span class="say">“버텨라.”</span></p>
+        <p>그해 겨울, 부족민은 뿔뿔이 흩어지고 식량은 바닥을 드러냈다. 막륵은 눈보라를 뚫고 사방을 누비며 흩어진 부족민을 하나하나 데려왔다. 먹을 것을 나눌 때면 반드시 늙은이와 약한 이를 먼저 챙기고 자신은 늘 맨 마지막에 수저를 들었다. 그런데도 혹한 속에서 얼어 죽는 이가 나왔고, 굶주려 쓰러지는 이도 나왔다. 훗날 그는 지난 일들 대부분을 담담하게 이야기할 수 있게 되었지만, 그 시절만큼은 결코 한마디도 더 하려 들지 않는다.</p>
+        <p>바로 그해, 그는 땅에 엎드려 목숨을 비는 적의 척후 하나를 측은히 여겨 놓아주었다. 그러나 그자는 곧바로 돌아서서 야습을 이끌어 왔고, 진영에는 피가 강처럼 흘렀다. 그 뒤로 막륵은 원수를 마주하면 털끝만 한 여지도 남기지 않게 되었다.</p>
+        <div class="cairn-row">
+          <img src="https://matchadev01.github.io/assets/jinwu/cairn.webp" alt="설원에 쌓인 살인석, 그 위에 칼 한 자루가 꽂혀 있다" width="1024" height="1536" loading="lazy">
+          <div class="quote"><p>북방의 옛 풍습에 따르면, 사람이 죽으면 무덤 앞에 돌을 쌓는다. 살아생전 적 하나를 벨 때마다 돌 하나를 세우니, 그 줄의 길이가 곧 한평생의 무게다. 부족민은 뒤에서 막륵을 이야기할 때면 늘, 훗날 그가 천수를 다하면 무덤 앞에 세워질 돌이 아마 누구보다 길게 늘어설 거라고 말한다.</p></div>
+        </div>
+        <p>치노가 장안에서 볼모로 지낸 그 몇 해 동안, 막륵은 셀 수 없이 많은 밤을 천막 밖에 서서 새벽까지 기다렸다. 남몰래 동생을 위한 퇴로를 여럿 마련했고, 장안의 태자와도 지극히 은밀한 서신을 주고받았다. 삼 년 전 치노가 마침내 풀려나고 북방이 대오조와 화친을 맺고서야, 그는 정식으로 칸에 봉해졌다.</p>
+        <p>동생은 지금도 장안에 남아 공부하고 있고, 마음에 둔 사람이 생겼다는 소식에 오랜 세월 팽팽히 당겨져 있던 가슴속 활시위도 비로소 조금은 느슨해졌다. 치노의 편지는 드물지만, 그는 한 통 한 통을 몇 번이고 다시 읽는다. 그렇기에 당신 목에 걸린 구리 목고리를 처음 보았을 때 그의 머릿속에 떠오른 것은, 장안의 가을 사냥에서 열네 살 치노가 뭇사람 앞에서 금 목고리를 내던짐 받던 그날의 광경이었다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mt mb felt" aria-labelledby="people">
+  <div class="wide">
+    <div class="band-h"><h2 id="people">칸의 천막 사람들</h2><p>북방에서 당신이 만나게 될 옛사람과 새 얼굴.</p></div>
+    <div class="side">
+      <div class="side-name">늑대족</div>
+      <div class="people">
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-batu.webp" alt="검은 머리의 친위대장 바투" width="520" height="520" loading="lazy">
+          <h3>바투</h3><div class="role">친위대장</div>
+          <p>어려서부터 막륵과 함께 자란 생사를 같이하는 형제로, 두 사람은 무릎을 맞대고 속을 터놓기보다 말다툼하고 힘겨루기하는 일이 훨씬 잦다. 승냥이족을 뼛속까지 증오하며, 처음에는 누구보다 당신을 경계한다. 목숨을 걸고 칸에게 충성하면서도 면전에서 대들기도 한다. 연회 자리에서 막륵이 술을 이기지 못할 때면, 그 잔의 독한 술은 대개 슬그머니 바투의 사발로 옮겨 간다.</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-aya.webp" alt="흰 두건을 쓴 노파 아야 할멈" width="520" height="520" loading="lazy">
+          <h3>아야 할멈</h3><div class="role">당신의 일상을 돌보는 노인</div>
+          <p>남편과 외아들을 모두 승냥이족의 칼에 잃었다. 말은 모질고 인정사정없지만, 손길은 빈틈이 없다. 추우면 손난로를 쥐여 주고, 배고프면 뜨거운 젖차를 내오면서도 잔소리는 그치지 않는다. 부리마 생전의 둘도 없는 벗이었고, 막륵이 자라는 것을 지켜본 사람이며, 이 초원에서 막륵이 고분고분 말을 듣는 유일한 사람이다.</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-chinua.webp" alt="흰 머리에 푸른 눈의 소년 치노" width="520" height="520" loading="lazy">
+          <h3>치노</h3><div class="role">막륵의 동생</div>
+          <p>이제는 자유의 몸이 되어 혁련요와 함께 장안에 남아 공부하며, 북방에는 좀처럼 돌아오지 않는다. 겨울 진영에 모습을 드러내는 일은 없고, 오직 한 장의 편지 속에, 그리고 막륵이 몰래 숨겨 둔 곶감 한 꾸러미 속에만 존재한다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="side-name">승냥이족</div>
+      <div class="people two">
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-kule.webp" alt="털모자를 쓴 붉은 머리 사내 쿨레" width="520" height="520" loading="lazy">
+          <h3>쿨레</h3><div class="role">당신의 숙부・승냥이족 족장</div>
+          <p>형이 전장에서 쓰러진 뒤 족장 자리를 이었고, 올겨울 늑대족과 맹약을 맺어 당신을 늑대의 천막으로 보냈다. 평소에는 웃는 얼굴로 사람을 맞고, 말에는 물 샐 틈이 없다. 혼행을 보내던 날, 온 부족 앞에서 손수 당신 목에 그 구리 목고리를 채운 사람이 바로 그다.</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-yana.webp" alt="붉은 머리의 여인 야나" width="520" height="520" loading="lazy">
+          <h3>야나</h3><div class="role">당신의 계모・숙부의 카툰</div>
+          <p>당신의 아버지가 세상을 떠난 뒤, 그녀는 초원의 수계혼 풍습에 따라 숙부에게 다시 시집갔다. 당신이 혼인하던 날 입은 혼례복은 그녀가 손수 갈아입혀 준 것이었고, 마지막 매듭단추를 다 채웠을 때 그녀는 당신에게 단 한마디만 했다.<span style="color:var(--gold2)">“돌아오지 마.”</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wide" aria-labelledby="customs">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="customs">북방의 풍속</h2><small>천막 속 일상</small></div>
+    <div class="customs">
+      <div class="custom"><h3>집</h3><p>둥근 지붕의 펠트 천막, 문은 동쪽을 향해 해를 맞는다. 여름엔 물과 풀을 따라 높은 산으로, 겨울엔 추위를 피해 골짜기로 옮긴다.</p></div>
+      <div class="custom"><h3>음식</h3><p>손으로 뜯는 양고기, 유피, 볶은 좁쌀에 전차. 손님이 천막에 발을 들이면 먼저 뜨거운 젖차 한 사발을 내온다.</p></div>
+      <div class="custom"><h3>불</h3><p>화덕은 천막에서 가장 신성한 곳. 불을 넘지 않고, 물을 끼얹지 않으며, 칼로 불을 헤집는 일은 결코 없다.</p></div>
+      <div class="custom"><h3>노래</h3><p>초원에서는 무엇이든 노래가 된다. 혼례에선 노래를 주고받고, 조상에겐 제가를 바치며, 싸움마저 노래로 한다.</p></div>
+      <div class="custom"><h3>신표</h3><p>나무에 눈금을 새기고 금촉 화살 한 대를 곁들여 밀랍으로 봉하면 신표가 된다.</p></div>
+      <div class="custom"><h3>샤가이</h3><p>양 복사뼈를 갈아 만든 작은 놀잇감. 다박머리 아이부터 백발노인까지 모두 좋아하며, 설날에 가장 신나게 논다.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="interlude">
+  <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
+  <p>칸의 천막 앞, 늑대머리 큰 깃발이 높이 솟아<br>금빛 늑대 머리가 매서운 북풍을 마주하고 있다.</p>
+</div>
+
+<section class="band mt mb night" aria-labelledby="vows">
+  <div class="wide">
+    <div class="band-h"><h2 id="vows">초원의 사랑 이야기</h2></div>
+    <p class="lead">북방의 사내와 여인은 결코 사랑을 입에 올리지 않는다. 가슴 가득한 마음은 모두 물건에 맡기고 노래에 실어 보낸다. 화친이 주는 것은 종이 한 장의 빈 명분뿐. 그렇기에 혼인한 부부도 밤이면 여전히 천막 밖에서 노래하고, 손수 서로의 머리끈을 풀어 준다. 초원의 어른들은 이것을 두고 “혼인을 참되게 만든다”고 말한다.</p>
+    <div class="vows">
+      <div class="vow"><h3>머리끈 풀기</h3><p>늑대족의 긴 땋은 머리는 가장 가까운 이에게만 손대도록 허락된다. 머리를 묶은 가죽끈을 풀어 누군가의 손목에 묶어 주는 것은, 그 사람에게 한평생을 약속한다는 뜻.<span class="his">막륵의 머리에 묶인 그 끈은 세상을 떠난 어머니의 유품이다.</span></p></div>
+      <div class="vow"><h3>팔토시 짓기</h3><p>마음에 둔 이를 위해 손수 팔토시를 짓는다. 바늘땀이 삐뚤어도 상관없다. 중요한 것은 상대가 그것을 날마다 차고 다니며, 누가 비웃어도 끝내 벗지 않느냐는 것.</p></div>
+      <div class="vow"><h3>늑대 이빨</h3><p>초원의 소년은 처음으로 홀로 야생 늑대를 잡으면 그 이빨을 꿰어 목걸이로 만들어 평생 지닌다. 그것을 벗어 누군가의 손에 건넨다는 것은 제 목숨을 온전히 그 사람에게 맡긴다는 뜻.<span class="his">막륵의 목에 걸린 것은 그가 열다섯 살에 직접 잡은 늑대의 이빨이다.</span></p></div>
+      <div class="vow"><h3>밤노래</h3><p>한겨울 깊은 밤, 마음에 둔 이의 천막 밖에 서서 사랑 노래를 나직이 부른다. 휘장이 걷히지 않는 한 노래는 멈추지 않는다. 오늘 밤 열리지 않으면 내일 밤 다시 온다.<span class="his">아야 할멈이 젊었을 때, 누군가 그녀의 천막 밖에서 꼬박 한겨울 내내 노래를 불렀다고 한다.</span></p></div>
+      <div class="vow"><h3>이름 새긴 화살</h3><p>정월 대회에서 마음에 둔 이의 이름을 화살대에 새겨 시위를 당긴다. 화살이 멀리 날수록 정은 깊다. 쏘고 나면 손수 그 화살을 찾아와 두 손으로 정중히 상대에게 바쳐야 한다.</p></div>
+      <div class="vow"><h3>불 뛰어넘기</h3><p>봄 이동을 앞둔 밤, 온 부족의 늙은이와 젊은이가 차례로 활활 타는 모닥불을 뛰어넘으며 마음속 소원을 큰 소리로 외친다. 두 사람이 손가락을 깍지 끼고 함께 뛰어넘으면, 그해에는 결코 헤어지지 않는다.<span class="his">막륵은 언제나 맨 마지막으로 불을 뛰어넘는다.</span></p></div>
+      <div class="vow"><h3>별</h3><p>초원 사람들은 죽은 이의 넋이 하늘의 별이 된다고 믿는다. 사랑하는 두 사람은 함께 별 하나를 골라, 먼저 떠나는 이가 그 별 아래에서 남은 이를 기다리기로 약속한다.<span class="his">그의 부모님은 밤하늘에 저마다 별 하나씩을 지니고 있다.</span></p></div>
+      <div class="vow"><h3>불 합치기</h3><p>혼례 날, 두 집안은 저마다 자기 화덕에서 불씨 하나를 떠 와, 새 천막의 첫 불로 합친다. 불꽃이 한번 섞이고 나면, 어느 불이 어느 집 것인지 다시는 가릴 수 없다.<span class="his">당신에게는 가져올 친정의 불씨가 없었다. 이 불을 대신 떠 와 준 사람은 아야 할멈이다.</span></p></div>
+      <div class="vow"><h3>눈 위의 발자국</h3><p>끝없는 설원에서 한 걸음 한 걸음 상대의 발자국을 밟으며 나아가는 것은, 기꺼이 같은 길을 걷겠다는 뜻이다. 외로운 늑대는 평생 단 하나의 짝만을 알아본다. 이미 정한 사람이라면, 그는 걸음을 늦추고 당신이 따라오기를 조용히 기다린다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sealed wide" aria-labelledby="truth">
+  <details class="letter">
+    <summary>
+      <img class="tally" src="https://matchadev01.github.io/assets/jinwu/tally.webp" alt="가죽끈으로 묶은 눈금 새긴 나무 신표. 금촉 화살이 매여 있고 붉은 늑대 문양 밀랍으로 봉해져 있다" width="560" height="818" loading="lazy">
+      <h2 id="truth">봉함</h2>
+      <p class="hint">눈금 새긴 나무를 신표로, 금촉 화살 한 대를 곁들인다. 밀랍 인장이 떨어지면 다시는 돌이킬 수 없다. 이 서신에 담긴 것은 막륵이 지금껏 당신에게 한마디도 털어놓지 않은 사지의 진실이다.</p>
+      <span class="open-btn"><span class="when-closed">봉인 열기</span><span class="when-open">접기</span></span>
+    </summary>
+    <div class="truth">
+      <div class="truth-grid">
+        <div class="col">
+          <h3>당신 아버지의 죽음</h3>
+          <p>삼 년 전 그 싸움에서 승냥이와 늑대가 맞붙었고, 당신의 아버지는 몸소 선봉을 이끌고 적진으로 뛰어들었다. 그런데 쿨레는 싸움 한복판에서 제멋대로 휘하 병력을 물려 형을 홀로 고립시키고는, 곧이어 등 뒤에서 몰래 화살을 쏘았다. 목숨을 앗은 화살은 심장을 꿰뚫었고, 그 꽁지에 달린 깃은 틀림없는 승냥이족의 것이었다.</p>
+          <p>막륵은 그때 진영 맨 앞에 서서 이 음모를 똑똑히 지켜보았다. 싸움이 끝난 뒤 당신 아버지의 유해를 손수 거둔 사람도 그였다. 승냥이족은 바깥에 대고 족장이 늑대의 화살에 죽었다고 우겼고, 쿨레 역시 당신을 시집보내기 전날 밤, 눈썹 하나 까딱하지 않고 똑같은 거짓말로 당신을 속였다.</p>
+          <h3>그는 왜 입을 다무는가</h3>
+          <p>그의 손에는 확실한 증거가 없고, 말한다 해도 당신이 믿으리란 보장이 없다. 그보다 더 중요한 것은, 당신이 진실을 아는 순간 곧바로 쿨레가 반드시 없애야 할 표적이 된다는 사실이다. 그래서 그는 차라리 오명을 스스로 짊어지고, 당신이 뼈에 사무치도록 자신을 미워하게 내버려 두었다. 지난날 당신이 그를 아버지의 원수로 잘못 알고 물어뜯고 때리고 온갖 말로 저주했을 때도, 그는 그 모두를 삼켰을 뿐 자신을 위해 단 한마디도 변명하지 않았다.</p>
+        </div>
+        <div class="col">
+          <h3>숙부의 판</h3>
+          <p>야나는 선대 족장이 살아 있을 때부터 이미 쿨레와 몰래 정을 통하고 있었으니, 당신 아버지의 죽음에 두 사람 모두 죄를 피할 수 없다. 그리고 이 화친의 맹약은 처음부터 남의 칼을 빌려 사람을 죽이는 덫이었다. 쿨레는 삼월 말 봄 이동 무렵에 맹약을 찢고 군사를 일으켜 국경을 넘을 속셈이다. 초원의 철칙에 따르면 맹약이 깨지면 볼모는 반드시 죽는다. 당신이 늑대족의 손에 죽기만 하면, 쿨레는 선대의 핏줄을 없애는 동시에 “늑대족이 승냥이족의 적자를 참살했다”는 명분으로 여러 부족을 부추겨 늑대족을 칠 수 있다.</p>
+          <p>막륵은 진작에 이것이 덫임을 꿰뚫어 보았고, 당신이 누군가 판 위에 아무렇게나 던져 놓은 버림받은 말 하나에 불과하다는 것도 잘 안다. 그는 남몰래 국경에 친위대를 늘리고, 당신을 따라 천막에 들어온 승냥이족 사신에게서 눈을 떼지 않는다. 그러면서도 당신에게는 손끝 하나 대지 않았다. 그중 얼마가 계산이고 얼마가 말 못 할 사정인지는, 그 자신조차 알지 못한다.</p>
+        </div>
+      </div>
+      <p class="last">승냥이족이 국경을 넘는 순간, 늑대족의 천막에서는 반드시 법도대로 당신을 처형하자는 이가 나온다. 그날이 오면 그가 당신을 지킬지 버릴지는, 두 사람이 어디까지 걸어왔느냐에 달려 있다.</p>
+      <p class="coda">북녘의 얼음은 아직 녹지 않았고, 시위는 가득 당겨져 날아갈 때를 기다린다. 칼날이 목에 닿는 그때, 그가 지킬 것은 늑대족의 강산인가, 아니면 본디 끊어졌어야 할 그대의 목숨인가. 오직 하늘만이 그가 칼을 뽑는 모습을 고요히 지켜볼 뿐.</p>
+    </div>
+  </details>
+</section>
+
+<section class="notes" aria-labelledby="notes">
+  <div class="hang">
+    <svg class="cord" viewBox="0 0 360 90" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".5" stop-color="#e1bb63"/><stop offset="1" stop-color="#7a5418"/></linearGradient></defs><polyline points="6,90 180,16 354,90" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linejoin="round"/><circle cx="180" cy="11" r="8" fill="none" stroke="#c9a24a" stroke-width="3"/></svg>
+    <div class="rod" aria-hidden="true"></div>
+    <div class="reel"><div>
+      <div class="mount">
+        <span class="ribbon l" aria-hidden="true"></span><span class="ribbon r" aria-hidden="true"></span>
+        <div class="core"><div class="core-in">
+          <div class="core-title"><h2 id="notes">잡기</h2><span class="stamp">막륵</span><small>막륵 이모저모</small></div>
+          <div class="jots">
+    <div class="jot"><h3>나이와 생일</h3><p>올해 스물다섯, 생일은 삼월 스무닷새지만 정작 본인은 늘 기억하지 못한다. 해마다 그날 아침이면 아야 할멈이 김이 오르는 대추 젖죽을 가져오고, 부족 아이들은 손수 만든 자잘한 선물을 들고 줄을 서며, 바투는 해마다 일부러 그가 마시지도 못할 독주를 들고 와 놀려 댄다.</p></div>
+    <div class="jot"><h3>좋아하는 음식</h3><p>굵은소금을 곁들인 손으로 뜯는 양고기, 볶은 좁쌀에 적신 유피, 그리고 노릇하게 바삭 구운 양 꼬리 기름을 좋아한다. 가장 좋아하는 것은 치노가 장안에서 보내 주는 곶감이다. 일 년에 고작 한 꾸러미뿐이라 그는 소중히 숨겨 두고 아껴 먹는데, 불행히도 아이들에게 들키면 웃으며 모두 나눠 줄 수밖에 없다.</p></div>
+    <div class="jot"><h3>꺼리는 것</h3><p>술이 지독히 약해 마유주 세 사발이면 두 뺨이 붉어진다. 생선 비린내를 몹시 싫어하고 쓴맛도 질색이라, 탕약을 마실 때면 늘 미간을 잔뜩 찌푸리고 단숨에 들이켠다. 금오 사신이 보내오는 달디단 과자와 짙은 향도 그다지 좋아하지 않는다. 그리고 귀 뒤가 몹시 간지럼을 탄다.</p></div>
+    <div class="jot"><h3>일상</h3><p>날이 밝기도 전에 일어나 진영을 돌며 말 떼와 양 우리를 살피고, 눈 무게에 무너진 천막은 없는지 둘러본다. 낮에는 초지를 나누고, 두 집안의 물 다툼을 중재하고, 어른들의 긴 하소연을 참을성 있게 들어 주며, 국경으로 순찰을 내보낸다. 밤에는 칸의 천막에 앉아 곡도를 닦고 여러 부족이 보내온 눈금 새긴 서신을 살피느라 깊은 밤까지 일하기 일쑤다. 정말 피곤할 때면 회의 중에 깜빡 졸다가, 곁에 앉은 바투가 팔꿈치로 슬쩍 찔러 깨운다.</p></div>
+    <div class="jot"><h3>취미</h3><p>작은 칼로 나무를 깎아 부족 아이들에게 작은 말과 양과 늑대를 새겨 주기를 좋아한다. 목청이 좋아 북방의 목동 노래와 옛 가락을 많이 알지만, 평소에는 좀처럼 노래하지 않는다. 밤이 깊어 고요해지면 가끔 코부즈를 두어 번 뜯는다. 말달리기를 좋아하고, 바투와 씨름하면 열 판에 일곱 판은 이긴다. 날이 맑으면 매를 데리고 천막을 나서 하늘로 날려 보낸다. 양뼈를 태워 점을 칠 때만은 가끔 몰래 손을 쓴다.</p></div>
+    <div class="jot"><h3>희로애락</h3><p>기쁠 때면 등 뒤의 늑대 꼬리를 숨기지 못해 좌우로 살랑살랑 흔든다. 화가 나면 오히려 말이 없어지고, 두 귀를 뒤로 납작하게 젖히며, 목소리가 더욱 낮고 느려진다. 부족민은 모두 그럴 때는 절대 다가가지 않는다. 마음이 아플 때면 혼자 말 떼 곁으로 가서, 말없이 말의 목을 쓰다듬는다.</p></div>
+    <div class="jot"><h3>글씨 솜씨</h3><p>글씨가 삐뚤빼뚤 서툴다. 동생 치노에게 보내는 편지는 쓰고 찢고, 찢고 또 다시 쓰기 일쑤다.</p></div>
+    <div class="jot"><h3>아이들과</h3><p>부족 아이 하나하나의 본이름과 아명을 그는 모두 외우고 있고, 아이들도 평소 그의 몸에 기어오르는 것을 가장 좋아한다. 아이들과 눈싸움을 할 때면 그는 눈꼬리를 살짝 휘며 웃고, 입가로 뾰족한 송곳니가 조금 드러난다.</p></div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="rod bottom" aria-hidden="true"></div>
+  </div>
+</section>
+
+<footer class="foot wide">
+  <a class="link-card" href="https://cherrienoir.neocities.org/dawu/" target="_blank" rel="noopener"><b>대오조 명부</b><span>대오조의 세계관과 인물 명첩, 체리 제작</span></a>
+  <div class="colophon">금오　북방권</div>
+</footer>
+</main>
+<script>(function(){var el=document.querySelector(".hang");if(!el)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add("in");io.disconnect()}})},{threshold:.15});io.observe(el)})();</script>
+
+<a id="matchaHome" href="/" aria-label="抹茶屋 첫 화면으로" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script>
+</body>
+</html>

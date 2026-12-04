@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Story of Mo Le｜Matcha House</title>
+<meta name="description" content="Mo Le, Khan of the Northland wolves. The meaning of his name, the winter that changed him, the people of the royal tent, the love customs of the steppe, and the truth he still keeps to himself. Contains spoilers.">
+<meta property="og:title" content="The Story of Mo Le">
+<meta property="og:description" content="In the old Northland tongue, Mo Le means spine. This page holds what he will not say. Contains spoilers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matchadev01.github.io/mole/story-en.html">
+<meta property="og:image" content="https://matchadev01.github.io/assets/jinwu/mol-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,900;1,400&display=swap" rel="stylesheet">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --navy:#0e1832;--snow:#f4f1ea;--paper:#f1dcb4;
+  --ink:#1f1b16;--ink2:#3a332a;--mut:#7a6b55;
+  --cinnabar:#a8322b;--cinnabar2:#7f211c;
+  --gold2:#f0cf7e;--jade:#9fd0c8;
+  --wide:1240px;
+  --edge:calc(13vw + 44px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--paper) url('https://matchadev01.github.io/assets/jinwu/paper-tile.webp') center top/1600px auto repeat;color:var(--ink);font-family:'Noto Serif',Georgia,serif;font-size:clamp(16px,1.05vw + 12px,19px);line-height:2;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+.wide{max-width:var(--wide);margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+
+/* 落雪 */
+.snow{position:fixed;inset:0;z-index:40;pointer-events:none;background:url('https://matchadev01.github.io/assets/jinwu/snow.webp?v=2') repeat;background-size:384px auto;opacity:.7;animation:fall 46s linear infinite}
+@keyframes fall{to{background-position:60px 768px}}
+
+/* 撕紙邊：直接把色塊的上下緣裁成撕紙 */
+.band{position:relative;--eh:calc(100vw * 75 / 1280)}
+.band.mt,.band.mb{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.band.mt.mb{-webkit-mask-image:url('https://matchadev01.github.io/assets/jinwu/edge-top.png'),linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');mask-image:url('https://matchadev01.github.io/assets/jinwu/edge-top.png'),linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');-webkit-mask-size:100% var(--eh),100% calc(100% - 2 * var(--eh) + 2px),100% var(--eh);mask-size:100% var(--eh),100% calc(100% - 2 * var(--eh) + 2px),100% var(--eh);-webkit-mask-position:top,center,bottom;mask-position:top,center,bottom}
+.band.mb:not(.mt){-webkit-mask-image:linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');mask-image:linear-gradient(#000,#000),url('https://matchadev01.github.io/assets/jinwu/edge-bottom.png');-webkit-mask-size:100% calc(100% - var(--eh) + 1px),100% var(--eh);mask-size:100% calc(100% - var(--eh) + 1px),100% var(--eh);-webkit-mask-position:top,bottom;mask-position:top,bottom}
+
+/* 封面 */
+.hero{min-height:100svh;overflow:hidden;color:var(--snow);background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/steppe-night.webp') center bottom/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(6,10,26,.7),transparent 60%),radial-gradient(ellipse 60% 70% at 70% 45%,rgba(6,10,26,.15),rgba(6,10,26,.55) 70%),linear-gradient(180deg,rgba(6,10,26,.62),rgba(6,10,26,.38) 45%,rgba(6,10,26,.78))}
+.hero-art{position:absolute;z-index:1;right:-12vw;top:4svh;width:min(106vw,640px)}
+.hero-art img{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 92%)!important;mask-image:linear-gradient(to bottom,#000 58%,transparent 92%)!important}
+.hero-art img{width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);opacity:0;filter:grayscale(1) brightness(1.5) contrast(.8);animation:ink 3.2s .2s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes ink{60%{filter:grayscale(.3) brightness(1.12) contrast(.95);opacity:1}to{filter:none;opacity:1}}
+.hero-text{position:absolute;z-index:2;left:clamp(20px,7vw,140px);bottom:clamp(90px,16vh,190px);display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,30px)}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(84px,11vw,210px);font-weight:900;line-height:1;letter-spacing:.06em;color:var(--snow);text-shadow:0 6px 40px rgba(4,8,22,.85);opacity:0;animation:rise 1.6s 1.4s ease-out forwards}
+.hero .lines{position:relative;z-index:2;writing-mode:vertical-rl;font-size:clamp(15px,1.2vw + 8px,22px);line-height:1.9;letter-spacing:.32em;color:#e4ddcb;text-shadow:0 2px 14px rgba(4,8,22,.95);opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
+.hero .lines b{font-weight:600;color:var(--gold2)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.warn{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));left:clamp(16px,3vw,40px);display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.2em;color:#e6dcc4;text-shadow:0 1px 8px rgba(4,8,22,.9)}
+.stamp{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:5px;background:var(--cinnabar);color:#fbf4e6;font-size:13px;font-weight:900;line-height:1.05;letter-spacing:0;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px var(--cinnabar),inset 0 0 0 3px rgba(251,244,230,.85);transform:rotate(-5deg)}
+
+/* 章節（直排標題） */
+.chapter{padding-top:clamp(70px,8vw,130px);padding-bottom:clamp(70px,9vw,140px)}
+.chapter+.chapter{padding-top:0}
+.ch-grid{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,3.4vw,64px)}
+.c-title{writing-mode:vertical-rl;display:flex;align-items:flex-start;gap:16px}
+.c-title h2{font-size:clamp(30px,2.6vw + 14px,56px);font-weight:900;letter-spacing:.3em;line-height:1;color:var(--ink)}
+.c-title small{font-size:clamp(13px,.4vw + 11px,16px);letter-spacing:.45em;color:var(--cinnabar);padding-top:.5em}
+.prose p{margin:0 0 1.15em;max-width:34em;color:var(--ink2);text-align:justify}
+.prose p:last-child{margin-bottom:0}
+.say{color:var(--cinnabar2)}
+.quote{max-width:38em;margin:1.8em 0;padding:1.3em 1.6em;border-radius:16px;background:rgba(255,250,238,.58);border:1px solid rgba(201,162,74,.55)}
+.quote p{margin:0;color:var(--ink);max-width:none}
+
+/* 名字：父與母 */
+.parents{display:grid;grid-template-columns:1fr;gap:44px;margin:2.2em 0 .4em}
+.parent .ring{width:min(72%,290px);margin:0 auto 2px;filter:drop-shadow(0 12px 18px rgba(60,40,20,.28))}
+.parent h3{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:.5em;font-size:1.35em;font-weight:900;letter-spacing:.22em;color:var(--ink);text-align:center}
+.parent h3 span{font-size:.58em;font-weight:400;letter-spacing:.2em;color:var(--mut)}
+.parent p{margin:0 0 1em;color:var(--ink2);text-align:justify}
+
+/* 那一個冬天 */
+.winter{display:grid;grid-template-columns:1fr;gap:0}
+.farewell{margin:0 0 2em}
+.farewell img{width:100%;border-radius:18px;box-shadow:0 26px 50px -26px rgba(20,30,60,.6)}
+.farewell figcaption{margin-top:.9em;text-align:center;font-size:.9em;letter-spacing:.22em;color:var(--mut)}
+.cairn-row{display:grid;grid-template-columns:1fr;align-items:center;gap:6px 28px;margin:1.6em 0}
+.cairn-row img{width:min(56%,240px);margin:0 auto;filter:drop-shadow(0 10px 16px rgba(60,40,20,.25))}
+.cairn-row .quote{margin:0}
+
+/* 紅氈：牙帳裡的人 */
+.felt{color:#f0dfcf;background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/320px auto repeat;padding:calc(var(--eh) + clamp(50px,6vw,100px)) 0 calc(var(--eh) + clamp(56px,6.5vw,110px))}
+.band-h{text-align:center;margin-bottom:clamp(40px,5vw,80px)}
+.band-h h2{font-size:clamp(30px,2.6vw + 14px,56px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--gold2)}
+.band-h p{margin-top:.5em;letter-spacing:.14em;color:#e8cfb8}
+.side{margin-bottom:clamp(44px,6vw,90px)}
+.side:last-child{margin-bottom:0}
+.side-name{display:flex;align-items:center;gap:16px;margin:0 auto clamp(22px,3vw,40px);max-width:560px;font-size:clamp(15px,.4vw + 13px,18px);letter-spacing:.5em;color:var(--gold2)}
+.side-name:before,.side-name:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(240,207,126,.6))}
+.side-name:after{background:linear-gradient(90deg,rgba(240,207,126,.6),transparent)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px clamp(24px,3vw,56px)}
+.people.two{max-width:860px;margin:0 auto}
+.person{text-align:center}
+.person img{width:min(82%,300px);margin:0 auto -6px;filter:drop-shadow(0 12px 20px rgba(20,4,2,.55))}
+.person h3{font-size:1.35em;font-weight:900;letter-spacing:.3em;padding-left:.3em;color:#fbf0dc}
+.person .role{font-size:.8em;letter-spacing:.3em;color:var(--gold2);margin:2px 0 12px}
+.person p{max-width:19em;margin:0 auto;font-size:.95em;line-height:1.95;text-align:left}
+
+/* 北地風俗 */
+.customs{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.custom{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(16px,1.6vw,24px);align-items:start;padding:24px 0 26px;border-top:1px solid rgba(168,50,43,.3)}
+.custom h3{writing-mode:vertical-rl;font-size:clamp(30px,1.4vw + 22px,44px);font-weight:900;line-height:1;letter-spacing:.12em;color:var(--cinnabar)}
+.custom p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
+@media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
+
+/* 間奏：狼頭纛 */
+.interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
+.interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
+.interlude p{writing-mode:vertical-rl;font-size:clamp(17px,.9vw + 12px,24px);line-height:2.3;letter-spacing:.4em;color:var(--ink2)}
+
+/* 夜色：草原上的情話 */
+.night{color:#e9e1cf;background:radial-gradient(ellipse 58% 75% at 50% 40%,transparent 55%,#0c1426 98%) center top/min(100%,1100px) 100% no-repeat,url('https://matchadev01.github.io/assets/jinwu/fest-night.webp?v=2') center top/min(100%,1100px) auto no-repeat,#0c1426 url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/320px auto;padding:calc(var(--eh) + clamp(50px,6vw,100px)) 0 calc(var(--eh) + clamp(56px,6.5vw,110px))}
+.night:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.72),rgba(8,12,28,.84))}
+.night .wide{position:relative;z-index:2}
+.night .lead{max-width:34em;margin:0 auto clamp(40px,5vw,72px);text-align:center;color:#ece3cf;font-weight:600}
+.vows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 clamp(28px,3.4vw,60px)}
+.vow{padding:22px 0 26px;border-top:1px solid rgba(240,207,126,.25)}
+.vow h3{font-size:1.22em;font-weight:900;letter-spacing:.32em;color:var(--gold2);margin-bottom:.4em}
+.vow p{font-size:1em;line-height:1.95;font-weight:600}
+.vow .his{display:block;margin-top:.6em;color:var(--jade)}
+
+/* 封緘 */
+.sealed{padding-top:clamp(70px,8vw,130px);padding-bottom:30px}
+.letter{max-width:1040px;margin:0 auto;border-radius:20px;background:rgba(255,251,240,.62);border:1px solid rgba(201,162,74,.6);box-shadow:0 24px 50px -28px rgba(70,40,10,.5)}
+.letter summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr;justify-items:center;gap:16px;padding:44px clamp(22px,5vw,64px) 38px;text-align:center}
+.letter summary::-webkit-details-marker{display:none}
+.tally{width:min(56%,250px);filter:drop-shadow(0 18px 22px rgba(60,30,10,.35));transition:transform .5s ease,width .5s ease}
+.letter summary:hover .tally{transform:rotate(-3deg) scale(1.02)}
+.letter summary h2{font-size:clamp(30px,2.6vw + 14px,52px);font-weight:900;letter-spacing:.34em;padding-left:.34em;color:var(--ink)}
+.letter summary .hint{max-width:24em;color:var(--mut)}
+.open-btn{display:inline-block;margin-top:4px;padding:.55em 1.8em .55em 2.1em;border-radius:999px;background:var(--navy);color:var(--snow);font-size:.95em;letter-spacing:.3em}
+.when-open{display:none}
+.letter[open] .when-open{display:inline}
+.letter[open] .when-closed{display:none}
+.letter[open] .open-btn{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px rgba(122,107,85,.4)}
+.truth{padding:0 clamp(22px,5vw,64px) 52px;animation:unfold .8s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.truth-grid{display:grid;grid-template-columns:1fr;gap:0 56px;border-top:1px solid rgba(168,50,43,.25);padding-top:26px}
+.truth h3{margin:1.4em 0 .5em;font-size:1.15em;font-weight:900;letter-spacing:.25em;color:var(--cinnabar)}
+.truth .col>h3:first-child{margin-top:.2em}
+.truth p{margin:0 0 1.05em;color:var(--ink2);text-align:justify}
+.truth .last{margin-top:1.2em;text-align:center;color:var(--ink)}
+.truth .coda{max-width:30em;margin:1.4em auto 0;padding-top:1.2em;border-top:1px solid rgba(168,50,43,.25);text-align:center;font-weight:600;letter-spacing:.08em;color:var(--cinnabar2)}
+
+/* 瑣記：掛軸 */
+.notes{padding-top:clamp(90px,10vw,150px);padding-bottom:50px}
+.hang{position:relative;max-width:1120px;margin:0 auto;padding:0 clamp(18px,3vw,34px)}
+.cord{display:block;width:min(52%,360px);height:auto;margin:0 auto -2px;overflow:visible}
+.rod{position:relative;z-index:2;height:clamp(22px,2.2vw,30px);margin:0 calc(-1 * clamp(18px,3vw,34px));border-radius:999px;background:linear-gradient(#2c1a0d,#6b4423 22%,#9a6a3c 42%,#5a3519 70%,#24140a);box-shadow:0 8px 14px -6px rgba(40,20,5,.55)}
+.rod:before,.rod:after{content:"";position:absolute;top:50%;width:clamp(22px,2.4vw,32px);height:clamp(30px,3vw,40px);margin-top:calc(-.5 * clamp(30px,3vw,40px));border-radius:6px 6px 6px 6px/40%;background:radial-gradient(circle at 40% 30%,#fff3c4,#e1bb63 35%,#9c7428 75%,#5e4214);box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),0 4px 8px rgba(40,20,5,.45)}
+.rod:before{left:-10px}
+.rod:after{right:-10px}
+.rod.bottom{height:clamp(26px,2.6vw,36px)}
+.mount{position:relative;padding:clamp(56px,6vw,90px) clamp(14px,2.2vw,30px) clamp(70px,8vw,120px);background:#0e1832 url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/260px auto;box-shadow:inset 0 0 0 1px rgba(201,162,74,.35),inset 0 0 40px rgba(0,0,0,.45)}
+.mount .ribbon{position:absolute;top:0;width:clamp(16px,1.8vw,24px);height:clamp(56px,6vw,90px);background:#5d1612 url('https://matchadev01.github.io/assets/jinwu/bg-felt.jpg?v=1') center/120px auto;box-shadow:inset 1px 0 0 rgba(240,207,126,.6),inset -1px 0 0 rgba(240,207,126,.6)}
+.mount .ribbon.l{left:28%}
+.mount .ribbon.r{right:28%}
+.core{position:relative;padding:3px;background:linear-gradient(135deg,#f0cf7e,#9c7428 50%,#f0cf7e)}
+.core-in{position:relative;display:grid;grid-template-columns:1fr;gap:0 clamp(24px,3vw,48px);padding:clamp(34px,4vw,64px) clamp(22px,4vw,60px);color:#2b241b;font-family:'Noto Serif',Georgia,serif;background:#ead6a8 url('https://matchadev01.github.io/assets/jinwu/paper.jpg') center/100% auto;box-shadow:inset 0 0 60px rgba(120,80,30,.28)}
+.core-title{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:clamp(20px,3vw,36px)}
+.core-title h2{font-family:'Noto Serif',Georgia,serif;font-size:clamp(32px,2.8vw + 14px,58px);font-weight:900;letter-spacing:.34em;line-height:1;color:var(--ink)}
+.core-title .stamp{width:44px;height:44px;font-size:14px;transform:rotate(6deg)}
+.core-title{flex-wrap:wrap}
+.core-title small{flex-basis:100%;text-align:center;font-size:.95em;color:#6b5a40;letter-spacing:.2em}
+.jots{columns:1;column-gap:56px;column-rule:1px solid rgba(122,84,24,.25)}
+.jot{break-inside:avoid;margin:0 0 1.5em}
+.jot h3{display:inline;font-size:1.18em;font-weight:700;color:var(--cinnabar2);background:linear-gradient(transparent 62%,rgba(168,50,43,.16) 62%,rgba(168,50,43,.16) 88%,transparent 88%)}
+.jot p{margin-top:.35em;font-size:1.08em;line-height:1.95;color:#2b241b}
+/* 展開 */
+.reel{display:grid;grid-template-rows:1fr}
+.reel>div{overflow:hidden;min-height:0}
+.js .reel{grid-template-rows:0fr;transition:grid-template-rows 2.2s cubic-bezier(.45,.05,.2,1)}
+.js .hang.in .reel{grid-template-rows:1fr}
+
+/* 尾 */
+.foot{padding-top:40px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));text-align:center}
+.link-card{display:grid;grid-template-columns:1fr;align-items:center;gap:6px 24px;max-width:1040px;margin:0 auto 50px;padding:22px 26px;border-radius:18px;background:var(--navy) url('https://matchadev01.github.io/assets/jinwu/bg-night.jpg?v=1') center/240px auto;color:var(--snow);text-decoration:none;text-align:left;transition:transform .25s}
+.link-card:hover{transform:translateY(-2px)}
+.link-card b{font-size:1.2em;letter-spacing:.3em;color:var(--gold2)}
+.link-card span{opacity:.88;line-height:1.8}
+.colophon{font-size:14px;letter-spacing:.5em;padding-left:.5em;color:#a08e70}
+
+/* 寬螢幕 */
+@media (min-width:900px){
+  .hero-art{right:max(0px,(100vw - 1560px)/2);top:auto;bottom:0;width:auto;height:min(98svh,1240px)}
+  .hero-art img{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)!important;mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)!important}
+  .hero-art img{height:100%;width:auto}
+  .hero:before{background:radial-gradient(ellipse 42% 75% at 72% 50%,rgba(6,10,26,.12),rgba(6,10,26,.5) 75%),linear-gradient(90deg,rgba(6,10,26,.78),rgba(6,10,26,.42) 55%,rgba(6,10,26,.5)),linear-gradient(180deg,rgba(6,10,26,.45),transparent 40%,rgba(6,10,26,.7))}
+  .parents{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,90px)}
+  .winter{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,4.5vw,80px);align-items:start}
+  .farewell{position:sticky;top:8vh;margin:0}
+  .farewell img{max-height:80vh;width:auto;margin:0 auto}
+  .cairn-row{grid-template-columns:auto 1fr}
+  .cairn-row img{width:clamp(150px,13vw,220px)}
+  .letter summary{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:clamp(30px,4vw,64px);align-items:center}
+  .letter summary .tally{grid-row:1 / span 3;width:clamp(200px,20vw,300px)}
+  .letter summary h2{padding-left:0}
+  .letter[open] summary .tally{width:clamp(140px,12vw,190px)}
+  .truth-grid{grid-template-columns:1fr 1fr}
+  .jots{columns:2}
+  .core-in{grid-template-columns:1fr auto}
+  .core-title{grid-column:2;grid-row:1;writing-mode:vertical-rl;flex-direction:row;justify-content:flex-start;align-items:center;margin:0;padding-left:clamp(20px,2.4vw,40px);border-left:1px solid rgba(122,84,24,.25)}
+  .core-title small{flex-basis:auto;letter-spacing:.4em}
+  .core-title{flex-wrap:nowrap}
+  .jots{grid-column:1;grid-row:1}
+  .link-card{grid-template-columns:auto 1fr auto;padding:26px 34px}
+  .link-card:after{content:"›";font-size:1.6em;color:var(--gold2)}
+}
+@media (max-width:899px) and (max-height:720px){
+  .hero-art{width:min(92vw,520px);right:-8vw}
+  .hero h1{font-size:72px}
+  .hero .lines{font-size:13px}
+  .hero-text{bottom:80px}
+}
+@media (max-width:899px){
+  .letter[open] .tally{width:min(30%,130px);opacity:.8}
+}
+@media (prefers-reduced-motion:reduce){
+  .snow{animation:none}
+  .hero-art img,.hero h1,.hero .lines{animation:none;opacity:1;filter:none}
+  .truth{animation:none}
+  .tally,.link-card{transition:none}
+  .js .reel{transition:none}
+}
+
+/* 橫排語言 */
+.hero h1,.hero .lines,.c-title,.custom h3,.interlude p{writing-mode:horizontal-tb}
+.hero-text{flex-direction:column;align-items:flex-start;gap:10px;right:clamp(20px,7vw,140px)}
+.hero h1{font-size:clamp(64px,8vw,150px);letter-spacing:.02em}
+.hero .lines{max-width:20em;letter-spacing:.03em;line-height:1.7}
+.ch-grid{grid-template-columns:1fr}
+.c-title{flex-direction:column;gap:6px;margin-bottom:1.4em}
+.c-title h2{letter-spacing:.03em;line-height:1.1}
+.c-title small{letter-spacing:.12em;padding-top:0}
+.custom{grid-template-columns:1fr}
+.custom h3{font-size:clamp(22px,.8vw + 18px,30px);letter-spacing:.02em;margin-bottom:.35em}
+.interlude p{max-width:15em;letter-spacing:.03em;line-height:1.9}
+.band-h h2,.letter summary h2,.core-title h2{letter-spacing:.05em;padding-left:0}
+.person h3,.parent h3,.vow h3,.truth h3,.side-name,.link-card b,.open-btn,.person .role,.parent h3 span{letter-spacing:.08em}
+.side-name{letter-spacing:.2em}
+.prose p,.parent p,.custom p,.truth p{text-align:left;hyphens:auto}
+.colophon{letter-spacing:.2em;padding-left:0}
+@media (min-width:900px){
+  .core-in{grid-template-columns:1fr}
+  .core-title{grid-column:1;grid-row:1;writing-mode:horizontal-tb;justify-content:center;padding-left:0;border-left:0;margin-bottom:clamp(20px,3vw,36px);flex-wrap:wrap}
+  .core-title small{flex-basis:100%;letter-spacing:.12em}
+  .jots{grid-row:2}
+}
+
+/* 語言切換 */
+.langs{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;font:600 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+.langs a{padding:6px 11px;border-radius:999px;color:#e6dcc4;text-decoration:none;background:rgba(6,10,26,.5);border:1px solid rgba(240,207,126,.35)}
+.langs a[aria-current]{background:var(--gold2);color:#1f1b16;border-color:var(--gold2)}
+@media (max-width:640px){.langs{top:calc(92px + env(safe-area-inset-top,0px));left:clamp(16px,3vw,40px);right:auto;justify-content:flex-start}}
+</style>
+<link rel="alternate" hreflang="zh-Hant" href="https://matchadev01.github.io/mole/story.html">
+<link rel="alternate" hreflang="en" href="https://matchadev01.github.io/mole/story-en.html">
+<link rel="alternate" hreflang="ja" href="https://matchadev01.github.io/mole/story-ja.html">
+<link rel="alternate" hreflang="ko" href="https://matchadev01.github.io/mole/story-ko.html">
+<link rel="alternate" hreflang="es" href="https://matchadev01.github.io/mole/story-es.html">
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<header class="band mb hero">
+  <nav class="langs" aria-label="Language"><a href="story.html" lang="zh-Hant" hreflang="zh-Hant">繁中</a><a href="story-en.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="story-ja.html" lang="ja" hreflang="ja">日本語</a><a href="story-ko.html" lang="ko" hreflang="ko">한국어</a><a href="story-es.html" lang="es" hreflang="es">ES</a></nav>
+  <div class="warn"><span class="stamp">劇透</span>Spoilers ahead. Best read after playing.</div>
+  <div class="hero-art"><img src="https://matchadev01.github.io/assets/jinwu/mol-portrait.webp" alt="Mo Le, Khan of the white wolves, white-haired, in a wolf-fur cloak" width="832" height="1216"></div>
+  <div class="hero-text">
+    <h1>Mo Le</h1>
+    <p class="lines">In the old Northland tongue,<br>“Mo Le” means <b>spine</b>.<br>This scroll holds<br>all that he will not say.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="chapter wide" aria-labelledby="c1">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="c1">The Name</h2><small>Father and Mother</small></div>
+    <div class="prose">
+      <p>The name Mo Le was given by his father, Bilge. In the old Northland tongue it means spine. A father names his firstborn so for one hope alone: that one day those shoulders will carry the weight of a whole people.</p>
+      <div class="parents">
+        <div class="parent">
+          <img class="ring" src="https://matchadev01.github.io/assets/jinwu/npc-bilge.webp" alt="Bilge, the white-haired, green-eyed former Khan" width="600" height="600" loading="lazy">
+          <h3>Bilge<span>Former Khan · The Wise</span></h3>
+          <p>Bilge was a white wolf, gentle of temper and unhurried of speech, and out on the open steppe he carried himself more like a scholar of the southern cities than a warlord. A board for the game of stones always stood in his tent, and in idle hours he brewed tea and played; by night he sat at the hearth and told the old tales of the Wolf Ancestor. The tribe’s custom of gathering by the fire for stories began with him.</p>
+          <p>He rarely lost his temper, and when he truly did, he only grew quieter. Every stroke of Mo Le’s swordsmanship was taught by his hand, and the curved sabre at Mo Le’s hip was his. Mo Le has his father’s face, and his father’s way of anger too: fewer words, and a voice that sinks lower and lower.</p>
+        </div>
+        <div class="parent">
+          <img class="ring" src="https://matchadev01.github.io/assets/jinwu/npc-borima.webp" alt="Börima, the white-haired, ice-blue-eyed Khatun with a quiver on her back" width="600" height="600" loading="lazy">
+          <h3>Börima<span>Khatun · She-wolf</span></h3>
+          <p>Börima came from another Northland tribe as a marriage-alliance bride. She was tall and slender, her eyes the pale blue of winter stars, her features sharp; Chino, the younger son, is her very image. When she first entered the wolf tent she fought Bilge at every turn, yet he never once took offense, and only told her stories each night to ease her mind. In time the two became the couple the whole steppe envied.</p>
+          <p>Her voice was clear and her laugh came easily, and she often hummed herding songs under her breath; she would scold someone sharply, then turn around and slip them something to eat. In the saddle and with the bow she yielded to no man. Mo Le learned archery from her, and the worn leather cord that binds his hair is the keepsake she left behind.</p>
+        </div>
+      </div>
+      <div class="quote"><p>Illness wore at Börima for years, and her body slowly failed, yet she still forced herself onto her horse to ride. In the winter Mo Le turned sixteen, she did not see the spring. From then on Mo Le passed his mother’s archery, arrow by arrow, to ten-year-old Chino. He was the boy’s elder brother, and he became half a father to him as well.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wide" aria-labelledby="c2">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="c2">That Winter</h2><small>Defeat and the Hostage</small></div>
+    <div class="winter">
+      <figure class="farewell">
+        <img src="https://matchadev01.github.io/assets/jinwu/winter-farewell.webp?v=2" alt="In the snowstorm, white-haired Mo Le stands with his back to us, watching the hostage train ride away" width="832" height="1216" loading="lazy">
+        <figcaption>On the day of the farewell, he never once looked back at anyone.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>In Mo Le’s twentieth year, the Northlands fell to the Golden Crow. Bilge came back to camp gravely wounded, his strength burned down to the last of the oil. By day Mo Le ruled the tribe in his father’s place; by night he kept watch at the bedside and watched his father’s breath grow fainter.</p>
+        <p>A defeated people must send a hostage. His father could no longer rise from his bed, so it was Mo Le who nodded and let fourteen-year-old Chino go to distant Chang’an. On the day of parting he did not shed a single tear; only when his brother’s figure had vanished from sight did he turn back into the tent and swallow all his grief. Bilge held on through that hard winter before he let go of the world. At the very end he gripped his son’s hand and, with breath as thin as thread, left him a single charge:<span class="say">“Hold on.”</span></p>
+        <p>That winter the tribe was scattered and the stores ran short. Mo Le rode through snowstorms to bring his lost people home one by one; when food was shared, the old and the weak were fed first, and he was always the last to eat. Even so, some froze in the deep cold, and some starved. In later years he could speak lightly of almost anything that had happened to him, but of that season he would never say a word more than he must.</p>
+        <p>It was in that same year that he took pity on an enemy scout kneeling for his life and let him go. The man turned straight around and led a night raid on the camp, and the snow ran red with blood. From then on, Mo Le never again left an enemy any room at all.</p>
+        <div class="cairn-row">
+          <img src="https://matchadev01.github.io/assets/jinwu/cairn.webp" alt="Kill stones piled in the snow, a blade thrust into the cairn" width="1024" height="1536" loading="lazy">
+          <div class="quote"><p>By old Northland custom, stones are piled before every grave, one for each enemy the dead one slew in life, and the length of the row is the measure of that life. When the tribe speaks of Mo Le among themselves, they always say that when his hundred years are done, the stones before his grave will likely stretch longer than anyone’s.</p></div>
+        </div>
+        <p>In the years Chino spent as a hostage in Chang’an, Mo Le stood outside his tent until dawn more times than he could count. In secret he laid several escape roads for his brother, and even exchanged letters, in the deepest confidence, with the Crown Prince of Chang’an. Only three years ago, when Chino finally won his freedom and the Northlands made peace with Great Wu, was he formally named Khan.</p>
+        <p>His brother still lives in Chang’an to study, and the word is that he has found someone he loves; the string drawn tight in Mo Le’s chest for so many years has eased at last, if only a little. Chino writes rarely, yet Mo Le reads every letter over and over. And so, the first time he saw the copper collar at your throat, what rose in his mind was an old scene from a Chang’an autumn hunt: fourteen-year-old Chino, and a golden collar flung at him before the whole court.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mt mb felt" aria-labelledby="people">
+  <div class="wide">
+    <div class="band-h"><h2 id="people">People of the Royal Tent</h2><p>Old faces and new ones you will meet in the Northlands.</p></div>
+    <div class="side">
+      <div class="side-name">Wolf Tribe</div>
+      <div class="people">
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-batu.webp" alt="Batu, the black-haired captain of the Wolf Guard" width="520" height="520" loading="lazy">
+          <h3>Batu</h3><div class="role">Captain of the Wolf Guard</div>
+          <p>Mo Le’s sworn brother since boyhood; the two of them squabble and wrestle far more often than they sit down for a heart-to-heart. He hates the jackals to the marrow, and at first he guards against you more closely than anyone. He would die for his Khan, yet he will still argue with him to his face; and at feasts, when Mo Le has had more than he can hold, most of the strong drink in his cup quietly ends up in Batu’s bowl.</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-aya.webp" alt="Granny Aya, an old woman in a white headscarf" width="520" height="520" loading="lazy">
+          <h3>Granny Aya</h3><div class="role">The elder who looks after you</div>
+          <p>Her husband and her only son both died under jackal blades. Her tongue is sharp and spares no one, yet her hands miss nothing: when it is cold she presses a hand warmer on you, when you are hungry she brings hot milk tea, and she grumbles all the while. She was Börima’s dearest friend, watched Mo Le grow up, and is the only soul on the steppe he obeys without a word.</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-chinua.webp" alt="Chino, a white-haired, blue-eyed youth" width="520" height="520" loading="lazy">
+          <h3>Chino</h3><div class="role">Mo Le’s brother</div>
+          <p>Free at last, he studies in Chang’an alongside Helian Yao and seldom returns to the Northlands. He will not appear in the winter camp; he lives only in his letters, and in the small pack of dried persimmons Mo Le keeps hidden away.</p>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="side-name">Jackal Tribe</div>
+      <div class="people two">
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-kule.webp" alt="Kule, a red-haired man in a fur hat" width="520" height="520" loading="lazy">
+          <h3>Kule</h3><div class="role">Your uncle · Chief of the jackals</div>
+          <p>He took the chieftaincy after his brother fell in battle, and this winter he sealed a pact with the wolves and sent you into their tent. He greets everyone with a smile, and not a drop ever leaks from his words. On the day you were sent away, it was he who, before the whole tribe, locked the copper collar around your neck with his own hands.</p>
+        </div>
+        <div class="person">
+          <img src="https://matchadev01.github.io/assets/jinwu/npc-yana.webp" alt="Yana, a red-haired woman" width="520" height="520" loading="lazy">
+          <h3>Yana</h3><div class="role">Your stepmother · Your uncle’s Khatun</div>
+          <p>After your father died, she married your uncle according to the steppe custom of levirate. It was she who dressed you in your bridal robe with her own hands, and when the last knotted button was fastened, she said only one thing to you:<span style="color:var(--gold2)">“Don’t come back.”</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wide" aria-labelledby="customs">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="customs">Northland Customs</h2><small>Life in the Tent</small></div>
+    <div class="customs">
+      <div class="custom"><h3>Home</h3><p>Round felt tents, their doors facing east to greet the sun. Summer follows the water and grass up the mountains; winter retreats into the river valleys.</p></div>
+      <div class="custom"><h3>Food</h3><p>Hand-torn mutton, milk skin, and roasted millet with brick tea. When a guest steps into the tent, the first thing offered is a bowl of hot milk tea.</p></div>
+      <div class="custom"><h3>Fire</h3><p>The hearth is the holiest place in the tent. Never step over it, never pour water on it, and never stir it with a blade.</p></div>
+      <div class="custom"><h3>Song</h3><p>On the steppe, anything can become a song. Couples trade songs at weddings, hymns are sung to the ancestors, and even quarrels can be sung.</p></div>
+      <div class="custom"><h3>Pledge</h3><p>A tally notched in wood, bound with one gold-tipped arrow and sealed in wax, stands as a pledge.</p></div>
+      <div class="custom"><h3>Knucklebones</h3><p>Little toys ground from sheep anklebones. Everyone from children with tufted hair to white-haired elders loves them, and at New Year the games run wildest.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="interlude">
+  <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
+  <p>Before the royal tent towers a wolf-head standard,<br>its gilded wolf facing the bitter north wind.</p>
+</div>
+
+<section class="band mt mb night" aria-labelledby="vows">
+  <div class="wide">
+    <div class="band-h"><h2 id="vows">Love on the Steppe</h2></div>
+    <p class="lead">The sons and daughters of the north never speak of love aloud; all that fills their hearts is entrusted to keepsakes and sung into songs. A marriage alliance grants nothing but an empty title, and so even wedded couples still sing outside each other’s tents at night and untie each other’s hair cords with their own hands. The steppe elders say that this is how a marriage is made real.</p>
+    <div class="vows">
+      <div class="vow"><h3>The Hair Cord</h3><p>Only the closest kin may touch a wolf’s long braid. To untie the leather cord that binds one’s hair and tie it around someone’s wrist is to promise them a lifetime.<span class="his">The cord in Mo Le’s hair was his late mother’s.</span></p></div>
+      <div class="vow"><h3>The Bracer</h3><p>Sew a bracer for your beloved with your own hands; crooked stitches do not matter. What counts is whether they will wear it every day, and keep it on no matter who laughs.</p></div>
+      <div class="vow"><h3>The Wolf Fang</h3><p>The first time a steppe youth hunts a wild wolf alone, its fangs are strung into a necklace to be worn for life. To take it off and place it in someone’s hand is to entrust them with one’s whole life.<span class="his">The one at Mo Le’s throat is from the wolf he hunted at fifteen.</span></p></div>
+      <div class="vow"><h3>The Night Song</h3><p>On a deep winter night, stand outside your beloved’s tent and sing low. As long as the flap stays closed, the song does not stop; if it does not open tonight, come back tomorrow night.<span class="his">When Granny Aya was young, someone sang outside her tent for one entire winter.</span></p></div>
+      <div class="vow"><h3>The Named Arrow</h3><p>At the New Year games, carve your beloved’s name on the shaft of an arrow and loose it. The farther it flies, the deeper the love. Afterwards you must find the arrow yourself and present it to them with both hands.</p></div>
+      <div class="vow"><h3>The Fire Leap</h3><p>On the eve of the spring migration, the whole tribe, young and old, leaps one by one over the roaring bonfire and shouts a wish aloud. If two leap together with fingers interlaced, they will not be parted all that year.<span class="his">Mo Le is always the last to leap the fire.</span></p></div>
+      <div class="vow"><h3>The Stars</h3><p>The people of the steppe believe that the dead become stars in the sky. Lovers choose a star together and promise that whoever goes first will wait beneath it for the other.<span class="his">His parents each have one in the night sky.</span></p></div>
+      <div class="vow"><h3>Joining Fires</h3><p>On the wedding day, each family takes a flame from its own hearth, and the two become the first fire of the new tent. Once the flames have mingled, no one can tell which came from whose home.<span class="his">You had no family fire to bring, so Granny Aya fetched this flame for you.</span></p></div>
+      <div class="vow"><h3>Snow Prints</h3><p>Across the endless snowfield, to walk step by step in another’s footprints is to choose the same road. A lone wolf takes only one mate in his life, and for the one he has chosen, he slows his pace and waits for you to catch up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sealed wide" aria-labelledby="truth">
+  <details class="letter">
+    <summary>
+      <img class="tally" src="https://matchadev01.github.io/assets/jinwu/tally.webp" alt="A notched wood tally bound with leather cord, a gold-tipped arrow tied to it, sealed in red wax stamped with a wolf" width="560" height="818" loading="lazy">
+      <h2 id="truth">Sealed</h2>
+      <p class="hint">A notched tally for a pledge, a gold-tipped arrow beside it; once the wax seal falls, there is no turning back. This letter holds the deadly knot that Mo Le has never breathed a word of to you.</p>
+      <span class="open-btn"><span class="when-closed">Break the seal</span><span class="when-open">Close</span></span>
+    </summary>
+    <div class="truth">
+      <div class="truth-grid">
+        <div class="col">
+          <h3>Your Father’s Death</h3>
+          <p>Three years ago, jackal met wolf in battle, and your father led the vanguard in the charge. But in the thick of the fight Kule pulled his own men out without a word, left his brother cut off and alone, and then shot him from behind. The fatal arrow pierced his heart, and the feathers at its tail were jackal fletching.</p>
+          <p>Mo Le stood at the front that day and saw the whole treachery plainly. When the fighting was over, it was he who gathered your father’s body with his own hands. The jackals insist to the world that their chief died by a wolf’s arrow, and on the eve of sending you off to be married, Kule told you the same lie without a flicker on his face.</p>
+          <h3>Why He Keeps Silent</h3>
+          <p>He has no proof, and even if he told you, you might not believe him. Worse still, the moment you learn the truth, you become a target Kule must be rid of at once. So he would rather bear the blame himself and let you hate him to the bone. Back when you believed he was your father’s killer, you bit him, struck him, and cursed him in every way you knew; he swallowed it all and never once spoke a word in his own defense.</p>
+        </div>
+        <div class="col">
+          <h3>The Uncle’s Game</h3>
+          <p>Yana was already Kule’s secret lover while the former chief still lived, and both of them bear the guilt of your father’s death. As for this marriage pact, from the very first it was a scheme to kill with a borrowed blade. Kule means to tear up the pact at the end of the third month, when the tribes break camp for spring, and send his riders over the border. By iron steppe law, when a pact is broken, the hostage dies; and once you die at wolf hands, Kule will be rid of the old bloodline and can rally every tribe against the wolves for murdering the jackal heir.</p>
+          <p>Mo Le saw through the trap long ago, and knows full well that you are only a discarded piece someone tossed onto the board. He has quietly sent more Wolf Guards to the border and watches the jackal envoy who came with you like a hawk, yet he has never once laid a hand on you. How much of that is calculation and how much is something he cannot name, even he cannot say.</p>
+        </div>
+      </div>
+      <p class="last">The moment the jackals cross the border, someone in the wolf tents will demand that you be put to death by law. When that day comes, whether he shields you or lets you go will depend on how far the two of you have come.</p>
+      <p class="coda">The ice of the north has not yet broken, and the bowstring is drawn to its full. When the blade reaches the throat, will he guard the wolves’ realm, or this life of yours that was meant to be thrown away? Only Heaven watches, waiting to see him draw.</p>
+    </div>
+  </details>
+</section>
+
+<section class="notes" aria-labelledby="notes">
+  <div class="hang">
+    <svg class="cord" viewBox="0 0 360 90" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".5" stop-color="#e1bb63"/><stop offset="1" stop-color="#7a5418"/></linearGradient></defs><polyline points="6,90 180,16 354,90" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linejoin="round"/><circle cx="180" cy="11" r="8" fill="none" stroke="#c9a24a" stroke-width="3"/></svg>
+    <div class="rod" aria-hidden="true"></div>
+    <div class="reel"><div>
+      <div class="mount">
+        <span class="ribbon l" aria-hidden="true"></span><span class="ribbon r" aria-hidden="true"></span>
+        <div class="core"><div class="core-in">
+          <div class="core-title"><h2 id="notes">Notes</h2><span class="stamp">Mo Le</span><small>A few things about Mo Le</small></div>
+          <div class="jots">
+    <div class="jot"><h3>Age and Birthday</h3><p>He is twenty-five, born on the twenty-fifth day of the third month, a date he himself can never keep in mind. Every year on that morning Granny Aya brings him a steaming bowl of red-date milk porridge, the tribe’s children line up with little things they made themselves, and Batu, every single year, teases him with a jug of strong liquor he cannot possibly drink.</p></div>
+    <div class="jot"><h3>Food He Loves</h3><p>He is fond of hand-torn mutton with coarse salt, milk skin soaked with roasted millet, and sheep-tail fat roasted until it crackles. Dearest of all are the dried persimmons Chino sends from Chang’an, a single small pack a year, which he hides away and eats slowly; and if the children happen to find them, he can only laugh and share them all.</p></div>
+    <div class="jot"><h3>Dislikes and Weaknesses</h3><p>He has almost no head for drink, and three bowls of kumis turn his cheeks red. He loathes the smell of fish and cannot bear bitterness, so every dose of medicine goes down in one gulp with a deep frown. Nor does he much care for the cloying cakes and heavy incense the Golden Crow’s envoys bring. And the spot behind his ears is terribly ticklish.</p></div>
+    <div class="jot"><h3>Daily Life</h3><p>He rises before dawn to walk the camp, checking the horses and the sheep pens and whether any tent has sagged under the snow. By day he assigns pasture, settles water feuds between families, listens with patience to the elders’ long complaints, and sends out patrols to the border; by night he sits in the royal tent cleaning his sabre and reading the notched tallies sent by other tribes, often working deep into the night. When he is truly worn out he sometimes nods off in council, until Batu, beside him, quietly jabs him awake with an elbow.</p></div>
+    <div class="jot"><h3>Pastimes</h3><p>He likes to whittle with a small knife, carving little horses, sheep, and wolves for the tribe’s children. He has a fine voice and knows many Northland herding songs and old tunes, yet he seldom sings; late at night, when all is still, he may pluck a few notes on his kopuz. He loves horse racing, and wins seven of every ten wrestling bouts against Batu; on clear days he takes his hawk out to fly. Only when reading burnt sheep bones does he now and then cheat a little in secret.</p></div>
+    <div class="jot"><h3>Joy, Anger, Sorrow</h3><p>When he is glad, the wolf tail behind him gives him away, sweeping gently side to side. In anger he grows quieter instead, his ears pressed flat and his voice sinking lower and slower, and the whole tribe knows to keep its distance then. When his heart is heavy, he walks alone to the horse herd and strokes a horse’s neck in silence.</p></div>
+    <div class="jot"><h3>His Hand</h3><p>His handwriting is crooked and clumsy. The letters he writes to his brother Chino are often written, torn up, and written all over again.</p></div>
+    <div class="jot"><h3>With the Children</h3><p>He knows by heart the proper name and the baby name of every child in the tribe, and the children love nothing better than to climb all over him. When he throws snowballs with them, the corners of his eyes curve as he laughs, and the tip of a sharp canine shows at his lips.</p></div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="rod bottom" aria-hidden="true"></div>
+  </div>
+</section>
+
+<footer class="foot wide">
+  <a class="link-card" href="https://cherrienoir.neocities.org/dawu/" target="_blank" rel="noopener"><b>Roll of Great Wu</b><span>The world and characters of Great Wu, made by Cherrie</span></a>
+  <div class="colophon">Golden Crow　The Northlands</div>
+</footer>
+</main>
+<script>(function(){var el=document.querySelector(".hang");if(!el)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add("in");io.disconnect()}})},{threshold:.15});io.observe(el)})();</script>
+
+<a id="matchaHome" href="/" aria-label="Back to Matcha House" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script>
+</body>
+</html>
