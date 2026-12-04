@@ -82,6 +82,9 @@ a{color:inherit}
 /* 那一個冬天 */
 .winter{display:grid;grid-template-columns:1fr;gap:0}
 .farewell{margin:0 0 2em}
+.trailer{padding-top:clamp(56px,7vw,110px);margin:0 auto}
+.trailer video{display:block;width:100%;height:auto;max-width:960px;margin:0 auto;aspect-ratio:1280/866;background:#16244f;border-radius:18px;box-shadow:0 26px 50px -26px rgba(20,30,60,.6)}
+.trailer figcaption{margin-top:.9em;text-align:center;font-size:.9em;letter-spacing:.22em;color:var(--mut)}
 .farewell img{width:100%;border-radius:18px;box-shadow:0 26px 50px -26px rgba(20,30,60,.6)}
 .farewell figcaption{margin-top:.9em;text-align:center;font-size:.9em;letter-spacing:.22em;color:var(--mut)}
 .cairn-row{display:grid;grid-template-columns:1fr;align-items:center;gap:6px 28px;margin:1.6em 0}
@@ -284,6 +287,13 @@ a{color:inherit}
 </header>
 
 <main>
+
+<figure class="trailer wide">
+  <video controls playsinline preload="metadata" poster="https://matchadev01.github.io/assets/jinwu/mol-trailer.webp" width="1280" height="866" aria-label="Mo Le trailer">
+    <source src="https://matchadev01.github.io/assets/jinwu/mol-trailer.mp4" type="video/mp4">
+  </video>
+  <figcaption>You shouldn't have crossed that line.</figcaption>
+</figure>
 
 <section class="chapter wide" aria-labelledby="c1">
   <div class="ch-grid">
