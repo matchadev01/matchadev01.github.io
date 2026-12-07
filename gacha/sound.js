@@ -41,6 +41,8 @@
   }
 
   function unlock(){
+    // iPhone 靜音鍵開著時也能出聲
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
     if (!ctx && !build()) return;
     if (ctx.state === 'suspended') ctx.resume();
     if (!unlocked){ unlocked = true; startMusic(); }
@@ -166,24 +168,51 @@
     musicDuck.gain.linearRampToValueAtTime(to, t + sec);
   }
 
-  /* ---------- 抽中音效：星數越高越華麗 ---------- */
-  const RUNS = {
-    1: [72,76,79],
-    2: [72,76,79,84],
-    3: [72,76,79,84,88],
-    4: [67,72,76,79,84,88,91],
-    5: [60,64,67,72,76,79,84,88,91,96],
+  /* ---------- 抽中音樂：星數越高越長越華麗 ---------- */
+  const J = 0.125; // 每步秒數
+  const P_SHORT = { notes: [[0,72,1],[1,76,1],[2,79,4]], chords: [[2,[60,64,67],4,48]], cym: [] };
+  const P1 = { notes: [[0,67,1],[1,67,1],[2,67,1],[3,72,3]], chords: [[3,[60,64,67],3,48]], cym: [] };
+  const P2 = { notes: [[6,76,1],[7,79,1],[8,84,6]], chords: [[8,[64,67,72],6,48]], cym: [8] };
+  const P3 = { notes: [[14,69,1],[15,69,1],[16,69,1],[17,74,2],[19,78,1],[20,81,1],[21,86,9]],
+               chords: [[17,[62,66,69],2,50],[21,[66,69,74],9,50]], cym: [21] };
+  const SONG = {
+    1: [P_SHORT],
+    2: [P1],
+    3: [P1, P2],
+    4: [P1, P2],
+    5: [P1, P2, P3],
   };
-  function fanfare(n){
-    if (!ctx || !sfxOn) return;
-    const t0 = ctx.currentTime + 0.05, gap = n >= 4 ? 0.06 : 0.08;
-    RUNS[n].forEach((m, i) => bell(sfxBus, t0 + i * gap, m, 0.1, 0.7));
-    const end = t0 + RUNS[n].length * gap;
-    if (n >= 3){
-      const top = n === 5 ? [72,76,79,84] : [67,72,76];
-      top.forEach(m => tone(sfxBus, end, m + 12, n === 5 ? 1.4 : 0.8, { type: 'triangle', gain: 0.07, attack: 0.02, release: 0.5 }));
+  function lead(t, m, dur, g){
+    tone(sfxBus, t, m, dur, { type: 'square', gain: g * 0.55, cutoff: 3200, release: 0.12 });
+    tone(sfxBus, t, m, dur, { type: 'triangle', gain: g, release: 0.12, detune: 5 });
+    tone(sfxBus, t, m + 12, dur, { type: 'sine', gain: g * 0.35, release: 0.1 });
+  }
+  function cymbal(t, len = 1.2, gain = 0.09){ tick(sfxBus, t, gain, 5000, len); tick(sfxBus, t, gain * 0.6, 9000, len * 0.7); }
+  function jingle(n){
+    if (!ctx || !sfxOn) return 0;
+    let t0 = ctx.currentTime + 0.04;
+    // 4★5★ 先來一段小鼓滾奏
+    if (n >= 4){
+      const k = n === 5 ? 14 : 10;
+      for (let i = 0; i < k; i++) tick(sfxBus, t0 + i * 0.045, 0.03 + 0.07 * i / k, 1800, 0.05);
+      t0 += k * 0.045 + 0.02;
     }
-    if (n === 5) for (let i = 0; i < 10; i++) bell(sfxBus, end + 0.1 + i * 0.07, 96 + (i % 3) * 4, 0.04, 0.4);
+    const vol = 0.11 + n * 0.012;
+    let last = 0;
+    SONG[n].forEach(ph => {
+      ph.notes.forEach(([st, m, len]) => { lead(t0 + st * J, m, len * J * 0.95, vol); last = Math.max(last, st + len); });
+      ph.chords.forEach(([st, ch, len, bass]) => {
+        ch.forEach(m => tone(sfxBus, t0 + st * J, m, len * J, { type: 'triangle', gain: 0.06, attack: 0.01, release: 0.25 }));
+        tone(sfxBus, t0 + st * J, bass, len * J, { type: 'triangle', gain: 0.26, release: 0.2 });
+        thump(sfxBus, t0 + st * J, 0.3);
+      });
+      if (n >= 3) ph.cym.forEach(st => cymbal(t0 + st * J, n === 5 ? 1.6 : 1.1));
+    });
+    const end = t0 + last * J;
+    // 收尾閃閃聲
+    const spark = n === 5 ? 12 : n === 4 ? 6 : n === 3 ? 4 : 0;
+    for (let i = 0; i < spark; i++) bell(sfxBus, end - 0.4 + i * 0.06, (n === 5 ? 98 : 96) + [0, 4, 7][i % 3], 0.045, 0.45);
+    return end - ctx.currentTime + 0.3;
   }
 
   window.GSND = {
@@ -211,9 +240,11 @@
       if (n >= 4) play('twang', { gain: 0.5, rate: n === 5 ? 1.2 : 1 });
     },
     reveal(n){
-      play('pop-' + n, { gain: 1 });
-      fanfare(n);
-      setTimeout(() => duck(0.26, 1.2), n === 5 ? 1800 : 1000);
+      unlock();
+      play('pop-' + n, { gain: 0.8 });
+      duck(0.05, 0.15);
+      const len = jingle(n) || 1;
+      setTimeout(() => duck(0.26, 0.8), len * 1000);
     },
     back(){ play('reset', { gain: 0.8 }); },
     get musicOn(){ return musicOn; },
