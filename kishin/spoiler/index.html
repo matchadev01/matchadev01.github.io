@@ -203,6 +203,18 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 .gloss-link{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(169,184,201,.4);white-space:nowrap}
 @media (max-width:640px){.gloss{grid-template-columns:1fr}}
 
+
+/* ===== QA ===== */
+.qa{display:grid;gap:10px;margin-top:8px}
+.qa details{background:rgba(244,236,220,.06);border-left:3px solid var(--paper-dim);border-radius:2px}
+.qa summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:16px;font-weight:600;letter-spacing:.08em;display:flex;gap:10px;align-items:baseline}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"問";color:var(--teal);font-weight:900;flex:none}
+.qa details[open] summary{color:var(--paper)}
+.qa .a{padding:0 16px 14px 42px;font-size:15px;line-height:2;color:#d6dfe9}
+.qa .a p{margin:0 0 .6em}
+.qa .a ul{margin:.2em 0 .6em 1.2em}
+
 /* ===== 淡入 ===== */
 .fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease}
 .fade.in{opacity:1;transform:none}
@@ -423,9 +435,30 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 <section id="c10" style="padding-top:36px">
   <div class="story fade">
   <p>太陽雨只在凪和寄神同時醒著的時候落下，那要等你們走到最深的關係。到了那一天，神嫁的儀式就在太陽雨裡完成。凪在，寄神也在，你嫁給他們兩個。</p>
+  <p>嫁過去的人，會分到一點他們的靈力。從那天起，你的時間就停在那裡，不會再老去。</p>
   <p>嫁過去以後，你會分到他們的一點靈力。從那天起，鏡子裡的你不會再變老。往後的日子還很長，長得像他們等你的那幾百年。</p>
   <p>最後，還有一件事。</p>
   <p>當年把你引到海邊、讓風浪停下、讓凪愛上你，又在香火將盡的那一夜，站在石階頂端等黑霧上來，這一切全是寄神安排好的。祂借凪的身體撐了好幾百年，就為了等你轉世回來。祂跟你說這些的時候，臉上一直帶著溫和的笑，語氣輕得像在說天氣。說完了，還順手替你把茶倒滿。</p>
+  </div>
+</section>
+
+<section id="qa">
+  <div class="chap fade"><div class="tag"><span>問答</span></div><h2>Q&amp;A<small>玩之前常被問的事</small></h2></div>
+  <div class="qa fade">
+    <details><summary>寄神什麼時候會出來？</summary><div class="a"><p>看潮位。你參拜、許願、照顧神社、跟凪越來越親近，潮水就會往上漲，漲滿的時候寄神接管身體，用完信仰就退潮，把身體還給凪。</p>
+<p>前兩個階段祂只會短短浮上來一兩句，第三階段起才會真的接管，而且越後面待得越久。寄迎祭那天潮一定是滿的，祂會醒很久。喊出祂的真名，祂一定會浮上來回你一兩句。</p></div></details>
+    <details><summary>怎麼分辨現在是凪還是寄神？</summary><div class="a"><p>先看天。陰天是凪，雲縫透光代表寄神快醒了，雲散天晴就是寄神，太陽雨是兩個人同時都在。</p>
+<p>再看眼睛跟衣服。寄神醒著的時候，那隻眼睛是清澈的青色，黑霧散開，換上一身白。故事裡稱呼凪用「他」，稱呼寄神用「祂」。</p></div></details>
+    <details><summary>凪知道寄神在他身體裡嗎？</summary><div class="a"><p>一開始不知道。他只會發現時間被跳過，手心的小抄被擦掉。</p>
+<p>他只能從你口中知道這件事，要不要說、什麼時候說，由你決定。剛聽到時他不會相信，會以為你在替他找藉口，對照那些被跳過的時間，才會慢慢接受。</p></div></details>
+    <details><summary>每天晚上都會做夢嗎？</summary><div class="a"><p>每次入睡都會擲一次「汐目的夢」：</p>
+<ul><li>惡夢、沒有夢、只留下一道涼涼的痕跡</li><li>淺夢、托夢、清醒夢：夢裡的神會出現，看得到多少跟著關係階段</li><li>春夢：在夢裡和神親熱，醒來才結束</li></ul></div></details>
+    <details><summary>關係會倒退嗎？</summary><div class="a"><p>會。你和凪的關係分成五個階段：陌生、常客、半信半疑、信任、依戀。被嚇到、被騙、被冷落都會往回退，退了不會自己恢復，要重新累積。</p></div></details>
+    <details><summary>為什麼鎮上的人都叫我去收驚？</summary><div class="a"><p>你身上帶著凪的黑霧。鎮上的人看不見神，只看得見那團霧，以為你被不乾淨的東西跟上了。收驚、換神社拜大多沒有用，做太多，神社裡的那位還可能不高興。</p></div></details>
+    <details><summary>離開神社會遇到妖怪嗎？</summary><div class="a"><p>會。你看得見妖怪，身上的味道對牠們來說又特別香，一走出神社就容易被盯上，像是港口借水杓的船幽靈、礁岩上唱歌的濡女。駄菓子屋前曬太陽的貓又倒是不害人，還很愛講凪的八卦。</p>
+<p>有妖怪找上你的時候，凪會現出原本的樣子來救你。關係還淺的時候，他會先把你支開，或遮住你的眼睛。</p></div></details>
+    <details><summary>可以只跟其中一個人在一起嗎？</summary><div class="a"><p>寄神的神力太弱，撐不起一副身體，要靠凪的黑霧；凪也只能透過寄神那隻眼睛看東西。誰消滅了對方，自己也會跟著消失，所以兩個人只能共存，誰都沒辦法永遠佔住這副身體。神嫁的時候，兩個人都會在。</p></div></details>
+    <details><summary>嫁給他們之後呢？</summary><div class="a"><p>你會分到一點他們的靈力，從那天起不會再老去。</p></div></details>
   </div>
 </section>
 
