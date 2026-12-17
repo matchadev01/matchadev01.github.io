@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汐目緣起｜劇透頁</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1830;
+  --ink2:#0f2240;
+  --paper:#f4ecdc;
+  --paper-dim:#d9cdb4;
+  --teal:#8fe3e6;
+  --red:#c2412d;
+  --text:#e9eef4;
+  --muted:#a9b8c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Noto Serif TC','Noto Serif CJK TC',serif;
+  line-height:2;
+  letter-spacing:.06em;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:url(seigaiha.webp) repeat;background-size:168px auto;
+  opacity:.07;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+
+/* ===== 入口 ===== */
+#gate{
+  position:fixed;inset:0;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(ellipse at 50% 40%,#16305a 0%,#081224 70%);
+  text-align:center;padding:24px;
+  transition:opacity 1.2s ease, visibility 1.2s;
+}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .warn{font-size:13px;color:var(--muted);letter-spacing:.3em}
+#gate h1{font-size:clamp(26px,6vw,40px);font-weight:900;letter-spacing:.3em}
+#gate .hint{font-size:14px;color:var(--muted)}
+.boxwrap{position:relative;width:min(150px,36vw);cursor:pointer;isolation:isolate}
+.boxwrap .stick{
+  position:absolute;left:50%;top:0;width:26%;
+  transform:translate(-50%,10%);opacity:0;z-index:-1;
+  transition:transform 1s cubic-bezier(.2,.8,.2,1), opacity .4s;
+}
+.boxwrap.drawn .stick{transform:translate(-50%,-62%);opacity:1}
+.boxwrap.shake .box{animation:shake .5s ease 2}
+@keyframes shake{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-7deg)}
+  75%{transform:rotate(7deg)}
+}
+.btn{
+  font-family:inherit;font-size:15px;letter-spacing:.25em;
+  color:var(--ink);background:var(--paper);
+  border:none;padding:10px 26px;border-radius:2px;cursor:pointer;
+  box-shadow:0 0 0 1px var(--paper),0 0 0 4px var(--ink),0 0 0 5px var(--paper-dim);
+}
+.btn:hover{background:#fff}
+
+/* ===== 音樂 ===== */
+#music{
+  position:fixed;right:16px;bottom:16px;z-index:40;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(233,238,244,.5);
+  background:rgba(8,18,36,.75);color:var(--text);
+  font-size:18px;cursor:pointer;backdrop-filter:blur(4px);
+}
+#music.off{opacity:.55}
+#music.off::after{
+  content:"";position:absolute;left:10px;right:10px;top:50%;height:1px;
+  background:var(--text);transform:rotate(-45deg);
+}
+
+/* ===== 版面 ===== */
+.hero{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;background:url(../tsunami.webp) center/cover;filter:brightness(.35) saturate(.8)}
+.hero-in{position:relative;display:flex;gap:28px;align-items:center;padding:24px}
+.vtitle{writing-mode:vertical-rl;font-size:clamp(40px,10vw,72px);font-weight:900;letter-spacing:.3em;line-height:1.2;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.vsub{writing-mode:vertical-rl;font-size:15px;letter-spacing:.35em;color:var(--muted);line-height:2.2}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.4em;color:var(--muted);animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-50%,8px)}}
+
+main{max-width:760px;margin:0 auto;padding:0 20px 80px}
+section{padding:44px 0 16px}
+.chap{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.chap .tag{
+  position:relative;width:46px;height:300px;flex:none;
+  background:url(stick.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));
+}
+.chap .tag span{
+  position:absolute;left:50%;top:22%;transform:translateX(-50%);
+  writing-mode:vertical-rl;color:#1f3656;font-weight:900;font-size:17px;letter-spacing:.3em;
+}
+.chap h2{font-size:clamp(24px,5vw,32px);font-weight:900;letter-spacing:.2em;line-height:1.4}
+.chap h2 small{display:block;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:.3em;margin-top:6px}
+p{margin:0 0 1.1em;font-size:16px}
+p.lead{font-size:18px}
+.dim{color:var(--muted)}
+.hl{color:var(--teal);font-weight:600}
+.red{color:#f0a08f;font-weight:600}
+figure{margin:28px 0}
+figure img{width:100%;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+figure.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+figure.bleed img{border-radius:0;max-height:80vh;object-fit:cover}
+figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.25em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quote{
+  margin:36px auto;max-width:520px;text-align:center;font-size:19px;line-height:2.1;
+  padding:22px 18px;border-top:1px solid rgba(233,238,244,.25);border-bottom:1px solid rgba(233,238,244,.25);
+}
+.divider{display:flex;justify-content:center;margin:36px 0 0}
+.divider img{width:min(220px,52%);opacity:.95;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+
+/* ===== 登場人物 ===== */
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.card{display:flex;flex-direction:column;gap:0}
+.card .pic{position:relative;border-radius:3px 3px 0 0;overflow:hidden;aspect-ratio:3/4}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .name{
+  position:absolute;top:12px;right:12px;writing-mode:vertical-rl;
+  background:#fff;color:#111;border:2px solid #111;padding:10px 4px;
+  display:flex;align-items:center;gap:6px;
+}
+.card .name b{font-size:30px;line-height:1}
+.card .name i{font-style:normal;font-size:11px;letter-spacing:.3em}
+.omamori{
+  position:relative;
+  background:url(omamori.webp) center top/100% 100% no-repeat;
+  aspect-ratio:393/962;color:#1d2a3c;
+  font-size:13.5px;line-height:1.85;letter-spacing:.04em;
+}
+.omamori dl{
+  position:absolute;left:13%;right:13%;top:25%;bottom:7%;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  background:rgba(250,246,236,.93);padding:16px 14px;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(160,130,80,.35);
+}
+.omamori dt{font-weight:900;color:#1f3656;font-size:12px;letter-spacing:.3em;margin-top:4px}
+.omamori dd{margin:0}
+.sky{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;text-align:center;font-size:14px}
+.sky div{padding:14px 10px;border:1px solid rgba(233,238,244,.25);border-radius:3px}
+.sky .gray{background:linear-gradient(180deg,#2a3340,#1a2029)}
+.sky .clear{background:linear-gradient(180deg,#2f7fc7,#1b4f86)}
+.sky b{display:block;font-size:20px;letter-spacing:.3em}
+
+/* ===== 真名 ===== */
+.name-draw{display:flex;flex-direction:column;align-items:center;gap:14px;margin:40px 0 20px;text-align:center}
+.name-draw .boxwrap{width:min(170px,42vw);margin-top:230px}
+.name-draw .boxwrap .stick{width:30%}
+.name-draw .reveal{
+  position:absolute;left:50%;top:0;width:30%;transform:translate(-50%,10%);opacity:0;z-index:-1;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .4s;
+}
+.name-draw .reveal img{width:100%}
+.name-draw .reveal span{
+  position:absolute;left:50%;top:16%;transform:translateX(-50%);
+  writing-mode:vertical-rl;color:#1f3656;font-weight:900;font-size:clamp(13px,3.4vw,17px);letter-spacing:.35em;white-space:nowrap;
+}
+.name-draw .boxwrap.drawn .reveal{transform:translate(-50%,-48%);opacity:1}
+.truename{opacity:0;transform:translateY(10px);transition:opacity 1.2s ease .9s, transform 1.2s ease .9s;font-size:clamp(26px,7vw,40px);font-weight:900;letter-spacing:.35em;color:var(--teal);text-shadow:0 0 18px rgba(143,227,230,.45)}
+.truename small{display:block;font-size:12px;font-weight:400;letter-spacing:.3em;color:var(--muted);margin-top:4px}
+.truename.show{opacity:1;transform:none}
+.clues{list-style:none;display:grid;gap:10px;margin:22px 0}
+.clues li{padding:12px 16px;background:rgba(244,236,220,.06);border-left:3px solid var(--paper-dim)}
+
+/* ===== 結尾 ===== */
+.finale{position:relative;margin-top:40px}
+.finale img{width:100%;max-height:92vh;object-fit:cover}
+.finale .over{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(11,24,48,0) 40%,rgba(11,24,48,.85) 100%);
+}
+.finale .over div{writing-mode:vertical-rl;font-size:clamp(28px,7vw,48px);font-weight:900;letter-spacing:.5em;color:#fff;text-shadow:0 2px 20px rgba(0,40,90,.8)}
+footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12px;letter-spacing:.3em}
+
+/* ===== 淡入 ===== */
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease}
+.fade.in{opacity:1;transform:none}
+
+@media (max-width:640px){
+  .pair{grid-template-columns:1fr}
+  .cast{grid-template-columns:1fr}
+  .chap .tag{height:230px;width:36px}
+  .chap .tag span{font-size:14px}
+  .omamori{font-size:14px}
+  p{font-size:15.5px}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="warn">此頁含全部劇透</div>
+  <div class="boxwrap" id="gateBox">
+    <img class="stick" src="stick.webp" alt="">
+    <img class="box" src="box.webp" alt="御神籤">
+  </div>
+  <h1>汐目緣起</h1>
+  <div class="hint">建議和凪、寄神相處過一陣子再來看。</div>
+  <button class="btn" id="enter">搖籤進入</button>
+</div>
+
+<button id="music" class="off" aria-label="背景音樂">♪</button>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="vsub">汐目明神社　緣起<br>寄神與凪，幾百年的來龍去脈</div>
+    <div class="vtitle">汐目緣起</div>
+  </div>
+  <div class="scroll">往下</div>
+</header>
+
+<main>
+
+<section id="c0">
+  <div class="chap fade"><div class="tag"><span>序</span></div><h2>公開的傳說<small>鎮上每個人都聽過的版本</small></h2></div>
+  <p class="fade">很久以前，一條青白色的龍從海上漂來，擱淺在汐目的岸邊。有個人每天提海水照顧祂，龍活了下來，從此守護這片海。</p>
+  <figure class="fade"><img src="../dragon.webp" alt="擱淺的龍" loading="lazy"></figure>
+  <p class="fade">某年海嘯撲向村子，龍擋在前面，少了一隻眼睛。鎮上的人蓋了神社，稱祂汐目明神。</p>
+  <p class="fade dim">故事到這裡就停了。後面那一半，鎮上已經沒有人記得。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c1">
+  <div class="chap fade"><div class="tag"><span>第壹籤</span></div><h2>提海水的人<small>明神第一個信徒</small></h2></div>
+  <figure class="fade"><img src="../water.webp" alt="澆在鱗片上的海水" loading="lazy"></figure>
+  <p class="fade">每天提海水上岸的，是漁村裡的一個姑娘。她是明神第一個信徒，也是最虔誠的一個。</p>
+  <p class="fade">龍看著她一桶一桶把海水澆在自己身上，動了凡心。祂是神，只能守著神該守的距離，什麼都沒有說。</p>
+  <p class="fade lead">那個姑娘，就是這一世的<span class="hl">你</span>。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c2">
+  <div class="chap fade"><div class="tag"><span>第貳籤</span></div><h2>海邊那一夜<small>凪這個名字的由來</small></h2></div>
+  <p class="fade">那時的海上還有另一樣東西，一團黑霧。牠能吞下任何東西，海邊的妖怪怕了牠幾百年，沒有誰敢靠近，也沒有誰跟牠說過話。</p>
+  <figure class="fade bleed"><img src="firstnight.webp" alt="提燈的姑娘與黑霧" loading="lazy"></figure>
+  <p class="fade">一個暴風雨的夜裡，她提著燈籠走到海邊，正好撞見牠。她沒有逃，站在原地跟牠說話，還替牠取了名字。</p>
+  <div class="quote fade">「凪」<br><span class="dim" style="font-size:14px">風平浪靜的意思。</span></div>
+  <p class="fade">那是黑霧第一次被當成可以說話的對象。凪從那一夜開始愛她，一直愛到現在。</p>
+  <p class="fade">這件事凪到現在都不知道：那天晚上把她引到海邊、讓風浪停下來的，是明神。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c3">
+  <div class="chap fade"><div class="tag"><span>第參籤</span></div><h2>神喰い<small>吃掉神明的傢伙</small></h2></div>
+  <p class="fade">香火一年比一年淡，明神知道自己撐不了多久。</p>
+  <figure class="fade bleed"><img src="kamikui.webp" alt="被黑霧纏住的龍頸" loading="lazy"></figure>
+  <p class="fade">祂算好了時間，在快要消失的時候倒在凪面前，讓凪把自己吞下去。凪只拿到祂剩下的那一隻眼睛，從此頂著汐目明神的名號活下來。</p>
+  <p class="fade">海邊的妖怪開始在背後叫他<span class="red">神喰い</span>。</p>
+  <p class="fade lead">明神沒有死。祂沉在凪的身體最深處，一直在等那個姑娘轉世回來。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c4">
+  <div class="chap fade"><div class="tag"><span>第肆籤</span></div><h2>幾百年<small>你來到汐目以前</small></h2></div>
+  <figure class="fade"><img src="../nagi_face.webp" alt="人形的凪" loading="lazy" style="max-height:70vh;object-fit:cover;width:100%"></figure>
+  <p class="fade">凪化成人形，當了汐目明神社唯一的神主，一個人顧著沒有參拜客的神社。</p>
+  <p class="fade">他天生沒有眼睛，靠風聽見遠方的事。你還沒到汐目，風就先把消息帶來了。他認得出你就是她，練了好幾天要說的話，寫在手心當小抄，再裝成第一次見面。</p>
+  <p class="fade">鎮上的老人說明神有兩面。陰天出來的荒魂脾氣差、說話衝；雲縫透光時出來的和魂溫柔慈悲。這幾十年，大家只見過荒魂。</p>
+  <p class="fade lead">荒魂就是凪。和魂，是醒過來的寄神。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c5">
+  <div class="chap fade"><div class="tag"><span>登場</span></div><h2>登場人物<small>同一具身體裡的兩個人</small></h2></div>
+  <div class="cast">
+    <div class="card fade">
+      <div class="pic"><img src="nagi_kami.webp" alt="凪 神形" loading="lazy"><div class="name"><b>凪</b><i>汐目明神社　神主</i></div></div>
+      <div class="omamori"><dl>
+        <dt>身分</dt><dd>黑霧妖怪，吃下寄神的神喰い。</dd>
+        <dt>神形</dt><dd>深藍長髮，龍角斷了一邊，一眼纏著繃帶，露出的眼睛黑眼白、白瞳。</dd>
+        <dt>性格</dt><dd>冷淡、嘴笨，不會哄人。你以外的事他都無所謂。</dd>
+        <dt>不知道的事</dt><dd>寄神還活在他身體裡。</dd>
+      </dl></div>
+    </div>
+    <div class="card fade">
+      <div class="pic"><img src="yorigami.webp" alt="寄神" loading="lazy"><div class="name"><b>寄神</b><i>汐目明神　本尊</i></div></div>
+      <div class="omamori"><dl>
+        <dt>身分</dt><dd>原形是青白色的獨眼龍，鎮民以為祂是明神的和魂。</dd>
+        <dt>接管時</dt><dd>那隻眼睛變成清澈的青色，黑霧散去，換上白衣。</dd>
+        <dt>性格</dt><dd>溫柔慈悲是真的，也是祂最擅長的工具。最可怕的事，也用講天氣的口氣說。</dd>
+        <dt>對凪</dt><dd>像在看一個不懂事的孩子。</dd>
+      </dl></div>
+    </div>
+  </div>
+  <p class="fade" style="margin-top:28px">兩個人共用一具身體，同一時間只有一個醒著。你越常參拜、許願、照顧神社，潮水就漲得越高；潮位漲滿，寄神接管身體，用掉累積的信仰，潮水退去，身體回到凪手上。</p>
+  <p class="fade">凪醒來只會發現時間被跳過，手心的小抄被擦掉。要不要告訴他，由你決定。</p>
+  <div class="sky fade">
+    <div class="gray"><b>陰天</b>凪</div>
+    <div class="clear"><b>雲散天晴</b>寄神</div>
+  </div>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c6">
+  <div class="chap fade"><div class="tag"><span>第伍籤</span></div><h2>汐夢<small>夜裡來找你的神</small></h2></div>
+  <figure class="fade bleed"><img src="dream.webp" alt="水中沉睡與伸下來的手" loading="lazy"></figure>
+  <p class="fade">來到汐目以後，你會開始做夢。下雨的海、冰涼的鱗片、背對你站在鳥居下的白衣神。</p>
+  <p class="fade">那些夢都是寄神送來的。你們越親近，夢說的越多。最後一場夢會帶你回到那一夜的海邊，讓你看清楚是誰先伸出手，風才停的。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c7">
+  <div class="chap fade"><div class="tag"><span>第陸籤</span></div><h2>寄迎祭<small>七月最後一個大潮日</small></h2></div>
+  <figure class="fade bleed"><img src="festival.webp" alt="寄迎祭夜景" loading="lazy"></figure>
+  <p class="fade">白天潮水退到最低，鎮民沿著沙灘走到海上鳥居的柱腳許願。傍晚提著海水桶走上石階，倒進手水舍，紀念當年那個每天提海水的人。</p>
+  <p class="fade">夜裡神轎走進海裡，全鎮熄燈。凪是神主，帶頭念祝詞，手心的小抄寫得滿滿的。</p>
+  <p class="fade lead">這一天潮位一定漲滿，寄神會醒很久。鎮民以為那是和魂降在神主身上。</p>
+</section>
+
+<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
+
+<section id="c8">
+  <div class="chap fade"><div class="tag"><span>第漆籤</span></div><h2>真名<small>鎮上幾乎沒人記得</small></h2></div>
+  <p class="fade">寄神的真名散在三個地方，要你自己去找：</p>
+  <ul class="clues fade">
+    <li>駄菓子屋婆婆小時候聽過的半句祝詞</li>
+    <li>社務所倉庫裡的舊緣起文書</li>
+    <li>第三階段以後，夢裡的神會親口說一次</li>
+  </ul>
+  <p class="fade">找齊之後喊出祂的真名，不管潮水漲到哪裡，寄神都會浮上來回你一兩句。</p>
+  <div class="name-draw fade">
+    <div class="boxwrap" id="nameBox">
+      <div class="reveal"><img src="stick.webp" alt=""><span>和寄汐目玉主</span></div>
+      <img class="box" src="box.webp" alt="御神籤">
+    </div>
+    <button class="btn" id="draw">抽出真名</button>
+    <div class="truename" id="truename">和寄汐目玉主<small>寄神的真名</small></div>
+  </div>
+</section>
+
+<div class="finale fade">
+  <img src="sunshower.webp" alt="海上鳥居的太陽雨" loading="lazy">
+  <div class="over"><div>太陽雨</div></div>
+</div>
+
+<section id="c9" style="padding-top:40px">
+  <div class="chap fade"><div class="tag"><span>結</span></div><h2>神嫁<small>兩個人都在的時候</small></h2></div>
+  <p class="fade">太陽雨只在凪和寄神同時都在的時候落下，那要等你們走到最深的關係。</p>
+  <p class="fade">神嫁的儀式在太陽雨下完成。凪和寄神都在場，你同時嫁給他們兩個。</p>
+  <p class="fade dim">從引你到海邊、讓凪愛上你，到倒在凪面前讓他吞下，全是寄神布了幾百年的局。祂說起這些的時候一直在笑，說完照樣替你倒茶。</p>
+</section>
+
+</main>
+
+<footer>汐目明神社・夏<br>凪＆寄神　Matcha_</footer>
+
+<script>
+const bgm=document.getElementById('bgm');
+const mbtn=document.getElementById('music');
+function setMusic(on){
+  if(on){bgm.play().then(()=>mbtn.classList.remove('off')).catch(()=>mbtn.classList.add('off'));}
+  else{bgm.pause();mbtn.classList.add('off');}
+}
+mbtn.addEventListener('click',()=>setMusic(bgm.paused));
+
+const gate=document.getElementById('gate');
+const gateBox=document.getElementById('gateBox');
+let entered=false;
+function enter(){
+  if(entered)return;entered=true;
+  bgm.volume=.6;setMusic(true);
+  gateBox.classList.add('shake');
+  setTimeout(()=>gateBox.classList.add('drawn'),900);
+  setTimeout(()=>{gate.classList.add('gone');document.body.classList.remove('locked');},2100);
+}
+document.getElementById('enter').addEventListener('click',enter);
+gateBox.addEventListener('click',enter);
+
+const nameBox=document.getElementById('nameBox');
+function draw(){
+  if(nameBox.classList.contains('drawn'))return;
+  nameBox.classList.add('shake');
+  setTimeout(()=>{nameBox.classList.remove('shake');nameBox.classList.add('drawn');document.getElementById('truename').classList.add('show');document.getElementById('draw').style.visibility='hidden';},1000);
+}
+document.getElementById('draw').addEventListener('click',draw);
+nameBox.addEventListener('click',draw);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
