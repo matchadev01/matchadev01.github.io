@@ -117,7 +117,7 @@ p.lead{font-size:18px}
 .red{color:#f0a08f;font-weight:600}
 figure{margin:28px 0}
 figure img{width:100%;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
-figure.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+figure.bleed{width:min(100vw,1100px);margin-left:calc(50% - min(50vw,550px))}
 figure.bleed img{border-radius:0;max-height:80vh;object-fit:cover}
 figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.25em}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -182,6 +182,7 @@ figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;l
 
 /* ===== 結尾 ===== */
 .finale{position:relative;margin-top:40px}
+.finale{max-width:1100px;margin-left:auto;margin-right:auto}
 .finale img{width:100%;max-height:92vh;object-fit:cover}
 .finale .over{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -233,118 +234,114 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 
 <section id="c0">
   <div class="chap fade"><div class="tag"><span>序</span></div><h2>公開的傳說<small>鎮上每個人都聽過的版本</small></h2></div>
-  <p class="fade">很久以前，一條青白色的龍從海上漂來，擱淺在汐目的岸邊。有個人每天提海水照顧祂，龍活了下來，從此守護這片海。</p>
+  <p class="fade">很久很久以前，海上漂來一條青白色的龍，擱淺在汐目的沙灘上。</p>
   <figure class="fade"><img src="../dragon.webp" alt="擱淺的龍" loading="lazy"></figure>
-  <p class="fade">某年海嘯撲向村子，龍擋在前面，少了一隻眼睛。鎮上的人蓋了神社，稱祂汐目明神。</p>
-  <p class="fade dim">故事到這裡就停了。後面那一半，鎮上已經沒有人記得。</p>
+  <p class="fade">龍渾身是傷，鱗片乾得一片片翹起來。村裡有個人看不下去，每天提著木桶到海邊舀水，往祂身上澆。龍就這樣活了下來，留在汐目守著這片海。</p>
+  <p class="fade">後來有一年，海嘯撲向村子，龍擋在最前面。浪退了，祂也少了一隻眼睛。村民在山坡上蓋了神社，叫祂汐目明神。</p>
+  <p class="fade dim">鎮上的老人講到這裡就停了。再後來的事，已經沒有人記得。</p>
 </section>
-
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
 
 <section id="c1">
   <div class="chap fade"><div class="tag"><span>第壹籤</span></div><h2>提海水的人<small>明神第一個信徒</small></h2></div>
   <figure class="fade"><img src="../water.webp" alt="澆在鱗片上的海水" loading="lazy"></figure>
-  <p class="fade">每天提海水上岸的，是漁村裡的一個姑娘。她是明神第一個信徒，也是最虔誠的一個。</p>
-  <p class="fade">龍看著她一桶一桶把海水澆在自己身上，動了凡心。祂是神，只能守著神該守的距離，什麼都沒有說。</p>
-  <p class="fade lead">那個姑娘，就是這一世的<span class="hl">你</span>。</p>
+  <p class="fade">提水的，是漁村裡一個年輕的姑娘。</p>
+  <p class="fade">天還沒亮她就出門，一趟一趟把海水提上岸，澆在龍身上，再用袖子把鱗片上的沙子擦掉。龍就看著她，一看看了好幾年。</p>
+  <p class="fade">她是明神第一個信徒，也是最虔誠的一個。龍喜歡上她了，可是神有神的分寸，祂什麼都沒說，只是每天等她來。</p>
+  <p class="fade lead">那個姑娘，就是上輩子的<span class="hl">你</span>。</p>
 </section>
-
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
 
 <section id="c2">
   <div class="chap fade"><div class="tag"><span>第貳籤</span></div><h2>海邊那一夜<small>凪這個名字的由來</small></h2></div>
-  <p class="fade">那時的海上還有另一樣東西，一團黑霧。牠能吞下任何東西，海邊的妖怪怕了牠幾百年，沒有誰敢靠近，也沒有誰跟牠說過話。</p>
+  <p class="fade">那時候的海上，還有一團黑霧。</p>
+  <p class="fade">黑霧什麼都吞，碰到就沒了。海邊的妖怪躲了牠好幾百年，沒有誰敢靠近，更別說跟牠講話。</p>
   <figure class="fade bleed"><img src="firstnight.webp" alt="提燈的姑娘與黑霧" loading="lazy"></figure>
-  <p class="fade">一個暴風雨的夜裡，她提著燈籠走到海邊，正好撞見牠。她沒有逃，站在原地跟牠說話，還替牠取了名字。</p>
-  <div class="quote fade">「凪」<br><span class="dim" style="font-size:14px">風平浪靜的意思。</span></div>
-  <p class="fade">那是黑霧第一次被當成可以說話的對象。凪從那一夜開始愛她，一直愛到現在。</p>
-  <p class="fade">這件事凪到現在都不知道：那天晚上把她引到海邊、讓風浪停下來的，是明神。</p>
+  <p class="fade">某天夜裡颳起暴風雨，那個姑娘提著燈籠，一個人走到海邊。</p>
+  <p class="fade">她看見黑霧，沒有跑。她站在浪打得到的地方，對著那團黑霧說話，問牠從哪裡來，有沒有名字。黑霧答不出來，牠從來沒有名字。</p>
+  <p class="fade">她想了一下，說：「那就叫你凪吧。」</p>
+  <div class="quote fade">凪<br><span class="dim" style="font-size:14px">海上風停了、浪也平了的那一刻。</span></div>
+  <p class="fade">那天晚上，風真的停了。凪就是從那一刻愛上她的，一愛愛了幾百年。</p>
+  <p class="fade">他一直以為那晚風會停是碰巧。其實把她引到海邊的是明神，讓那場風浪停下來的，也是明神。</p>
 </section>
-
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
 
 <section id="c3">
   <div class="chap fade"><div class="tag"><span>第參籤</span></div><h2>神喰い<small>吃掉神明的傢伙</small></h2></div>
-  <p class="fade">香火一年比一年淡，明神知道自己撐不了多久。</p>
+  <p class="fade">姑娘老了，走了。上山參拜的人越來越少，神社的香火一年比一年淡，明神知道自己撐不久了。</p>
   <figure class="fade bleed"><img src="kamikui.webp" alt="被黑霧纏住的龍頸" loading="lazy"></figure>
-  <p class="fade">祂算好了時間，在快要消失的時候倒在凪面前，讓凪把自己吞下去。凪只拿到祂剩下的那一隻眼睛，從此頂著汐目明神的名號活下來。</p>
-  <p class="fade">海邊的妖怪開始在背後叫他<span class="red">神喰い</span>。</p>
-  <p class="fade lead">明神沒有死。祂沉在凪的身體最深處，一直在等那個姑娘轉世回來。</p>
+  <p class="fade">又是一個暴風雨的夜裡，祂倒在凪的面前，沒有掙扎，也沒有逃。黑霧圍上來，一點一點把祂吞下去，最後只剩下那一隻眼睛，留在凪身上。</p>
+  <p class="fade">汐目明神還在，只是換成了凪。海邊的妖怪開始在背後叫他<span class="red">神喰い</span>，吃掉神明的傢伙。</p>
+  <p class="fade lead">沒有人知道，明神是自己走進黑霧裡的。祂沒有死，祂沉在凪身體最深的地方，閉著眼睛等，等那個姑娘再回來。</p>
 </section>
-
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
 
 <section id="c4">
   <div class="chap fade"><div class="tag"><span>第肆籤</span></div><h2>幾百年<small>你來到汐目以前</small></h2></div>
   <figure class="fade"><img src="../nagi_face.webp" alt="人形的凪" loading="lazy" style="max-height:70vh;object-fit:cover;width:100%"></figure>
-  <p class="fade">凪化成人形，當了汐目明神社唯一的神主，一個人顧著沒有參拜客的神社。</p>
-  <p class="fade">他天生沒有眼睛，靠風聽見遠方的事。你還沒到汐目，風就先把消息帶來了。他認得出你就是她，練了好幾天要說的話，寫在手心當小抄，再裝成第一次見面。</p>
-  <p class="fade">鎮上的老人說明神有兩面。陰天出來的荒魂脾氣差、說話衝；雲縫透光時出來的和魂溫柔慈悲。這幾十年，大家只見過荒魂。</p>
-  <p class="fade lead">荒魂就是凪。和魂，是醒過來的寄神。</p>
+  <p class="fade">凪學會變成人的樣子，在神社當起神主。神社沒什麼人來，他一個人掃石階、換供品，一年過了又一年。</p>
+  <p class="fade">他天生沒有眼睛，靠風知道遠方的事。誰家晚飯煮了什麼、哪隻貓跑上屋頂，風都會跟他說。</p>
+  <p class="fade">今年夏天，風帶來一個消息：有人要來汐目住一個月。他一聽就知道是她。</p>
+  <p class="fade">他把要說的話練了好幾天，一句一句寫在手心，又在授與所挑好一個最適合你的御守。等你提著行李走上石階，他會裝成第一次見面，跟你說：「……歡迎。」</p>
+  <p class="fade">鎮上的老人說，明神有兩張臉。陰天出現的是荒魂，脾氣壞，說話衝；雲縫透光的時候出現的是和魂，又溫柔又慈悲。這幾十年大家只見過荒魂，年輕人都說和魂是老人家編的。</p>
+  <p class="fade lead">荒魂是凪。和魂，是快要醒來的寄神。</p>
 </section>
 
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
-
 <section id="c5">
-  <div class="chap fade"><div class="tag"><span>登場</span></div><h2>登場人物<small>同一具身體裡的兩個人</small></h2></div>
+  <div class="chap fade"><div class="tag"><span>登場</span></div><h2>登場人物<small>同一副身體裡的兩個人</small></h2></div>
   <div class="cast">
     <div class="card fade">
       <div class="pic"><img src="nagi_kami.webp" alt="凪 神形" loading="lazy"><div class="name"><b>凪</b><i>汐目明神社　神主</i></div></div>
       <div class="omamori"><dl>
-        <dt>身分</dt><dd>黑霧妖怪，吃下寄神的神喰い。</dd>
-        <dt>神形</dt><dd>深藍長髮，龍角斷了一邊，一眼纏著繃帶，露出的眼睛黑眼白、白瞳。</dd>
-        <dt>性格</dt><dd>冷淡、嘴笨，不會哄人。你以外的事他都無所謂。</dd>
-        <dt>不知道的事</dt><dd>寄神還活在他身體裡。</dd>
+        <dt>身分</dt><dd>黑霧化成的妖怪，吃掉明神的神喰い。</dd>
+        <dt>真正的樣子</dt><dd>深藍長髮，龍角斷了一根，一隻眼睛纏著繃帶，另一隻黑底白瞳。</dd>
+        <dt>個性</dt><dd>冷冷的，嘴笨，不會說好聽話。除了你，什麼都不放在心上。</dd>
+        <dt>他不知道</dt><dd>寄神還活在他身體裡。</dd>
       </dl></div>
     </div>
     <div class="card fade">
       <div class="pic"><img src="yorigami.webp" alt="寄神" loading="lazy"><div class="name"><b>寄神</b><i>汐目明神　本尊</i></div></div>
       <div class="omamori"><dl>
-        <dt>身分</dt><dd>原形是青白色的獨眼龍，鎮民以為祂是明神的和魂。</dd>
-        <dt>接管時</dt><dd>那隻眼睛變成清澈的青色，黑霧散去，換上白衣。</dd>
-        <dt>性格</dt><dd>溫柔慈悲是真的，也是祂最擅長的工具。最可怕的事，也用講天氣的口氣說。</dd>
-        <dt>對凪</dt><dd>像在看一個不懂事的孩子。</dd>
+        <dt>身分</dt><dd>汐目明神本人，原本是一條青白色的獨眼龍。</dd>
+        <dt>醒來的時候</dt><dd>那隻眼睛變成清澈的青色，黑霧散開，換上一身白。</dd>
+        <dt>個性</dt><dd>溫柔是真的，祂也最懂得用溫柔讓人照祂的意思走。再可怕的事，祂都能笑著說，像在聊天氣。</dd>
+        <dt>看凪</dt><dd>像在看一個不懂事的孩子。</dd>
       </dl></div>
     </div>
   </div>
-  <p class="fade" style="margin-top:28px">兩個人共用一具身體，同一時間只有一個醒著。你越常參拜、許願、照顧神社，潮水就漲得越高；潮位漲滿，寄神接管身體，用掉累積的信仰，潮水退去，身體回到凪手上。</p>
-  <p class="fade">凪醒來只會發現時間被跳過，手心的小抄被擦掉。要不要告訴他，由你決定。</p>
+  <p class="fade" style="margin-top:28px">他們兩個共用一副身體，同一個時候只會有一個醒著。</p>
+  <p class="fade">你每拜一次、許一次願、替神社做一件事，海潮就漲一點。潮水漲滿那天，寄神會醒過來，用掉你攢下的信仰；潮水退了，身體又還給凪。</p>
+  <p class="fade">凪醒來的時候，只會覺得有一段時間不見了，手心的小抄也被擦得乾乾淨淨。要不要告訴他，看你。</p>
+  <p class="fade">分不出現在是誰，就抬頭看天。</p>
   <div class="sky fade">
     <div class="gray"><b>陰天</b>凪</div>
     <div class="clear"><b>雲散天晴</b>寄神</div>
   </div>
 </section>
 
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
-
 <section id="c6">
   <div class="chap fade"><div class="tag"><span>第伍籤</span></div><h2>汐夢<small>夜裡來找你的神</small></h2></div>
   <figure class="fade bleed"><img src="dream.webp" alt="水中沉睡與伸下來的手" loading="lazy"></figure>
-  <p class="fade">來到汐目以後，你會開始做夢。下雨的海、冰涼的鱗片、背對你站在鳥居下的白衣神。</p>
-  <p class="fade">那些夢都是寄神送來的。你們越親近，夢說的越多。最後一場夢會帶你回到那一夜的海邊，讓你看清楚是誰先伸出手，風才停的。</p>
+  <p class="fade">到汐目以後，你開始做夢。</p>
+  <p class="fade">夢裡在下雨，海很近。你提著一桶海水走上石階，手碰到一片冰涼的鱗片。有時候會看到一個穿白衣的神，背對你站在鳥居下，跟你聊兩句天氣，像在打招呼。</p>
+  <p class="fade">那些夢，是寄神送來的。</p>
+  <p class="fade">你們走得越近，夢裡的祂說得越多。到最後，祂會帶你回到那天晚上的海邊，讓你親眼看清楚，風是因為誰停下來的。</p>
 </section>
-
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
 
 <section id="c7">
   <div class="chap fade"><div class="tag"><span>第陸籤</span></div><h2>寄迎祭<small>七月最後一個大潮日</small></h2></div>
   <figure class="fade bleed"><img src="festival.webp" alt="寄迎祭夜景" loading="lazy"></figure>
-  <p class="fade">白天潮水退到最低，鎮民沿著沙灘走到海上鳥居的柱腳許願。傍晚提著海水桶走上石階，倒進手水舍，紀念當年那個每天提海水的人。</p>
-  <p class="fade">夜裡神轎走進海裡，全鎮熄燈。凪是神主，帶頭念祝詞，手心的小抄寫得滿滿的。</p>
-  <p class="fade lead">這一天潮位一定漲滿，寄神會醒很久。鎮民以為那是和魂降在神主身上。</p>
+  <p class="fade">七月最後一個大潮日，汐目會辦寄迎祭。</p>
+  <p class="fade">白天潮水退到最低，海上鳥居的柱腳整個露出來，大家提著燈籠走過沙灘去許願，要趕在漲潮前回到岸上。傍晚，鎮民提著海水爬上石階，倒進手水舍，說是紀念當年那個每天幫龍澆水的人。</p>
+  <p class="fade">到了晚上，神轎從神社抬下山，一路走進海裡。神轎入海的那一刻，全鎮的燈一起熄掉，只剩月光。凪站在最前面念祝詞，手心的小抄寫得密密麻麻。</p>
+  <p class="fade lead">這一天的潮一定是滿的，寄神會醒很久很久。鎮上的人看了，只當是和魂降在神主身上。</p>
 </section>
 
-<div class="divider fade"><img src="shimenawa.webp" alt=""></div>
-
 <section id="c8">
-  <div class="chap fade"><div class="tag"><span>第漆籤</span></div><h2>真名<small>鎮上幾乎沒人記得</small></h2></div>
-  <p class="fade">寄神的真名散在三個地方，要你自己去找：</p>
+  <div class="chap fade"><div class="tag"><span>第漆籤</span></div><h2>真名<small>鎮上幾乎沒有人記得</small></h2></div>
+  <p class="fade">寄神有一個真名，被拆成三塊，藏在汐目的角落：</p>
   <ul class="clues fade">
-    <li>駄菓子屋婆婆小時候聽過的半句祝詞</li>
-    <li>社務所倉庫裡的舊緣起文書</li>
-    <li>第三階段以後，夢裡的神會親口說一次</li>
+    <li>駄菓子屋的婆婆，小時候聽過半句祝詞，到現在還記得。</li>
+    <li>社務所的倉庫裡，壓著一份很舊的緣起文書。</li>
+    <li>等你們熟一點，夢裡的神會親口說一次。</li>
   </ul>
-  <p class="fade">找齊之後喊出祂的真名，不管潮水漲到哪裡，寄神都會浮上來回你一兩句。</p>
+  <p class="fade">找齊了，就喊祂的名字。不管潮水漲到哪裡，祂都會醒過來，回你一兩句。</p>
   <div class="name-draw fade">
     <div class="boxwrap" id="nameBox">
       <div class="reveal"><img src="stick.webp" alt=""><span>和寄汐目玉主</span></div>
@@ -361,10 +358,11 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 </div>
 
 <section id="c9" style="padding-top:40px">
-  <div class="chap fade"><div class="tag"><span>結</span></div><h2>神嫁<small>兩個人都在的時候</small></h2></div>
-  <p class="fade">太陽雨只在凪和寄神同時都在的時候落下，那要等你們走到最深的關係。</p>
-  <p class="fade">神嫁的儀式在太陽雨下完成。凪和寄神都在場，你同時嫁給他們兩個。</p>
-  <p class="fade dim">從引你到海邊、讓凪愛上你，到倒在凪面前讓他吞下，全是寄神布了幾百年的局。祂說起這些的時候一直在笑，說完照樣替你倒茶。</p>
+  <div class="chap fade"><div class="tag"><span>結</span></div><h2>神嫁<small>兩個人都醒著的時候</small></h2></div>
+  <p class="fade">太陽雨很少下。只有凪和寄神同時醒著，天上才會一邊出太陽一邊下雨，那要等你們走到最深的地方。</p>
+  <p class="fade">神嫁就在太陽雨裡完成。凪在，寄神也在，你嫁給他們兩個。</p>
+  <p class="fade">最後還有一件事。</p>
+  <p class="fade dim">把你引到海邊、讓凪愛上你、自己走進黑霧讓他吞下去，這些全是寄神安排好的，一安排就是幾百年。祂跟你說這些的時候，臉上一直帶著笑，說完了，還順手替你把茶倒滿。</p>
 </section>
 
 </main>
