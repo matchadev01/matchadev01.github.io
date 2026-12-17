@@ -193,6 +193,16 @@ figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;l
 .finale .over div{writing-mode:vertical-rl;font-size:clamp(28px,7vw,48px);font-weight:900;letter-spacing:.5em;color:#fff;text-shadow:0 2px 20px rgba(0,40,90,.8)}
 footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12px;letter-spacing:.3em}
 
+
+/* ===== 名詞解釋 ===== */
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.gloss div{padding:14px 16px;background:rgba(244,236,220,.06);border-left:3px solid var(--paper-dim);border-radius:2px}
+.gloss b{display:block;font-size:17px;letter-spacing:.2em;color:var(--paper);margin-bottom:4px}
+.gloss b small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.1em;margin-left:6px}
+.gloss p{font-size:14.5px;line-height:1.9;margin:0}
+.gloss-link{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(169,184,201,.4);white-space:nowrap}
+@media (max-width:640px){.gloss{grid-template-columns:1fr}}
+
 /* ===== 淡入 ===== */
 .fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease}
 .fade.in{opacity:1;transform:none}
@@ -229,6 +239,7 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
     <div class="vsub">汐目明神社　緣起<br>寄神與凪，幾百年的來龍去脈</div>
     <div class="vtitle">汐目緣起</div>
   </div>
+  <a class="gloss-link" href="#words">看不懂的名詞，最後面有解釋</a>
   <div class="scroll">往下</div>
 </header>
 
@@ -414,6 +425,32 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
   <p>太陽雨只在凪和寄神同時醒著的時候落下，那要等你們走到最深的關係。到了那一天，神嫁的儀式就在太陽雨裡完成。凪在，寄神也在，你嫁給他們兩個。</p>
   <p>最後，還有一件事。</p>
   <p>當年把你引到海邊、讓風浪停下、讓凪愛上你，又在香火將盡的那一夜，站在石階頂端等黑霧上來，這一切全是寄神安排好的。祂借凪的身體撐了好幾百年，就為了等你轉世回來。祂跟你說這些的時候，臉上一直帶著溫和的笑，語氣輕得像在說天氣。說完了，還順手替你把茶倒滿。</p>
+  </div>
+</section>
+
+<section id="words">
+  <div class="chap fade"><div class="tag"><span>附</span></div><h2>名詞解釋<small>故事裡出現的詞</small></h2></div>
+  <div class="gloss fade">
+    <div><b>明神<small>みょうじん</small></b><p>對神明的尊稱，意思是會現出樣貌、真的會顯靈的神。汐目明神，就是鎮上對那條龍的稱呼。</p></div>
+    <div><b>荒魂・和魂<small>あらみたま・にぎみたま</small></b><p>神道的說法，同一位神的靈魂有兩面。荒魂是激烈、勇猛、會降下災禍的那一面；和魂是平靜、慈悲、會保佑人的那一面。汐目的老人說的荒魂是凪，和魂是寄神。</p></div>
+    <div><b>寄神<small>よりがみ</small></b><p>日本沿海的民間信仰，會把從海上漂來、被沖上岸的東西當成神來拜。那條擱淺的龍，鎮民最早就叫祂寄神。</p></div>
+    <div><b>神喰い<small>かみくい</small></b><p>海邊的妖怪替凪取的外號，意思是吃掉神明的傢伙。</p></div>
+    <div><b>凪<small>なぎ</small></b><p>海上風停了、浪也平了的時候。早上的叫朝凪，傍晚的叫夕凪。也是前世的你替黑霧取的名字。</p></div>
+    <div><b>汐目<small>しおめ</small></b><p>故事裡的海邊小鎮，名字取自潮目，指兩股海流交會時，海面上浮出來的那條線。</p></div>
+    <div><b>神主<small>かんぬし</small></b><p>管理神社、主持祭祀的人。</p></div>
+    <div><b>神嫁<small>かみよめ</small></b><p>被神看上、嫁給神的人。</p></div>
+    <div><b>太陽雨<small>てんきあめ</small></b><p>出著太陽的時候下的雨。日本人也叫它狐の嫁入り，狐狸出嫁。</p></div>
+    <div><b>大潮<small>おおしお</small></b><p>新月和滿月前後，潮水漲得最高、也退得最低的那幾天。</p></div>
+    <div><b>神轎<small>みこし</small></b><p>祭典時抬著走的小神殿，神明會暫時坐在裡面，跟著隊伍巡視。</p></div>
+    <div><b>托夢</b><p>神明或過世的人出現在夢裡，把話帶給你。</p></div>
+    <div><b>真名</b><p>一個存在真正的名字。很多傳說裡，喊得出真名，就能把對方叫出來。</p></div>
+    <div><b>祝詞<small>のりと</small></b><p>神主在神前念的禱詞。</p></div>
+    <div><b>緣起<small>えんぎ</small></b><p>記下神社怎麼來的文書或故事。</p></div>
+    <div><b>授與所<small>じゅよしょ</small></b><p>神社裡發御守、繪馬、御神籤的窗口。</p></div>
+    <div><b>手水舍<small>てみずや</small></b><p>參拜前洗手、漱口的地方。</p></div>
+    <div><b>社務所<small>しゃむしょ</small></b><p>神社的辦事處，神主平常待的地方。你這個月就住在這裡。</p></div>
+    <div><b>助勤<small>じょきん</small></b><p>到神社短期幫忙的人，過年前後最常見。</p></div>
+    <div><b>駄菓子屋<small>だがしや</small></b><p>賣便宜零食和小玩具的老雜貨店。</p></div>
   </div>
 </section>
 
