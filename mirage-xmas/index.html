@@ -14,7 +14,7 @@
 <title>色戀營業中 聖誕公關店 試玩</title>
 <style>
 /* 字型：jf open 粉圓（SIL OFL 1.1，授權見 assets/round-OFL.txt），子集化後依授權改名 MirageRound */
-@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12222049") format("woff2");font-display:swap}
+@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12222115") format("woff2");font-display:swap}
 :root{--ink:#5a3a46;--soft:#9b7380;--pink:#ff7aa8;--pinkd:#e0517f;--red:#d8344c;--wood:#e9b9a4;--woodd:#c98e7a;--paper:#fffaf6}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -202,9 +202,15 @@ body.talking:not(.gutter) #me,body.talking:not(.gutter) #hud{display:none}
 #membody p{margin:0 0 .5em}
 #membody .line b{color:var(--c3);font-weight:400}
 .memfoot{display:flex;align-items:center;justify-content:space-between;margin-top:calc(var(--u)*1.6)}
-#memstep{display:flex;gap:calc(var(--u)*1.4)}
-#memstep i{width:clamp(11px,calc(var(--u)*2.4),19px);aspect-ratio:1;border-radius:50%;background:#e6d2d6}
-#memstep i.on{background:radial-gradient(circle at 38% 34%,#fff3c4 0 12%,#ffc83d 48%,#ee9f1c);box-shadow:0 0 8px #ffcf5a}
+#memstep{display:flex;gap:clamp(11px,calc(var(--u)*1.8),18px);padding-left:4px}
+/* 1、2、3：看過的會亮，可以點回去看；正在看的那顆有外圈 */
+#memstep button{position:relative;font:inherit;font-size:clamp(14px,calc(var(--u)*2.5),20px);line-height:1;width:clamp(29px,calc(var(--u)*4.8),40px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:#eadbdd;color:#c3a9b0}
+#memstep button:after{content:"";position:absolute;inset:-7px}
+#memstep button.on{cursor:pointer;color:#6b3a08}
+#memstep button.on:not(.cur):hover{filter:brightness(1.07);transform:translateY(-2px)}
+#memstep button.cur{outline:3px solid var(--c3);outline-offset:3px;cursor:default}
+#memstep button:focus-visible{outline:3px solid #e0356b;outline-offset:3px}
+#memstep .on{background:radial-gradient(circle at 38% 34%,#fff3c4 0 12%,#ffc83d 48%,#ee9f1c);box-shadow:0 0 8px #ffcf5a}
 #memclose{right:1%;top:calc(var(--u)*-1.6);z-index:2}
 /* 設定 */
 .tools{display:none;position:absolute;z-index:8;right:calc(max(var(--gut),0px) + 14px);bottom:74px;width:max-content;color:#4a2030;--c3:#5a1a4a;padding:calc(var(--u)*4) 34px 24px;font-size:clamp(14px,calc(var(--u)*2.7),19px)}
@@ -214,7 +220,7 @@ body.gutter .tools{top:14px;bottom:auto}
 .tools label{display:flex;align-items:center;gap:8px}
 .tools .pbtn{font-size:1em}
 body.mland #cgres .rt{gap:calc(var(--u)*1.9)}body.mland #cgres h3{font-size:21px}body.mland .score b{font-size:32px}body.mland .sayl{font-size:12.5px;line-height:1.5}body.mland .sayl div{white-space:nowrap}
-body.mland .memtx{padding:14px 0 11px}body.mland .memhd{margin-bottom:7px}body.mland .memfoot{margin-top:4px}body.mland #membody{font-size:12.6px;line-height:1.45}body.mland #membody p{margin-bottom:.35em}
+body.mland .memtx{padding:14px 0 11px}body.mland .memhd{margin-bottom:7px}body.mland .memfoot{margin-top:4px}body.mland #membtn{padding-left:1em;padding-right:1em;letter-spacing:.02em}body.mland #memstep{gap:10px}body.mland #membody{font-size:12.6px;line-height:1.45}body.mland #membody p{margin-bottom:.35em}
 #fsbtn{display:none}#fsbtn.can{display:block}
 input[type=range]{accent-color:#e0356b;width:130px}input[type=checkbox]{accent-color:#e0356b;width:1.15em;height:1.15em}
 .vol{display:flex;align-items:center;gap:10px}
@@ -339,12 +345,12 @@ body.vert .bd .spr{height:46%;left:46%}
     </div>
   </section>
 </main>
-<script src="sfx.js?v=12222049"></script>
-<script src="looks.js?v=12222049"></script>
-<script src="memories.js?v=12222049"></script>
-<script src="memory_ui.js?v=12222049"></script>
-<script src="club.js?v=12222049"></script>
-<script src="champagne.js?v=12222049"></script>
+<script src="sfx.js?v=12222115"></script>
+<script src="looks.js?v=12222115"></script>
+<script src="memories.js?v=12222115"></script>
+<script src="memory_ui.js?v=12222115"></script>
+<script src="club.js?v=12222115"></script>
+<script src="champagne.js?v=12222115"></script>
 <script>
 (()=>{
   let cur=-1;
