@@ -85,6 +85,19 @@ $('skip').addEventListener('click', () => { skipping = true; });
 const step = async ms => { if (!skipping) await wait(ms); };
 const oven = $('oven');
 function setGlow(color, a){ if (color) root.setProperty('--glow', color); root.setProperty('--glowA', a); }
+
+// 烤箱從原位置滑到畫面中間（或滑回去）
+function flip(fn){
+  const r0 = oven.getBoundingClientRect();
+  fn();
+  const r1 = oven.getBoundingClientRect();
+  const sx = r0.width / r1.width;
+  oven.style.transition = 'none';
+  oven.style.transform = `translate(${r0.left - r1.left + (r0.width - r1.width) / 2}px, ${r0.top - r1.top + (r0.height - r1.height) / 2}px) scale(${sx})`;
+  void oven.offsetWidth;
+  oven.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
+  oven.style.transform = '';
+}
 function hop(){ oven.classList.remove('hop'); void oven.offsetWidth; oven.classList.add('hop'); }
 
 go.addEventListener('click', async () => {
@@ -92,8 +105,7 @@ go.addEventListener('click', async () => {
   const id = input.value.trim(); if (!id) return;
   busy = true; skipping = false;
   RSND.ignite();
-  document.body.classList.add('drawing');
-  scrollTo({ top: 0, behavior: 'smooth' });
+  flip(() => document.body.classList.add('drawing'));
   $('tapme').style.display = 'none';
   oven.classList.add('cook');
   RSND.timer(true);
@@ -172,7 +184,8 @@ $('again').addEventListener('click', () => {
   if (vfx) vfx.stop();
   RSND.abort();
   $('confetti').innerHTML = '';
-  document.body.classList.remove('revealed', 'drawing', 'rainbow');
+  document.body.classList.remove('revealed', 'rainbow');
+  flip(() => document.body.classList.remove('drawing'));
   oven.classList.remove('burst', 'shake', 'cook');
   setGlow('#fff2c9', 0);
   $('tapme').style.display = '';

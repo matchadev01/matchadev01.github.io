@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
+  --ov:min(86vw,370px,44svh);
   --ink:#3a2433; --cream:#fff6ef; --pink:#ffd9e6; --matcha:#9BD14B; --matchaD:#6fae2e;
   --glow:#fff2c9; --glowA:0;
 }
@@ -32,15 +33,15 @@ button,input{font-family:inherit}
 .top p{margin:12px 0 0;font:500 13px/1.6 'Noto Sans TC';opacity:.75}
 
 /* ---------- 烤箱舞台 ---------- */
-.stage{position:relative;height:min(54vh,420px);min-height:300px;display:grid;place-items:center;margin-top:4px;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
-.rays{position:absolute;left:50%;top:52%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;pointer-events:none;opacity:var(--glowA);
+.stage{position:relative;height:calc(var(--ov) * 1.06 + 16px);display:grid;place-items:center;margin-top:4px}
+.rays{position:absolute;left:50%;top:52%;width:calc(var(--ov) * 2.6);height:calc(var(--ov) * 2.6);translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:var(--glowA);
   background:repeating-conic-gradient(from 0deg,var(--glow) 0 7deg,transparent 7deg 18deg);
   -webkit-mask:radial-gradient(circle,#000 0 12%,rgba(0,0,0,.55) 35%,transparent 68%);mask:radial-gradient(circle,#000 0 12%,rgba(0,0,0,.55) 35%,transparent 68%);
   animation:spin 9s linear infinite;transition:opacity .5s}
-.halo{position:absolute;left:50%;top:55%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;
+.halo{position:absolute;left:50%;top:55%;width:calc(var(--ov) * 1.5);height:calc(var(--ov) * 1.5);translate:-50% -50%;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,var(--glow) 0,transparent 62%);opacity:calc(var(--glowA)*.9);transition:opacity .4s,background .3s}
 @keyframes spin{to{transform:rotate(360deg)}}
-.oven{position:relative;width:min(88vw,370px);aspect-ratio:1;cursor:pointer;filter:drop-shadow(0 10px 0 rgba(58,36,51,.12))}
+.oven{position:relative;width:var(--ov);aspect-ratio:1;cursor:pointer;filter:drop-shadow(0 10px 0 rgba(58,36,51,.12))}
 .oven svg{width:100%;height:100%;display:block;overflow:visible}
 .oven .bob{transform-box:fill-box;transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
 @keyframes idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
@@ -89,7 +90,8 @@ button,input{font-family:inherit}
 /* ---------- 抽獎中 ---------- */
 body.drawing .top,body.drawing .form,body.drawing .prizes{opacity:0;pointer-events:none}
 body.drawing .top{transform:translateY(-20px)}
-body.drawing .stage{transform:translateY(9vh) scale(1.1)}
+body.drawing .stage{position:fixed;inset:calc(32px + env(safe-area-inset-top)) 0 0 0;height:auto;margin:0;z-index:20}
+body.drawing{--ov:min(90vw,58svh,540px)}
 body.drawing{overflow:hidden}
 .skip{position:fixed;top:calc(46px + env(safe-area-inset-top));right:14px;z-index:60;font:900 13px/1 'Noto Sans TC';padding:8px 14px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);display:none;cursor:pointer}
 body.drawing .skip{display:block}
@@ -105,17 +107,18 @@ body.revealed .skip{display:none}
 body.revealed .dim{opacity:1;pointer-events:auto}
 .reveal{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px calc(20px + env(safe-area-inset-bottom));perspective:1100px}
 body.revealed .reveal{display:flex}
-.card{position:relative;width:min(78vw,300px);aspect-ratio:3/4.3;border-radius:22px;border:4px solid var(--ink);background:#fff;overflow:hidden;
+.card{position:relative;width:min(78vw,320px,calc((100svh - 230px) * .7));flex:none;aspect-ratio:3/4.3;border-radius:22px;border:4px solid var(--ink);background:#fff;overflow:hidden;
   box-shadow:0 0 0 5px var(--tierC),0 0 40px 8px color-mix(in srgb,var(--tierC) 70%,transparent),0 10px 0 5px var(--ink);
   animation:cardIn 1s cubic-bezier(.2,1.25,.35,1) .85s both;transform-style:preserve-3d}
 @keyframes cardIn{0%{transform:translateY(22vh) scale(.15) rotateY(720deg);opacity:0}40%{opacity:1}100%{transform:none}}
 .card .art{position:absolute;inset:0;background:url(../room/img/xiatou.webp) center 22%/cover;opacity:.9}
 .card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--tierC) 35%,#fff) 62%,#fff 78%)}
-.card .rib{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:900 22px/1 'Noto Sans TC';letter-spacing:.2em;padding:8px 18px 9px 22px;background:var(--tierC);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.card{container-type:inline-size}
+.card .rib{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:900 clamp(15px,7.4cqw,22px)/1 'Noto Sans TC';letter-spacing:.2em;padding:8px 18px 9px 22px;background:var(--tierC);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
 .card .stars{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:2px;color:#ffd84d;-webkit-text-stroke:1.5px var(--ink);text-shadow:0 2px 0 var(--ink)}
 .card .body{position:absolute;left:0;right:0;bottom:0;padding:0 16px 16px;text-align:center}
 .card .wing{width:60px;height:44px;margin:0 auto -2px;display:block}
-.card .amt{font:900 44px/1 'Noto Sans TC';letter-spacing:.02em;color:var(--ink)}
+.card .amt{font:900 clamp(28px,14.5cqw,44px)/1 'Noto Sans TC';letter-spacing:.02em;color:var(--ink)}
 .card .amt small{font-size:20px;margin-left:4px}
 .card .no{display:inline-block;margin-top:8px;font:900 18px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px}
 .card .who{margin-top:8px;font:700 12px/1.3 'Noto Sans TC';opacity:.8;word-break:break-all}
@@ -163,7 +166,45 @@ body.drawing .sample{display:none}
 .test button{font:700 12px/1 'Noto Sans TC';padding:7px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer}
 .test button.on{background:var(--matcha)}
 body.drawing .test{opacity:0;pointer-events:none}
-@media (min-width:760px){.top h1{font-size:38px}.stage{height:460px}.oven{width:400px}}
+
+
+/* ---------- 響應式 ---------- */
+.layout{display:block}
+@media (min-width:640px) and (orientation:portrait){
+  :root{--ov:min(64vw,460px,42svh)}
+  .top h1{font-size:38px}
+  .form{max-width:420px}
+}
+/* 橫向：左邊烤箱、右邊標題和表單 */
+@media (orientation:landscape) and (min-width:560px){
+  :root{--ov:min(42vw,66svh,560px)}
+  .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr);column-gap:clamp(16px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(12px,3vw,40px);align-items:start}
+  .stage{grid-column:1;grid-row:1 / span 4;position:sticky;top:calc(32px + env(safe-area-inset-top));height:calc(100svh - 32px - env(safe-area-inset-top));margin:0}
+  .top,.form,.prizes,.test{grid-column:2;width:100%;max-width:460px;justify-self:center}
+  .top{padding-top:calc(70px + env(safe-area-inset-top));text-align:left}
+  .form{padding:0;margin-top:18px}
+  .prizes{margin:28px 0 24px;padding:0}
+  .test{margin:0 0 80px}
+  .hint{text-align:left}
+}
+@media (orientation:landscape) and (min-width:1100px){
+  .top h1{font-size:44px}
+  .top p{font-size:15px}
+}
+/* 矮的橫向手機 */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--ov:min(44vw,72svh)}
+  .top{padding-top:calc(62px + env(safe-area-inset-top))}
+  .top h1{font-size:24px;margin-top:8px}
+  .top p{display:none}
+  .form{margin-top:12px}
+  .go{padding:10px 0 11px;font-size:17px;margin-top:10px}
+  .reveal{flex-direction:row;gap:28px;padding-top:calc(40px + env(safe-area-inset-top))}
+  .card{width:calc((100svh - 70px) * .7)}
+  .after{margin-top:0;text-align:left}
+  .after .row{justify-content:flex-start}
+  body.drawing{--ov:min(60vw,74svh)}
+}
 @media (prefers-reduced-motion:reduce){.rays{animation:none}}
 </style>
 </head>
@@ -177,6 +218,7 @@ body.drawing .test{opacity:0;pointer-events:none}
 <div class="sample">小樣</div>
 <button class="skip" id="skip" type="button">略過 ›</button>
 
+<main class="layout">
 <header class="top">
   <span class="badge">色戀營業中 100K 感謝祭</span>
   <h1><span>抹茶烤箱抽獎</span></h1>
@@ -268,6 +310,7 @@ body.drawing .test{opacity:0;pointer-events:none}
     <button data-t="0" class="on">隨機</button><button data-t="1">五獎</button><button data-t="2">四獎</button><button data-t="3">三獎</button><button data-t="4">二獎</button><button data-t="5">頭獎</button>
   </div>
 </section>
+</main>
 
 <div class="dim" id="dim"></div>
 <canvas id="fx"></canvas>
