@@ -87,7 +87,7 @@ const SPOTS={
 
 // 載入
 const IMG={};let META;
-const need=['map_club',...Object.values(MEMORIES).flatMap(m=>m.imgs||(m.img?[m.img]:[])),'ui_dialog','ui_icon_close','ui_bubble_heart','ui_bubble_note','ui_bubble_dots','ui_bubble_exclaim',...new Set([...FURN,...WALLDECO].map(f=>f.id))];
+const need=['map_club',...Object.values(MEMORIES).flatMap(m=>m.imgs||(m.img?[m.img]:[])),'ui_bubble_heart','ui_bubble_note','ui_bubble_dots','ui_bubble_exclaim',...new Set([...FURN,...WALLDECO].map(f=>f.id))];
 function load(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
 Promise.all([fetch('assets/chars.json').then(r=>r.json()),...need.map(n=>load('assets/'+n+'.png').then(i=>IMG[n]=i))]).then(async([m])=>{
   META=m;
@@ -208,7 +208,7 @@ const dlg=document.getElementById('dlg'),dname=document.getElementById('dname'),
 let typing=null;
 function say(name,text){
   const wasOpen=dlg.classList.contains('show');
-  dname.textContent=name;dlg.classList.add('show');clearInterval(typing);let i=0;dtext.textContent='';dtext.dataset.full=text;
+  dname.textContent=name;dlg.dataset.t={'牡丹':'botan','蓮':'ren','真央':'mao'}[name]||'all';dlg.classList.add('show');clearInterval(typing);let i=0;dtext.textContent='';dtext.dataset.full=text;
   if(window.SFX&&!wasOpen)SFX.pop();
   typing=setInterval(()=>{const ch=text[i];dtext.textContent=text.slice(0,++i);window.SFX&&SFX.blip(name,ch);if(i>=text.length)clearInterval(typing)},35);
 }
