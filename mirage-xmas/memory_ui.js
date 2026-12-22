@@ -6,7 +6,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
 
 const modal=document.getElementById('mem'),mImgs=document.getElementById('memimgs'),mTitle=document.getElementById('memtitle'),
   mOwner=document.getElementById('memowner'),mBody=document.getElementById('membody'),mStep=document.getElementById('memstep'),
-  mGift=document.getElementById('memgift'),mBtn=document.getElementById('membtn');
+  mBtn=document.getElementById('membtn');
 let openId=null;
 
 // 鋼琴聲：〈平安夜〉旋律（公版），用 Web Audio 合成
@@ -31,16 +31,6 @@ function playPiano(len){
   }catch(e){}
 }
 
-function renderSlots(){
-  const box=document.getElementById('pass');box.innerHTML='';
-  const chars=[...PASSPHRASE];
-  const have={};for(const k in MEMORIES){const m=MEMORIES[k];if(m.char&&(seen[k]||0)>=3)have[m.idx]=m.char}
-  chars.forEach((c,i)=>{const s=document.createElement('span');s.className='slot'+(have[i+1]?' on':'');s.textContent=have[i+1]||'';box.appendChild(s)});
-  const n=Object.keys(have).length;
-  document.getElementById('passcount').textContent=`${n} / ${chars.length}`;
-  document.getElementById('passdone').style.display=n===chars.length?'block':'none';
-}
-
 // 預先載入並解碼回憶圖和卡片底圖，點物件時圖和框一起出現
 const CACHE={};
 function getImg(src){if(!CACHE[src]){const im=new Image();im.decoding='async';im.src=src;CACHE[src]={im,ready:(im.decode?im.decode():Promise.resolve()).catch(()=>{})}}return CACHE[src]}
@@ -56,7 +46,6 @@ function open(id){
 function show(id){
   const m=MEMORIES[id];
   const cur=Math.min(3,(seen[id]||0)+1);
-  const firstTime=(seen[id]||0)<cur;
   seen[id]=Math.max(seen[id]||0,cur);save();
   openId=id;
   const page=m.pages[cur-1];
@@ -66,23 +55,16 @@ function show(id){
   mImgs.style.display=list.length?'flex':'none';
   mBody.innerHTML=page.map(l=>l.length===2?`<p class="line"><b>${l[0]}</b>「${l[1]}」</p>`:`<p>${l[0]}</p>`).join('');
   mStep.innerHTML=[1,2,3].map(i=>`<i class="${i<=cur?'on':''}"></i>`).join('');
-  mGift.innerHTML='';mGift.className='';
-  if(cur===3&&m.char){
-    mGift.className='show'+(firstTime?' pop':'');
-    mGift.innerHTML=`<span class="ch">${m.char}</span><span class="t">${firstTime?'拿到':'已收集'}密語第 ${m.idx} 個字</span>`;
-  }
   mBtn.textContent=cur<3?'再來看看':'關閉';
   modal.classList.add('show');
-  if(window.SFX){if(id!=='piano')SFX.page();if(firstTime&&cur===3&&m.char)setTimeout(()=>SFX.gift(),250)}
+  if(window.SFX&&id!=='piano')SFX.page();
   if(id==='piano')playPiano(cur===3?9:(cur===1?4:0));
-  if(firstTime&&cur===3)renderSlots();
 }
 function close(){modal.classList.remove('show');openId=null}
 mBtn.onclick=close;
 document.getElementById('memclose').onclick=close;
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
-document.getElementById('passreset').onclick=()=>{seen={};save();renderSlots()};
-renderSlots();
+document.getElementById('memreset').onclick=()=>{seen={};save();document.querySelector('.tools').classList.remove('open')};
 if(document.readyState==='complete')setTimeout(preload,300);else window.addEventListener('load',()=>setTimeout(preload,300));
 window.MEM={open,close,isOpen:()=>!!openId,state:()=>seen};
 })();

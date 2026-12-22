@@ -22,7 +22,5 @@ window.SFX={
     const b=a.createBuffer(1,a.sampleRate*.18,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);
     const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2400;f.Q.value=.8;g.gain.value=.08;s.connect(f).connect(g).connect(a.destination);s.start(t);
     [1046,1318].forEach((fr,i)=>blipAt(t+.05+i*.07,fr,.035,.18))},
-  // 拿到密語的字
-  gift(){const a=ctx();if(!a)return;const t=a.currentTime;[784,988,1175,1568].forEach((fr,i)=>blipAt(t+.1+i*.09,fr,.05,.3))},
 };
 })();

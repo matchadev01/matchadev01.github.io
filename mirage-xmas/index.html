@@ -14,7 +14,7 @@
 <title>色戀營業中 聖誕公關店 試玩</title>
 <style>
 /* 字型：jf open 粉圓（SIL OFL 1.1，授權見 assets/round-OFL.txt），子集化後依授權改名 MirageRound */
-@font-face{font-family:"MirageRound";src:url("assets/round.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12221710") format("woff2");font-display:swap}
 :root{--ink:#5a3a46;--soft:#9b7380;--pink:#ff7aa8;--pinkd:#e0517f;--red:#d8344c;--wood:#e9b9a4;--woodd:#c98e7a;--paper:#fffaf6}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -24,42 +24,104 @@ body.club{background:#2a1430 radial-gradient(#4a2352 1.5px,transparent 1.6px) 0 
 main{max-width:1180px;margin:0 auto;padding:22px 12px 30px}
 .screen{display:none}
 body.pick #pick,body.club #clubscreen{display:block}
-/* 選造型 */
-.title{text-align:center;margin:0 0 44px}
-.title h1{margin:0;font-size:30px;font-weight:400;letter-spacing:.12em;color:var(--red);text-shadow:2px 2px 0 #fff,4px 4px 0 #f7c6d3}
-.title p{margin:8px 0 0;color:var(--soft);font-size:14px;letter-spacing:.2em}
-.wardrobe{position:relative;background:var(--wood);border-radius:26px 26px 14px 14px;padding:18px;
-  box-shadow:0 0 0 4px var(--woodd),0 10px 0 4px #b77c69,0 18px 30px rgba(150,80,90,.25)}
-.wardrobe:before{content:"";position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:62%;height:30px;background:var(--wood);border-radius:20px 20px 0 0;box-shadow:0 0 0 4px var(--woodd)}
-.wardrobe:after{content:"Club MIRAGE";position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:13px;letter-spacing:.3em;color:#fff;background:var(--pinkd);padding:3px 14px;border-radius:999px;white-space:nowrap}
-.inner{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:16px}
-.mirror{position:relative;background:linear-gradient(#fff7fb,#fde6ef 70%,#f9d8e4);border-radius:180px 180px 14px 14px;
-  box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 10px #f3c3d2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:36px 16px 16px;min-height:600px}
-.mirror:before{content:"";position:absolute;bottom:92px;left:50%;transform:translateX(-50%);width:66%;height:40px;border-radius:50%;background:radial-gradient(ellipse,#f2b8c9 0,#f7cfdb 55%,transparent 72%)}
-#big{position:relative;height:470px;max-width:92%;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(255,255,255,.9));transition:opacity .15s}
-.tag{position:relative;margin-top:12px;background:#fff;border-radius:12px;padding:8px 14px;font-size:14px;color:var(--soft);text-align:center;box-shadow:0 0 0 3px #f3c3d2;line-height:1.6;min-width:60%}
-.tag b{color:var(--pinkd);font-weight:400;font-size:16px}
-.closet{background:var(--paper);border-radius:14px;box-shadow:inset 0 0 0 4px #f6dccf;padding:14px;display:flex;flex-direction:column}
-.closet h2{margin:2px 4px 8px;font-weight:400;font-size:17px;letter-spacing:.15em}
-.rail{height:10px;border-radius:999px;background:linear-gradient(#e7c9a8,#c9a07c);margin:6px 6px 14px;box-shadow:0 2px 0 #b78a68}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,210px));justify-content:center;gap:18px 26px;align-content:start;flex:1}
-.card{position:relative;font:inherit;border:0;background:none;padding:14px 0 0;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center}
-.card:before{content:"";position:absolute;top:0;left:50%;width:18px;height:16px;transform:translateX(-50%);border:3px solid #c9a07c;border-bottom:0;border-radius:10px 10px 0 0}
-.card .pic{width:100%;aspect-ratio:1;background:#fff;border-radius:12px;box-shadow:0 0 0 3px #f3dcd2,0 4px 0 3px #f0d0c4;overflow:hidden;transition:transform .12s;position:relative}
-.card .pic img{position:absolute;left:50%;top:6%;width:96%;transform:translateX(-50%)}
-.card .nm{margin-top:8px;font-size:15px;line-height:1.3;text-align:center}
-.card .tg{font-size:11px;color:var(--soft)}
-.card:hover .pic{transform:translateY(-3px)}
-.card.on .pic{box-shadow:0 0 0 3px var(--pink),0 4px 0 3px var(--pinkd);background:#fff5f8}
-.card.on .nm{color:var(--pinkd)}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+/* 共用按鈕 */
 .btn{font:inherit;font-size:16px;border:0;border-radius:12px;padding:11px 22px;cursor:pointer}
 .btn.main{background:var(--red);color:#fff;box-shadow:0 4px 0 #a8223a}
 .btn.sub{background:#fff;color:var(--ink);box-shadow:0 0 0 3px #f3c3d2,0 4px 0 3px #e9b2c2}
 .btn:active{transform:translateY(3px)}
+/* 選造型：整個畫面是四片斜的燈箱看板（公關店門口的指名看板），選到的那片亮燈、展開 */
+body.pick{background:#1d0a26;overflow:hidden}
+body.pick main{max-width:none;margin:0;padding:0}
+#pick{position:relative;width:var(--lw);height:var(--lh);overflow:hidden;--sk:7deg;--ex:calc(var(--lh)*.0614);--gap:clamp(5px,calc(var(--lh)*.011),9px);--sw:calc(var(--lw)*.115);
+  -webkit-user-select:none;user-select:none}
+.lks{position:absolute;top:0;bottom:0;left:calc(var(--ex)*-1 - 4px);right:calc(var(--ex)*-1 - 4px);display:flex;gap:var(--gap);
+  --open:calc(var(--lw) + var(--ex)*2 + 8px - (var(--sw) + var(--gap))*3 - var(--ex)*2)}
+.lk{position:relative;flex:0 0 var(--sw);height:100%;overflow:hidden;transform:skewX(calc(var(--sk)*-1));transition:flex-basis .42s cubic-bezier(.3,.9,.3,1);background:var(--c1)}
+/* 最左、最右兩片要多一點寬度，補斜切到畫面外的部分 */
+.lk:first-child,.lk:last-child{flex-basis:calc(var(--sw) + var(--ex))}
+.lk.on{flex-basis:var(--open)}
+.lk.on:first-child,.lk.on:last-child{flex-basis:calc(var(--open) + var(--ex))}
+.lk .bgp{position:absolute;inset:0 calc(var(--ex)*-1 - 6px);transform:skewX(var(--sk));background:var(--pat),linear-gradient(var(--c1),var(--c2))}
+.lk .off{position:absolute;inset:0;background:#1d0a26;opacity:.32;transition:opacity .25s;pointer-events:none}
+.lk.on .off{opacity:0}
+.lk:not(.on):hover .off{opacity:.12}
+.lk .in{position:absolute;inset:0;transform:skewX(var(--sk))}
+.lk:first-child .in{left:var(--ex)}
+.lk:last-child .in{right:var(--ex)}
+.lk .body{position:absolute;bottom:3.5%;left:50%;height:92%;width:auto;max-width:none;transform:translateX(-50%) scale(.8);transform-origin:50% 100%;transition:transform .42s cubic-bezier(.3,.9,.3,1),left .42s cubic-bezier(.3,.9,.3,1)}
+.lk.on .body{left:31%;transform:translateX(-50%) scale(1)}
+.lk .sh{position:absolute;left:31%;bottom:1.6%;width:calc(var(--lh)*.5);height:7%;transform:translateX(-50%);border-radius:50%;background:var(--c3);opacity:0;transition:opacity .3s}
+.lk.on .sh{opacity:.55}
+.lk .nmbox{pointer-events:none}
+.lk .hit{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.lk.on .hit{display:none}
+.lk .hit:focus-visible{outline:4px solid #ffe08a;outline-offset:-8px}
+/* 袋文字：白邊的造型名，直排 */
+.vn{position:absolute;writing-mode:vertical-rl;white-space:nowrap;line-height:1;letter-spacing:.06em;color:var(--c3);pointer-events:none}
+.vn em{font-style:normal;text-combine-upright:all}
+.vn:before{content:"";display:none}
+.vn .o{position:absolute;inset:0;color:#fff;-webkit-text-stroke:var(--st,8px) #fff;stroke-linejoin:round;z-index:-1}
+.lk .vn.s{left:50%;transform:translateX(-50%);bottom:5%;font-size:clamp(15px,calc(var(--lh)*.04),30px);--st:6px;isolation:isolate;transition:opacity .15s}
+.lk.on .vn.s{opacity:0}
+/* 亮燈後才出現的資訊 */
+.info{position:absolute;top:0;bottom:0;right:0;width:46%;opacity:0;visibility:hidden}
+.lk.on .info{opacity:1;visibility:visible;transition:opacity .25s .22s}
+.info .vn.b{right:9%;top:7%;font-size:clamp(30px,calc(var(--lh)*.092),74px);--st:clamp(7px,calc(var(--lh)*.017),14px);isolation:isolate}
+.info .tg{position:absolute;right:calc(9% + clamp(30px,calc(var(--lh)*.092),74px)*1.34);top:7.5%;writing-mode:vertical-rl;font-size:clamp(12px,calc(var(--lh)*.028),21px);letter-spacing:.14em;line-height:1;color:#fff;background:var(--c3);padding:.7em .42em;border-radius:3px}
+.dts{position:absolute;left:-2.5%;top:7%;display:flex;flex-direction:column;gap:calc(var(--lh)*.022)}
+.dt{display:flex;flex-direction:column;align-items:center;gap:calc(var(--lh)*.008);font-size:clamp(11px,calc(var(--lh)*.024),18px);color:var(--c3);line-height:1.2}
+.dt:nth-child(2){margin-left:calc(var(--lh)*.045)}
+.dt i{display:block;width:calc(var(--lh)*.155);height:calc(var(--lh)*.155);border-radius:50%;background-color:#fff;background-repeat:no-repeat;box-shadow:0 0 0 clamp(3px,calc(var(--lh)*.006),5px) #fff,0 clamp(3px,calc(var(--lh)*.009),7px) 0 clamp(3px,calc(var(--lh)*.006),5px) var(--c3)}
+.dt span{background:#fff;border-radius:99px;padding:.18em .7em;margin-top:-.75em;position:relative}
+/* 店裡會走路的小人，讓人先看到進場後的樣子 */
+.sd{position:absolute;right:calc(9% + clamp(30px,calc(var(--lh)*.092),74px)*1.02);bottom:18%;width:calc(var(--lh)*.24);height:calc(var(--lh)*.27)}
+.sd:before{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;border-radius:50%;background:#fff;box-shadow:0 calc(var(--lh)*.012) 0 var(--c3)}
+.sd canvas{position:absolute;left:50%;bottom:8%;height:92%;transform:translateX(-50%)}
+.go{position:absolute;right:calc(var(--ex) + 2.5%);bottom:5%;font:inherit;font-size:clamp(16px,calc(var(--lh)*.036),28px);line-height:1;letter-spacing:.08em;color:#fff;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(#ef4a68,#c71f45);border:clamp(2px,calc(var(--lh)*.005),4px) solid #ffe3a3;border-radius:99px;padding:.72em 1.5em .76em;box-shadow:0 0 0 clamp(2px,calc(var(--lh)*.004),3px) #5a1226,0 clamp(4px,calc(var(--lh)*.01),8px) 0 clamp(2px,calc(var(--lh)*.004),3px) #5a1226}
+.go:hover{filter:brightness(1.08)}
+.go:active{transform:translateY(3px)}
+.go:focus-visible{outline:4px solid #fff;outline-offset:6px}
+/* 燈箱上下兩排燈泡，亮著的那片才有 */
+.lk .bulb{position:absolute;left:0;right:0;height:calc(var(--lh)*.026);opacity:0;transition:opacity .3s .15s;pointer-events:none;background:radial-gradient(circle,#fff 0 22%,#ffe9a8 34%,rgba(255,224,138,.35) 52%,transparent 66%) center/calc(var(--lh)*.05) 100% repeat-x}
+.lk .bulb.t{top:calc(var(--lh)*.008)}.lk .bulb.d{bottom:calc(var(--lh)*.008)}
+.lk.on .bulb{opacity:1}
+/* 換衣服的瞬間：一道光斜斜掃過去 */
+.lk .shine{position:absolute;top:0;bottom:0;left:-40%;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);opacity:0;pointer-events:none}
+.lk.on .shine{animation:shine .6s .12s ease-out}
+@keyframes shine{0%{left:-30%;opacity:1}100%{left:120%;opacity:1}}
+#pick h1{position:absolute;left:0;top:0;margin:0;z-index:3;font-weight:400;font-size:clamp(13px,calc(var(--lh)*.03),24px);line-height:1;letter-spacing:.16em;color:#ffe3a3;background:#1d0a26;padding:.75em 1.5em .8em 1em;clip-path:polygon(0 0,100% 0,calc(100% - .9em) 100%,0 100%);pointer-events:none}
+/* 進場：選中的那片撐滿畫面 */
+#pick.leave .lk{flex-basis:0}
+#pick.leave .lk.on{flex-basis:calc(var(--lw) + var(--ex)*3)}
+#pick.leave .sh{opacity:0!important}
+#pick.leave .info{opacity:0;transition:opacity .1s}
+#pick.leave .lk.on .body{left:50%;transform:translateX(-50%) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.lk,.lk .body,.lk .off,.lk.on .info{transition:none}.lk.on .shine{animation:none}}
+/* 直的平板或直的視窗：看板改成由上往下疊 */
+body.vert #pick{--sw:calc(var(--lh)*.115);--ey:calc(var(--lw)*.0614);--lh2:calc(var(--lh)*.6)}
+body.vert .lks{left:0;right:0;top:calc(var(--ey)*-1 - 4px);bottom:calc(var(--ey)*-1 - 4px);flex-direction:column;--open:calc(var(--lh) + 8px - (var(--sw) + var(--gap))*3)}
+body.vert .lk{width:100%;height:auto;transform:skewY(-4deg)}
+body.vert .lk:first-child,body.vert .lk:last-child{flex-basis:calc(var(--sw) + var(--ey))}
+body.vert .lk.on:first-child,body.vert .lk.on:last-child{flex-basis:calc(var(--open) + var(--ey))}
+body.vert .lk .bgp{inset:-14% 0;transform:skewY(4deg)}
+body.vert .lk .in{transform:skewY(4deg);left:0;right:0}
+body.vert .lk:first-child .in{top:var(--ey)}body.vert .lk:last-child .in{bottom:var(--ey)}
+body.vert .lk .body{height:auto;width:min(62%,calc(var(--lh)*.3));bottom:auto;top:0;left:30%;transform:translate(-50%,-17%)}
+body.vert .lk.on .body{top:auto;bottom:4%;left:33%;width:auto;height:min(88%,calc(var(--lw)*1.1));transform:translateX(-50%)}
+body.vert .lk .vn.s{writing-mode:horizontal-tb;left:auto;right:8%;bottom:auto;top:50%;transform:translateY(-50%)}
+body.vert .lk .sh{left:33%;width:50%}
+body.vert .sd,body.vert .dt:nth-child(3){display:none}
+body.vert .dts{top:14%;left:2%;--lh:78vw}
+body.vert .go{bottom:9%}
+.lk[data-id=look_santa]{--c1:#2f8f6b;--c2:#14523f;--c3:#0c3a2c;--pat:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 10px,transparent 10px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 10px,transparent 10px 64px),repeating-linear-gradient(90deg,rgba(214,38,66,.5) 26px 40px,transparent 40px 90px),repeating-linear-gradient(0deg,rgba(214,38,66,.5) 26px 40px,transparent 40px 90px)}
+.lk[data-id=look_reindeer]{--c1:#ffc94d;--c2:#f08f2e;--c3:#7a3d12;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg opacity='.3'%3E%3Cg fill='%23fff'%3E%3Cpath d='M30 10a3 3 0 0 1 3 3c6 2 9 7 9 14 0 6 2 8 4 10H14c2-2 4-4 4-10 0-7 3-12 9-14a3 3 0 0 1 3-3z'/%3E%3Ccircle cx='30' cy='42' r='4'/%3E%3C/g%3E%3Cg transform='translate%2860 60%29'%3E%3Cg fill='%23fff'%3E%3Cpath d='M30 10a3 3 0 0 1 3 3c6 2 9 7 9 14 0 6 2 8 4 10H14c2-2 4-4 4-10 0-7 3-12 9-14a3 3 0 0 1 3-3z'/%3E%3Ccircle cx='30' cy='42' r='4'/%3E%3C/g%3E%3C/g%3E%3Cpath fill='%23fff' transform='translate%2880 20%29' d='M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z'/%3E%3Cpath fill='%23fff' transform='translate%2820 80%29' d='M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z'/%3E%3C/g%3E%3C/svg%3E")}
+.lk[data-id=look_snow]{--c1:#8fc8f2;--c2:#3f7fcb;--c3:#1f4a8f;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg opacity='.42'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cg transform='rotate%280 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%2860 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28120 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28180 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28240 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28300 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%2870 70%29 scale%281.1%29'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cg transform='rotate%280 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%2860 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28120 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28180 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28240 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3Cg transform='rotate%28300 30 30%29'%3E%3Cpath d='M30 30V9M30 15l-5-5M30 15l5-5M30 21l-4-4M30 21l4-4'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Ccircle cx='105' cy='30' r='4' fill='%23fff'/%3E%3Ccircle cx='34' cy='104' r='4' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E")}
+.lk[data-id=look_y2k_hot]{--c1:#ff8dbd;--c2:#f0468c;--c3:#9c1650;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg opacity='.32'%3E%3Cpath fill='%23fff' d='M30 27c-3-11-15-16-20-11-4 5 1 14 11 15-7 2-9 9-5 12 5 3 12-3 14-11 2 8 9 14 14 11 4-3 2-10-5-12 10-1 15-10 11-15-5-5-17 0-20 11z'/%3E%3Cg transform='translate%2865 65%29'%3E%3Cpath fill='%23fff' d='M30 27c-3-11-15-16-20-11-4 5 1 14 11 15-7 2-9 9-5 12 5 3 12-3 14-11 2 8 9 14 14 11 4-3 2-10-5-12 10-1 15-10 11-15-5-5-17 0-20 11z'/%3E%3C/g%3E%3Cpath fill='%23fff' transform='translate%2888 22%29' d='M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z'/%3E%3Cpath fill='%23fff' transform='translate%2822 88%29' d='M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z'/%3E%3C/g%3E%3C/svg%3E")}
+
 /* 公關店 */
 #clubscreen h1{margin:0 0 4px;text-align:center;font-weight:400;font-size:26px;letter-spacing:.14em;color:#ffd0e2;text-shadow:0 0 12px rgba(255,79,168,.7)}
-#clubscreen .sub{margin:0 0 14px;text-align:center;color:#d9b8c6;font-size:13px;letter-spacing:.2em}
+#clubscreen>.sub{margin:0 0 14px;text-align:center;color:#d9b8c6;font-size:13px;letter-spacing:.2em}
 .stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px #e9b2c2,0 0 0 8px #5a2a4a,0 12px 30px rgba(0,0,0,.4)}
 #club{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
 #me{position:absolute;left:1.5%;bottom:3%;pointer-events:none;width:12%;aspect-ratio:3/4;background:rgba(255,246,240,.92);border-radius:12px;box-shadow:0 0 0 3px #e9b2c2;overflow:hidden}
@@ -74,14 +136,6 @@ body.pick #pick,body.club #clubscreen{display:block}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#d9b8c6;font-size:13px;flex-wrap:wrap}
 .tools label{display:flex;align-items:center;gap:6px}
 .tools .btn{font-size:14px;padding:8px 16px}
-@media (max-width:820px){
-  .inner{grid-template-columns:1fr}
-  .mirror{min-height:0;padding-top:28px}
-  #big{height:340px}
-  .items{grid-template-columns:repeat(4,1fr);gap:10px 8px;justify-content:stretch}
-  .card .nm{font-size:12px}
-  .title h1{font-size:24px}
-}
 @media (max-width:640px){
   body:not(.mland) #clubscreen h1{font-size:20px}
   body:not(.mland) .stage{overflow:visible}
@@ -93,14 +147,6 @@ body.pick #pick,body.club #clubscreen{display:block}
   body:not(.mland) #me{width:18%}
 }
 
-/* 密語收集 */
-.passbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;flex-wrap:wrap;color:#ffd0e2;font-size:13px;letter-spacing:.1em}
-#pass{display:flex;gap:6px}
-#pass .slot{width:34px;height:34px;display:grid;place-items:center;background:url("assets/ui_slot.png") center/100% 100%;color:#b8304c;font-size:18px}
-#pass .slot.on{color:#fff;background:#ff7aa8;border-radius:8px;box-shadow:0 0 0 2px #fff3ec,0 0 10px #ff7aa8}
-#passcount{color:#d9b8c6}
-#passreset{font:inherit;font-size:12px;color:#d9b8c6;background:none;border:1px solid rgba(217,184,198,.4);border-radius:999px;padding:3px 10px;cursor:pointer}
-#passdone{display:none;width:100%;text-align:center;color:#ffe08a;font-size:14px}
 /* 回憶視窗 */
 #mem{position:absolute;inset:0;background:rgba(20,6,26,.55);display:none;align-items:center;justify-content:center;z-index:5}
 #mem.show{display:flex}
@@ -120,12 +166,6 @@ body.pick #pick,body.club #clubscreen{display:block}
 #memstep{display:flex;gap:6px}
 #memstep i{width:10px;height:10px;border-radius:50%;background:#efd3dc}
 #memstep i.on{background:#ff7aa8}
-#memgift{display:none}
-#memgift.show{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#fff1c9,#ffe0ec)}
-#memgift .ch{width:42px;height:42px;display:grid;place-items:center;font-size:26px;color:#fff;background:#ff7aa8;border-radius:10px;box-shadow:0 0 0 3px #fff,0 0 12px #ff7aa8}
-#memgift.pop .ch{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{0%{transform:scale(0) rotate(-20deg)}100%{transform:none}}
-#memgift .t{font-size:14px;color:#9a4a62}
 #membtn{font:inherit;font-size:15px;color:#fff;background:linear-gradient(#ffc9d6,#f59ab4);border:3px solid #f6d08f;border-radius:999px;box-shadow:0 0 0 2px #5a2a36,inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(200,80,120,.35);text-shadow:0 1px 0 #c0496e,0 0 3px #c0496e;padding:8px 26px;cursor:pointer;min-width:120px}
 #memclose{position:absolute;right:3.5%;top:8%;width:30px;height:30px;background:url("assets/ui_icon_close.png") center/contain no-repeat;border:0;cursor:pointer}
 @media (max-width:640px){
@@ -135,7 +175,6 @@ body.pick #pick,body.club #clubscreen{display:block}
   body:not(.mland) .membody-wrap{flex-direction:column;align-items:stretch}
   body:not(.mland) #memimgs{flex:none;min-height:0}
   body:not(.mland) #memimgs img{max-height:110px}
-  body:not(.mland) #pass .slot{width:28px;height:28px;font-size:15px}
 }
 #cgpause{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:3}
 #cgpause.show{display:flex}
@@ -178,10 +217,6 @@ body.mland{overflow:hidden;overscroll-behavior:none}
 body.forceland main{position:fixed;top:0;left:0;width:var(--lw);height:var(--lh);max-width:none;margin:0;transform-origin:0 0;transform:translateX(var(--lh)) rotate(90deg);overflow:hidden}
   body.mland main{padding:4px 8px 10px}
   body.mland #clubscreen h1,body.mland #clubscreen>.sub{display:none}
-  body.mland .passbar{margin:0 0 4px;gap:8px;font-size:11px}
-  body.mland #pass{gap:3px}
-  body.mland #pass .slot{width:22px;height:22px;font-size:13px}
-  body.mland #passreset{font-size:11px;padding:1px 8px}
   body.mland .stage{width:min(100%,calc((var(--lh) - 44px)*1.5));margin:0 auto}
   body.mland .tools{margin-top:6px;font-size:11px}
   body.mland .tools>span:first-child{display:none}
@@ -210,32 +245,9 @@ body.forceland main{position:fixed;top:0;left:0;width:var(--lw);height:var(--lh)
 body.club,body.mland{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body.mland main{width:var(--lw);height:var(--lh);max-width:none;padding:0;margin:0}
 body.mland:not(.forceland) main{position:fixed;inset:0}
-/* 選造型：左邊鏡子、右邊衣櫃，一個畫面放得下 */
-body.mland .title{display:none}
-body.mland #pick{height:100%;padding:8px 10px}
-body.mland .wardrobe{height:100%;padding:8px;border-radius:16px}
-body.mland .wardrobe:before,body.mland .wardrobe:after{display:none}
-body.mland .inner{height:100%;grid-template-columns:38% 1fr;gap:8px}
-body.mland .mirror{min-height:0;height:100%;padding:10px 8px 8px;border-radius:120px 120px 10px 10px}
-body.mland .mirror:before{bottom:56px;height:24px}
-body.mland #big{height:calc(var(--lh) - 110px);max-height:none}
-body.mland .tag{margin-top:4px;padding:3px 10px;font-size:11px;line-height:1.4}.tag b{font-size:13px}
-body.mland .closet{padding:8px 10px;min-height:0;overflow:hidden}
-body.mland .closet h2{font-size:14px;margin:0 4px 2px}
-body.mland .rail{margin:2px 6px 6px}
-body.mland .items{grid-template-columns:repeat(4,1fr);gap:6px 8px;justify-content:stretch;overflow-y:auto;min-height:0}
-body.mland .card{padding-top:10px}
-body.mland .card .pic{aspect-ratio:1/1.05}
-body.mland .card .nm{font-size:11px;margin-top:4px}
-body.mland .card .tg{font-size:10px}
-body.mland .actions{margin-top:6px}
-body.mland #go{padding:9px 22px;font-size:15px}
-/* 店裡：地圖撐滿整個高度，密語列和設定浮在地圖上 */
+/* 店裡：地圖撐滿整個高度，設定浮在地圖上 */
 body.mland #clubscreen{height:100%;position:relative}
 body.mland .stage{width:min(100%,calc(var(--lh)*1.5));margin:0 auto}
-body.mland .passbar{position:absolute;z-index:7;top:6px;left:max(6px,calc(50% - var(--lh)*.75 + 6px));margin:0;padding:3px 8px;background:rgba(26,8,32,.72);border-radius:12px;font-size:11px;flex-wrap:nowrap}
-body.mland .passbar>span:first-child{display:none}
-body.mland #passdone{position:absolute;top:100%;left:0;width:max-content;font-size:11px}
 #toolbtn{display:none}
 body.mland #toolbtn{display:block;position:absolute;z-index:7;top:6px;right:max(6px,calc(50% - var(--lh)*.75 + 6px));font:inherit;font-size:13px;color:#5a3a46;background:#fff6f8;border:0;border-radius:999px;padding:8px 14px;box-shadow:0 0 0 2px #e9b2c2,0 3px 0 2px #c98ea0}
 body.mland .tools{display:none;position:absolute;z-index:8;top:48px;right:max(6px,calc(50% - var(--lh)*.75 + 6px));margin:0;flex-direction:column;align-items:stretch;gap:10px;background:#fff8f4;color:#5a3a46;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 3px #e9b2c2,0 5px 0 3px #c98ea0;font-size:13px}
@@ -245,7 +257,6 @@ body.mland .tools>span{flex-direction:column;align-items:stretch!important;gap:1
 body.mland .tools .btn{font-size:13px;padding:8px 14px;color:#7a2048}
 #fsbtn{display:none}
 body.mland #fsbtn.can{display:block}
-body.mland .card .nm{margin-top:10px}
 body.mland #dlg{width:72%;bottom:2%}
 body.mland #dtext{font-size:clamp(11px,calc(var(--lh)*.034),13px);overflow-y:auto;line-height:1.45;top:39%;bottom:11%}
 body.mland #dname{font-size:14px}
@@ -270,12 +281,6 @@ body.gutter #cgtop span,body.gutter #toolbtn span{display:block;line-height:1}
 body.gutter #toolbtn{top:10px;bottom:auto;right:calc((var(--gut) - 52px)/2)}
 body.gutter .tools{top:10px;bottom:auto;right:calc(var(--gut) + 6px)}
 body.gutter .stage{overflow:visible}
-body.gutter .passbar{top:0;left:0;bottom:0;width:var(--gut);padding:10px 4px;flex-direction:column;justify-content:flex-start;gap:6px;background:none;border-radius:0}
-body.gutter #pass{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-body.gutter #pass .slot{width:min(22px,calc((var(--gut) - 22px)/3));height:min(22px,calc((var(--gut) - 22px)/3));font-size:12px}
-body.gutter #passcount{font-size:11px}
-body.gutter #passreset{font-size:11px;padding:2px 10px}
-body.gutter #passdone{position:static;width:100%;font-size:10px;line-height:1.4;letter-spacing:0}
 body.gutter #me{left:calc(-1 * var(--gut) + (var(--gut) - min(var(--gut) - 14px,86px))/2);bottom:8px;width:min(calc(var(--gut) - 14px),86px)}
 body.gutter #me span{font-size:10px;letter-spacing:0}
 
@@ -308,32 +313,12 @@ body.mland #cgdiff [data-d]{padding:5px 0}
 </head>
 <body class="pick"><main>
   <section class="screen" id="pick">
-    <div class="title">
-      <h1>聖誕更衣室</h1>
-      <p>派對開始前，挑一套今晚的造型</p>
-    </div>
-    <div class="wardrobe">
-      <div class="inner">
-        <div class="mirror">
-          <img id="big" alt="">
-          <div class="tag">今晚的造型<br><b id="bigname"></b></div>
-        </div>
-        <div class="closet">
-          <h2>造型</h2>
-          <div class="rail"></div>
-          <div class="items" id="items"></div>
-          <div class="actions">
-            <button class="btn main" id="go">就穿這套進場</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <h1>聖誕更衣室</h1>
+    <div class="lks" id="lks"></div>
   </section>
   <section class="screen" id="clubscreen">
     <h1>Club MIRAGE 聖誕之夜</h1>
     <p class="sub">點閃閃發光的地方，看看大家的回憶</p>
-    <div class="passbar"><span>密語</span><div id="pass"></div><span id="passcount"></span><button id="passreset">重來</button>
-      <div id="passdone">密語收集完成！把這句話留言到活動貼文就能參加抽獎。</div></div>
     <div class="stage">
       <canvas id="club" width="1536" height="1024"></canvas>
       <div id="me"><img alt="" id="meimg"><span>今晚的妳</span></div>
@@ -341,7 +326,6 @@ body.mland #cgdiff [data-d]{padding:5px 0}
         <button id="memclose" aria-label="關閉"></button>
         <div class="memhead"><span id="memtitle"></span><span id="memowner"></span></div>
         <div class="membody-wrap"><div id="memimgs"></div><div id="membody"></div></div>
-        <div id="memgift"></div>
         <div class="memfoot"><div id="memstep"></div><button id="membtn">再來看看</button></div>
       </div></div>
       <div id="cg">
@@ -381,29 +365,48 @@ body.mland #cgdiff [data-d]{padding:5px 0}
         <label class="vol">音樂音量<input type="range" class="musicvol" min="0" max="100" step="5"></label>
         <label><input type="checkbox" id="dbg">顯示可走範圍</label>
         <button class="btn sub" id="fsbtn">全螢幕</button>
+        <button class="btn sub" id="memreset">回憶從頭看</button>
         <button class="btn sub" id="back">回去換衣服</button>
       </span>
     </div>
   </section>
 </main>
-<script src="sfx.js?v=11261603"></script>
-<script src="looks.js?v=11261603"></script>
-<script src="memories.js?v=11261603"></script>
-<script src="memory_ui.js?v=11261603"></script>
-<script src="club.js?v=11261603"></script>
-<script src="champagne.js?v=11261603"></script>
+<script src="sfx.js?v=12221710"></script>
+<script src="looks.js?v=12221710"></script>
+<script src="memories.js?v=12221710"></script>
+<script src="memory_ui.js?v=12221710"></script>
+<script src="club.js?v=12221710"></script>
+<script src="champagne.js?v=12221710"></script>
 <script>
 (()=>{
-  let cur=0;
-  const items=document.getElementById('items'),big=document.getElementById('big'),bn=document.getElementById('bigname');
+  let cur=-1;
+  const lks=document.getElementById('lks'),pickEl=document.getElementById('pick');
+  const vert=n=>n.replace(/Y2K\s*/,'Y2K');
+  const mini=[];
   LOOKS.forEach((l,i)=>{
-    const b=document.createElement('button');b.className='card';
-    b.innerHTML=`<div class="pic"><img alt="" src="assets/${l.id}.webp"></div><span class="nm">${l.name}</span><span class="tg">${l.tag}</span>`;
-    b.onclick=()=>pick(i);items.appendChild(b);
+    const d=document.createElement('div');d.className='lk';d.dataset.id=l.id;const nm=vert(l.name);
+    // 小圓圈：從立繪上直接放大造型的細節（x、y 是原圖座標，r 是半徑）
+    const dts=(l.look||[]).map(([t,x,y,r])=>`<div class="dt"><i style="background-image:url(assets/${l.id}.webp);background-size:${l.w/(2*r)*100}% auto;background-position:${(x-r)/(l.w-2*r)*100}% ${(y-r)/(l.h-2*r)*100}%"></i><span>${t}</span></div>`).join('');
+    d.innerHTML=`<div class="bgp"></div><div class="shine"></div><div class="in"><div class="sh"></div><img class="body" alt="" draggable="false" src="assets/${l.id}_st.webp">
+      <div class="info"><div class="vn b"><span class="o" aria-hidden="true">${nm}</span>${nm}</div><div class="tg">${l.tag}</div><div class="dts">${dts}</div>
+        <div class="sd"><canvas></canvas></div><button class="go">就穿這套進場</button></div></div>
+      <div class="bulb t"></div><div class="bulb d"></div><div class="off"></div><div class="in nmbox"><div class="vn s"><span class="o" aria-hidden="true">${nm}</span>${nm}</div></div><button class="hit" aria-label="${l.name}"></button>`;
+    d.querySelector('.hit').onclick=()=>pick(i);d.querySelector('.go').onclick=enter;lks.appendChild(d);
+    const ims={};for(const k of['front','side','back']){ims[k]=new Image();ims[k].src=l.pc[k].src}mini.push({cv:d.querySelector('canvas'),ims,pc:l.pc});
   });
-  function pick(i){cur=i;[...items.children].forEach((c,k)=>c.classList.toggle('on',k===i));
-    big.style.opacity=0;setTimeout(()=>{big.src=`assets/${LOOKS[i].id}.webp`;big.onload=()=>big.style.opacity=1},120);bn.textContent=LOOKS[i].name}
+  function pick(i){if(i===cur)return;const first=cur<0;cur=i;[...lks.children].forEach((c,k)=>c.classList.toggle('on',k===i));turn=0;if(!first&&window.SFX)SFX.pop()}
+  // 小人原地走路，每走兩輪換一個方向：正面、右、背面、左
+  let turn=0,last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function drawMini(now){requestAnimationFrame(drawMini);if(now-last<150||!document.body.classList.contains('pick'))return;last=now;
+    const m=mini[cur];if(!m)return;if(!calm)turn++;const dir=(turn>>3)%4,k=['front','side','back','side'][dir],p=m.pc[k],im=m.ims[k];if(!im.complete||!im.naturalWidth)return;
+    const cv=m.cv;cv.width=130;cv.height=174;const c=cv.getContext('2d');c.save();if(dir===3){c.translate(130,0);c.scale(-1,1)}
+    c.drawImage(im,(turn%4)*p.w,0,p.w,p.h,(130-p.w)/2,174-p.h,p.w,p.h);c.restore()}
+  requestAnimationFrame(drawMini);
   pick(0);
+  window.addEventListener('keydown',e=>{if(!document.body.classList.contains('pick'))return;const n=LOOKS.length;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pick((cur+1)%n)}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pick((cur+n-1)%n)}
+    else if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();enter()}});
   // 店裡的背景音樂：進場時開始播，玩小遊戲時暫停
   // 音樂音量拉桿（店內 BGM 和香檳 call 的歌共用），小遊戲裡店內 BGM 自動降到一半以下
   const bgm=new Audio('assets/bgm_sleigh.mp3');bgm.loop=true;
@@ -414,20 +417,22 @@ body.mland #cgdiff [data-d]{padding:5px 0}
   window.BGM={pause:()=>bgm.pause(),resume:tryPlay,el:bgm,vol:()=>vol,duck:v=>{duck=v;apply()}};
   document.querySelectorAll('.musicvol').forEach(r=>r.oninput=()=>{const was=vol;vol=r.value/100;try{localStorage.setItem('mirage_xmas_bgm_vol2',vol)}catch(e){}apply();if(was<=0&&vol>0&&!(window.CG&&CG.rhythm&&CG.rhythm()))tryPlay()});
   apply();
-  document.getElementById('go').onclick=()=>{
-    setScreen('club');tryPlay();
+  function enter(){
+    if(pickEl.classList.contains('leave'))return;pickEl.classList.add('leave');
     document.getElementById('meimg').src=`assets/${LOOKS[cur].id}.webp`;
-    setTimeout(()=>CLUB.enter(LOOKS[cur]),400);
-  };
+    // 音樂要在點擊當下啟動，手機才放得出來
+    if(vol>0){const p=bgm.play();if(p)p.catch(()=>{})}
+    setTimeout(()=>{setScreen('club');pickEl.classList.remove('leave');setTimeout(()=>CLUB.enter(LOOKS[cur]),400)},420);
+  }
   window.addEventListener('click',e=>{if(performance.now()<(window.__ghostUntil||0)&&e.target.id!=='club'){e.stopPropagation();e.preventDefault()}},true);
   document.getElementById('back').onclick=()=>{setScreen('pick');bgm.pause()};
   // 手機：橫拿用 mland 版面；直拿進店裡時把整個畫面轉 90 度，強制橫向（forceland）
   function layout(){const b=document.body,phone=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<=520,
     port=innerHeight>innerWidth,club=b.classList.contains('club');
-    b.classList.toggle('mland',phone);b.classList.toggle('forceland',phone&&port);
+    b.classList.toggle('mland',phone);b.classList.toggle('vert',!phone&&innerHeight>innerWidth*1.05);b.classList.toggle('forceland',phone&&port);
     // --lw、--lh：橫向畫面的實際可見寬高（用 innerWidth/innerHeight，避開網址列造成的 100vh 誤差），強制橫向時對調
     const w=innerWidth,h=innerHeight,s=b.style,LW=phone&&port?h:w,LH=phone&&port?w:h;s.setProperty('--lw',LW+'px');s.setProperty('--lh',LH+'px');
-    // 地圖是 3:2，橫向手機兩側會空出一條；夠寬（58px 以上）就把按鈕、密語、頭像移過去
+    // 地圖是 3:2，橫向手機兩側會空出一條；夠寬（58px 以上）就把按鈕、頭像移過去
     const gut=Math.floor((LW-Math.min(LW,LH*1.5))/2);s.setProperty('--gut',gut+'px');b.classList.toggle('gutter',phone&&gut>=58)}
   function setScreen(s){const b=document.body;b.classList.remove('pick','club');b.classList.add(s);layout();window.scrollTo(0,0)}
   const tools=document.querySelector('.tools');document.getElementById('toolbtn').onclick=()=>tools.classList.toggle('open');
