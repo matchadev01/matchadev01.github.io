@@ -14,7 +14,7 @@
 <title>色戀營業中 聖誕公關店 試玩</title>
 <style>
 /* 字型：jf open 粉圓（SIL OFL 1.1，授權見 assets/round-OFL.txt），子集化後依授權改名 MirageRound */
-@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12222115") format("woff2");font-display:swap}
+@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12222204") format("woff2");font-display:swap}
 :root{--ink:#5a3a46;--soft:#9b7380;--pink:#ff7aa8;--pinkd:#e0517f;--red:#d8344c;--wood:#e9b9a4;--woodd:#c98e7a;--paper:#fffaf6}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -267,6 +267,13 @@ input[type=range]{accent-color:#e0356b;width:130px}input[type=checkbox]{accent-c
 .krow>span{flex:1}
 .krow button{font:inherit;min-width:calc(var(--u)*18);color:var(--c3);background:#fff;border:2px solid var(--c1);border-bottom-width:6px;border-radius:8px;padding:.3em .6em;cursor:pointer}
 .krow button.wait{background:#ffe08a}
+/* 對拍校正 */
+#cgsync,#cgkeys{z-index:9}
+#cgsynchit{--p:0;align-self:center;position:relative;font:inherit;width:clamp(86px,calc(var(--u)*19),150px);aspect-ratio:1;border:4px solid #fff;border-radius:50%;padding:0;color:#7a2048;cursor:pointer;touch-action:none;background:radial-gradient(circle at 50% 40%,#fffaf0,#ff9cc8);box-shadow:0 0 0 calc(3px + 12px*var(--p)*var(--p)) rgba(255,200,61,calc(.25 + .75*var(--p)*var(--p)))}
+#cgsynchit b{font-weight:400;font-size:clamp(24px,calc(var(--u)*5.4),44px)}
+#cgsynchit.hit{animation:syh .14s}@keyframes syh{0%{transform:scale(.92)}}
+.syrow{display:flex;gap:calc(var(--u)*2);align-items:center;justify-content:center;font-size:clamp(13px,calc(var(--u)*2.8),21px)}
+.syrow span{min-width:6em;text-align:center}.syrow b{font-weight:400;font-size:1.4em;color:#d62f55}
 /* 結算 */
 #cgres .res{position:relative;width:min(calc(var(--lw)*.92),calc(var(--u)*138));height:min(calc(var(--lh)*.95),max(calc(var(--u)*76),300px));color:#4a2030;--w:31%;animation:memin .25s ease-out}
 #cgres .lamp{left:5px;top:5px;bottom:5px;width:var(--w)}
@@ -334,23 +341,27 @@ body.vert .bd .spr{height:46%;left:46%}
         <button class="bd" data-d="easy" data-t="mao"><div class="bgp"></div><div class="in"><div class="spr"></div><div class="vn"><span class="o" aria-hidden="true">簡單</span>簡單</div><div class="cap"><i data-x></i></div></div><div class="bulb t"></div><div class="bulb d"></div></button>
         <button class="bd" data-d="normal" data-t="ren"><div class="bgp"></div><div class="in"><div class="spr"></div><div class="vn"><span class="o" aria-hidden="true">中等</span>中等</div><div class="cap"><i data-x></i></div></div><div class="bulb t"></div><div class="bulb d"></div></button>
         <button class="bd" data-d="hard" data-t="botan"><div class="bgp"></div><div class="in"><div class="spr"></div><div class="vn"><span class="o" aria-hidden="true">困難</span>困難</div><div class="cap"><i data-x></i></div></div><div class="bulb t"></div><div class="bulb d"></div></button>
-      </div><div class="side"><button id="cgdiffback" class="pbtn">回選單</button><button class="cgkeysbtn pconly cglink pbtn">按鍵設定</button></div></div>
+      </div><div class="side"><button id="cgdiffback" class="pbtn">回選單</button><button class="cgsyncbtn pbtn">對拍</button><button class="cgkeysbtn pconly cglink pbtn">按鍵設定</button></div></div>
       <div id="cgkeys" class="ov"><div class="cgbox sheet"><h3 class="nm"><b>按鍵設定</b></h3><p>點右邊的按鍵，再按想用的鍵</p>
         <div class="krow" data-t="botan"><div class="fc"><div class="spr"></div></div><span>牡丹</span><button data-k="0"></button></div><div class="krow" data-t="ren"><div class="fc"><div class="spr"></div></div><span>蓮</span><button data-k="1"></button></div><div class="krow" data-t="mao"><div class="fc"><div class="spr"></div></div><span>真央</span><button data-k="2"></button></div>
         <p>有路的圈圈：滑鼠沿路拖，鍵盤按住不放</p>
         <button id="cgkeyok" class="pbtn main">好了</button><button id="cgkeyreset" class="pbtn">恢復預設 D F J</button></div></div>
       <div id="cgpause" class="ov"><div class="cgbox sheet"><h3 class="nm"><b>暫停中</b></h3><button id="cgresume" class="pbtn main">繼續</button><button id="cgrestart" class="pbtn">重新開始</button><button id="cgquit" class="pbtn">換一個玩</button><button class="cgkeysbtn pconly pbtn">按鍵設定</button><label class="vol">音樂音量<input type="range" class="musicvol" min="0" max="100" step="5"></label><p class="pconly">按 Esc 或 P 也可以暫停、繼續</p></div></div>
+      <div id="cgsync" class="ov"><div class="cgbox sheet"><h3 class="nm"><b>對拍</b></h3><p>跟著答答聲按 8 下，換耳機要重調</p>
+        <button id="cgsynchit" aria-label="跟著聲音按"><b>8</b></button>
+        <div class="syrow"><button class="pbtn" data-s="-5" aria-label="減 5 毫秒">−</button><span><b id="cgsyncval">0</b> 毫秒</span><button class="pbtn" data-s="5" aria-label="加 5 毫秒">＋</button></div>
+        <div class="syrow"><button id="cgsync0" class="pbtn">歸零</button><button id="cgsyncok" class="pbtn main">好了</button></div></div></div>
       <div id="cgres" class="ov"><div class="res sheet" data-t="botan"><div class="lamp"></div><div class="port"><div class="spr"></div></div>
         <div class="rt"><h3></h3><div class="score"></div><div class="sts"></div><div class="sayl"></div><div class="acts"><button id="cgagain" class="pbtn main">再玩一次</button><button id="cgother" class="pbtn">換一個玩</button></div></div></div></div>
     </div>
   </section>
 </main>
-<script src="sfx.js?v=12222115"></script>
-<script src="looks.js?v=12222115"></script>
-<script src="memories.js?v=12222115"></script>
-<script src="memory_ui.js?v=12222115"></script>
-<script src="club.js?v=12222115"></script>
-<script src="champagne.js?v=12222115"></script>
+<script src="sfx.js?v=12222204"></script>
+<script src="looks.js?v=12222204"></script>
+<script src="memories.js?v=12222204"></script>
+<script src="memory_ui.js?v=12222204"></script>
+<script src="club.js?v=12222204"></script>
+<script src="champagne.js?v=12222204"></script>
 <script>
 (()=>{
   let cur=-1;
