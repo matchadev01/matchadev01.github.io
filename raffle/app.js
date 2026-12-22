@@ -43,6 +43,27 @@ function renderList(left){
 }
 renderList();
 
+
+/* ---------- 跑馬燈 ---------- */
+// 正式版從後台抓最近的大獎名單；小樣先記在 localStorage
+const BIG = 3; // 三獎以上算大獎
+function mask(id){ const a = [...id]; if (a.length <= 2) return a[0] + '*'; if (a.length <= 4) return a[0] + '*'.repeat(a.length - 2) + a[a.length - 1]; return a.slice(0, 2).join('') + '*'.repeat(Math.min(4, a.length - 3)) + a[a.length - 1]; }
+function winners(){ try { return JSON.parse(localStorage.getItem('raffleMockWins')) || []; } catch { return []; } }
+function addWinner(id, tier){ const w = winners(); w.unshift({ id: mask(id), tier, at: Date.now() }); try { localStorage.setItem('raffleMockWins', JSON.stringify(w.slice(0, 20))); } catch {} }
+function renderTicker(left){
+  left = left || Mock.left() || { 5: 1, 4: 1, 3: 3, 2: 10, 1: 35 };
+  const items = winners().map(w => `<span>★ 恭喜 <em>${w.id}</em> 烤出 <em class="w${w.tier}">${TIERS[w.tier].name} ${fmt(TIERS[w.tier].amt)} 翅</em>！</span>`);
+  const total = Object.values(left).reduce((a, b) => a + b, 0);
+  if (left[5] > 0) items.push(`<span>頭獎 <em class="w5">50,000 翅</em> 還在烤箱裡，誰會把它烤出來？</span>`);
+  if (left[4] > 0) items.push(`<span>二獎 <em class="w4">30,000 翅</em> 還沒出爐</span>`);
+  items.push(`<span>烤箱裡還剩 <em>${total}</em> 份獎品</span>`);
+  const run = $('run');
+  run.innerHTML = items.join('');
+  run.style.setProperty('--dur', Math.max(14, items.length * 7) + 's');
+  run.style.animation = 'none'; void run.offsetWidth; run.style.animation = '';
+}
+renderTicker();
+
 /* ---------- 特效層（three.js 背景載入） ---------- */
 let vfx = null;
 const vfxReady = import('./vfx.js').then(m => { if (m.init($('fx'))) vfx = m; }).catch(e => console.warn('vfx 載入失敗', e));
@@ -126,6 +147,9 @@ function showCard(id, res){
   setTimeout(() => RSND.reveal(n), 1150);
   confetti(n);
   renderList(res.left);
+  if (n >= BIG) addWinner(id, n);
+  setTimeout(() => { renderTicker(res.left); if (n >= BIG) $('ticker').classList.add('hot'); }, 1500);
+  $('ticker').classList.remove('hot');
 }
 
 function confetti(n){
