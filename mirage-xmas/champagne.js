@@ -452,7 +452,7 @@ const Osu={
          else{const a=R()*6.28,gp=tt-pt,d=gp<.4?142+R()*24:gp<.9?165+R()*50:185+R()*70;x=px+Math.cos(a)*d;y=py+Math.sin(a)*d}
          x=Math.max(80,Math.min(W-80,Math.max(cx-200,Math.min(cx+200,x))));y=Math.max(130,Math.min(420,y));tries++}
       while(px!=null&&(Math.hypot(x-px,y-py)<140||(qx!=null&&Math.hypot(x-qx,y-qy)<130))&&tries<24);
-      pt=tt;const n={t:tt,x,y,owner,num:j,hit:null,type};this.max+=3;qx=px;qy=py;px=x;py=y;
+      pt=tt;const n={t:tt,x,y,owner,hit:null,type};this.max+=3;qx=px;qy=py;px=x;py=y;
       if(type==='f')n.dir=DIRS[dir];
       if(type==='d'){// 自己滑的路：往畫面中間方向彎過去，越長越遠
         const dist=Math.min(280,140+dur*130),ang=Math.atan2(300-y,W/2-x)+(R()-.5)*1.6;
@@ -638,7 +638,7 @@ const Osu={
           ctx.beginPath();ctx.moveTo(34,0);ctx.lineTo(4,-26);ctx.lineTo(4,-11);ctx.lineTo(-28,-11);ctx.lineTo(-28,11);ctx.lineTo(4,11);ctx.lineTo(4,26);ctx.closePath();ctx.fill();
           // 箭頭外面的提示：往外的小三角
           ctx.fillStyle='#fff';ctx.globalAlpha*=.8+.2*Math.sin(t*12);ctx.beginPath();ctx.moveTo(this.R+26,0);ctx.lineTo(this.R+10,-12);ctx.lineTo(this.R+10,12);ctx.closePath();ctx.fill();ctx.restore()}
-      else text(this.pc?keyName(this.KEYS[n.owner]):String(n.num),n.x,n.y+2,this.pc?(keyName(this.KEYS[n.owner]).length>1?24:40):34,'#7a2048');
+      else if(this.pc)text(keyName(this.KEYS[n.owner]),n.x,n.y+2,keyName(this.KEYS[n.owner]).length>1?24:40,'#7a2048');
       if(n.path&&!n.hit){const lb='滑',bx=n.x+this.R*.8,by=n.y-this.R*.8;ctx.fillStyle='#7a2048';rr(bx-(lb.length*11+8),by-15,lb.length*22+16,30,15);ctx.fill();text(lb,bx,by+1,18,'#fff','center',0)}
       // 縮小的金框
       if(d>0){const rr2=this.R*(1+2.2*d/this.AR),now=d<.14;ctx.strokeStyle=now?'#fff':'#ffd25a';ctx.lineWidth=now?7:4;
