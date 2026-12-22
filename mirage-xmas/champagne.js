@@ -447,18 +447,23 @@ const Osu={
     for(const [k,tt,type,dur,dir] of CHARTS[this.diff]||CHART){
       if(k!==lastK){lastK=k;j=0}j++;
       const call=CALLS[k>>1],si=LANES.findIndex(l=>l.who===call[0]),R=rng(Math.round(tt*1000));
-      const owner=si>=0?si:(j%3),cx=STAGE[owner].x;let x,y,tries=0;
-      do{if(px==null||(si<0&&owner!==this.notes[this.notes.length-1].owner)){x=cx+(R()-.5)*240;y=150+R()*230}
-         else{const a=R()*6.28,gp=tt-pt,d=gp<.4?142+R()*24:gp<.9?165+R()*50:185+R()*70;x=px+Math.cos(a)*d;y=py+Math.sin(a)*d}
-         x=Math.max(80,Math.min(W-80,Math.max(cx-200,Math.min(cx+200,x))));y=Math.max(130,Math.min(420,y));tries++}
-      while(px!=null&&(Math.hypot(x-px,y-py)<140||(qx!=null&&Math.hypot(x-qx,y-qy)<130))&&tries<24);
-      pt=tt;const n={t:tt,x,y,owner,hit:null,type};this.max+=3;qx=px;qy=py;px=x;py=y;
+      const owner=si>=0?si:(j%3),cx=STAGE[owner].x;
+      // 位置：同時會出現在畫面上的圈圈和滑的路都不能碰到。先試很多個位置，挑不會疊、離上一顆距離剛好、又不急轉彎的
+      const near=this.notes.filter(o=>o.t+(o.path?o.path.dur:0)>tt-1.45),gp=tt-pt,want=gp<.4?155:gp<.9?185:225,dist=type==='d'?Math.min(280,140+dur*130):0;
+      let bs=null;for(let a=0;a<420;a++){
+        const wide=a>200?330:220,x=Math.max(80,Math.min(W-80,cx+(R()-.5)*2*wide)),y=130+R()*320;if(x<250&&y<195)continue;
+        const c={x,y,pts:[[x,y,this.R]]};
+        if(type==='d'){const an=R()*6.283,x2=x+Math.cos(an)*dist,y2=y+Math.sin(an)*dist;if(x2<90||x2>W-90||y2<140||y2>450||(x2<250&&y2<195))continue;
+          const mx=(x+x2)/2,my=(y+y2)/2,nl=dist||1,bend=(R()<.5?-1:1)*(40+R()*50);
+          c.path={dur,x0:x,y0:y,x2,y2,cx:mx-(y2-y)/nl*bend,cy:my+(x2-x)/nl*bend,prog:0};if(c.path.cy<110||c.path.cy>480)continue;for(let u=1;u<=12;u++){const b=this.sp(c.path,u/12);c.pts.push([b.x,b.y,this.R*.8])}}
+        // 最擠的地方還差多少（負的就是疊到）；快要同時按的看得最重
+        let hit=0;for(const o of near){const late=tt-(o.t+(o.path?o.path.dur:0));let m=99;for(const q of o.pts)for(const r of c.pts)m=Math.min(m,Math.hypot(q[0]-r[0],q[1]-r[1])-q[2]-r[2]-8);if(m<0)hit+=-m*(late<1?6:late<1.25?2:1)}
+        let s=hit*10;if(px!=null){const d=Math.hypot(x-px,y-py);s+=Math.abs(d-want)*.6;
+          if(qx!=null){const v=((px-qx)*(x-px)+(py-qy)*(y-py))/((Math.hypot(px-qx,py-qy)*d)||1);if(v<-.2)s+=(-.2-v)*90}}
+        s+=Math.abs(x-cx)*.08;if(!bs||s<bs.s)bs={...c,s}}
+      const {x,y}=bs;pt=tt;const n={t:tt,x,y,owner,hit:null,type,pts:bs.pts};this.max+=3;qx=px;qy=py;px=x;py=y;
       if(type==='f')n.dir=DIRS[dir];
-      if(type==='d'){// 自己滑的路：往畫面中間方向彎過去，越長越遠
-        const dist=Math.min(280,140+dur*130),ang=Math.atan2(300-y,W/2-x)+(R()-.5)*1.6;
-        let x2=x+Math.cos(ang)*dist,y2=y+Math.sin(ang)*dist;x2=Math.max(90,Math.min(W-90,x2));y2=Math.max(140,Math.min(430,y2));
-        const mx=(x+x2)/2,my=(y+y2)/2,nx=-(y2-y),ny=x2-x,nl=Math.hypot(nx,ny)||1,bend=(R()<.5?-1:1)*(40+R()*50);
-        n.path={dur,x0:x,y0:y,x2,y2,cx:mx+nx/nl*bend,cy:my+ny/nl*bend,prog:0};this.max+=3;px=x2;py=y2}
+      if(bs.path){n.path=bs.path;this.max+=3;qx=x;qy=y;px=bs.path.x2;py=bs.path.y2}
       this.notes.push(n);
     }
     // 滑的時候中間每一拍也有鈴聲，節奏才不會斷
