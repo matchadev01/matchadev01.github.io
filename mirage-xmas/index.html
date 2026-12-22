@@ -14,7 +14,7 @@
 <title>色戀營業中 聖誕公關店 試玩</title>
 <style>
 /* 字型：jf open 粉圓（SIL OFL 1.1，授權見 assets/round-OFL.txt），子集化後依授權改名 MirageRound */
-@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12221752") format("woff2");font-display:swap}
+@font-face{font-family:"MirageRound";src:url("assets/round.woff2?v=12222049") format("woff2");font-display:swap}
 :root{--ink:#5a3a46;--soft:#9b7380;--pink:#ff7aa8;--pinkd:#e0517f;--red:#d8344c;--wood:#e9b9a4;--woodd:#c98e7a;--paper:#fffaf6}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -186,14 +186,14 @@ body.talking:not(.gutter) #me,body.talking:not(.gutter) #hud{display:none}
 .memcard{position:relative;width:min(calc(var(--lw)*.9),calc(var(--u)*128));height:min(calc(var(--lh)*.93),max(calc(var(--u)*75),316px));color:#4a2030;animation:memin .22s ease-out;--w:39%}
 @keyframes memin{from{transform:translateY(12px) scale(.97);opacity:0}}
 .memcard .lamp{left:5px;top:5px;bottom:5px;width:var(--w)}
-#memimgs{position:absolute;left:2%;top:0;bottom:0;width:calc(var(--w) - 1%);display:flex;align-items:center;justify-content:center}
+#memimgs{position:absolute;left:2%;top:0;bottom:0;width:calc(var(--w) - 1%);display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center}
 #memimgs i{flex:none;display:block;background:#fff;padding:5% 5% 15%;width:74%;transform:rotate(-4deg);box-shadow:0 5px 0 rgba(0,0,0,.22)}
-#memimgs i span{display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(#fdeef4,#f6d9e6);overflow:hidden}
-#memimgs img{max-width:88%;max-height:88%;width:88%;height:88%;object-fit:contain}
-#memimgs i:not(:only-child){width:45%;margin:0 -6%}
-#memimgs i:nth-child(1):not(:only-child){transform:rotate(-9deg) translateY(-34%)}
-#memimgs i:nth-child(2){transform:rotate(3deg) translateY(28%);z-index:1}
-#memimgs i:nth-child(3){transform:rotate(9deg) translateY(-26%)}
+#memimgs i span{display:block;position:relative;aspect-ratio:1;background:linear-gradient(#fdeef4,#f6d9e6);overflow:hidden}
+#memimgs img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain}
+#memimgs i:not(:only-child){width:43%;margin:0 1% 2%}
+#memimgs i:nth-child(1):not(:only-child){transform:translateX(6%) rotate(-5deg)}
+#memimgs i:nth-child(2){transform:translate(6%,3%) rotate(4deg)}
+#memimgs i:nth-child(3){transform:translateX(-4%) rotate(-2deg)}
 .memtx{position:absolute;left:calc(var(--w) + 5%);right:5.5%;top:0;bottom:0;padding:calc(var(--u)*5.5) 0 calc(var(--u)*4);display:flex;flex-direction:column}
 #memtitle{font-size:clamp(18px,calc(var(--u)*5.2),42px);line-height:1.15;color:var(--c3)}
 .memhd{display:flex;align-items:center;flex-wrap:wrap;gap:.3em 1em;margin-bottom:calc(var(--u)*2.6);padding-right:2em}
@@ -339,12 +339,12 @@ body.vert .bd .spr{height:46%;left:46%}
     </div>
   </section>
 </main>
-<script src="sfx.js?v=12221752"></script>
-<script src="looks.js?v=12221752"></script>
-<script src="memories.js?v=12221752"></script>
-<script src="memory_ui.js?v=12221752"></script>
-<script src="club.js?v=12221752"></script>
-<script src="champagne.js?v=12221752"></script>
+<script src="sfx.js?v=12222049"></script>
+<script src="looks.js?v=12222049"></script>
+<script src="memories.js?v=12222049"></script>
+<script src="memory_ui.js?v=12222049"></script>
+<script src="club.js?v=12222049"></script>
+<script src="champagne.js?v=12222049"></script>
 <script>
 (()=>{
   let cur=-1;
