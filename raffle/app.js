@@ -15,7 +15,7 @@ const root = document.documentElement.style;
 
 /* ---------- 後台 ---------- */
 // API：Google 試算表 Apps Script 網頁應用程式的網址。空白或網址加 ?test 時用假的後台（可以指定獎項、一直抽）
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbwA5VfTqKGPr0_CX1UGKC23EhrpjjIoV6vPVWU1wuMSxA8wmzl0v8QVGu2Zrv0HsNLc/exec';
 const TEST = !API || new URLSearchParams(location.search).has('test');
 const FULL = { 5: 1, 4: 1, 3: 3, 2: 10, 1: 35 };
 const BIG = 3; // 三獎以上上跑馬燈

@@ -1,6 +1,6 @@
 /**
  * 色戀營業中 100K 抹茶烤箱抽獎：後台
- * 放在 Google 試算表的 Apps Script，發布成「網頁應用程式」，存取權選「所有人」。
+ * 獨立的 Apps Script 專案，用 SHEET_ID 開試算表；發布成「網頁應用程式」，執行身分選自己，存取權選「所有人」。
  *
  * 試算表會自動建兩個分頁：
  *   抽獎紀錄：每抽一次多一列（時間、鴨答ID、號碼、獎項、翅膀、比對用ID）
@@ -16,6 +16,7 @@ const PRIZES = {
   2: { name: '四獎', amt: 5000, count: 10 },
   1: { name: '五獎', amt: 2000, count: 35 },
 };
+const SHEET_ID = '1yhTMbuAlNbais6jdCI8TBtaXPQXaSe_YNv_WhFEdhrg';
 const LOG = '抽獎紀錄';
 const CONF = '設定';
 const BIG = 3; // 三獎以上上跑馬燈
@@ -32,7 +33,7 @@ function doGet(e) {
 }
 
 function ensure_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let log = ss.getSheetByName(LOG);
   if (!log) {
     log = ss.insertSheet(LOG);
