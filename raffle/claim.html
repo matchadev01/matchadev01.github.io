@@ -228,7 +228,7 @@ $('go').addEventListener('click', async () => {
     }
     let r;
     try {
-      const resp = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      const resp = await fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       r = await resp.json();
     } catch (e) { r = { ok: false, reason: 'net' }; }
     if (r.ok){

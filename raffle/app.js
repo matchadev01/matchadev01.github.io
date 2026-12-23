@@ -41,7 +41,7 @@ const Mock = {
 };
 const Live = {
   async get(q){
-    const r = await fetch(`${API}?${q}&_=${Date.now()}`, { cache: 'no-store' });
+    const r = await fetch(`${API}?${q}&_=${Date.now()}`, { cache: 'no-store', credentials: 'omit' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   },
