@@ -5,7 +5,7 @@ const TIERS = {
   4: { name: '二獎', amt: 30000, count: 2, color: '#ffc93c', stars: 4 },
   3: { name: '三獎', amt: 10000, count: 3, color: '#b07cff', stars: 3 },
   2: { name: '四獎', amt: 5000, count: 10, color: '#ff8fc4', stars: 2 },
-  1: { name: '五獎', amt: 2000, count: 35, color: '#ff4d6d', stars: 1 },
+  1: { name: '五獎', amt: 2000, count: 34, color: '#ff4d6d', stars: 1 },
 };
 // 烤箱光一路升級的顏色（五獎紅、四獎粉、三獎紫、二獎金、頭獎彩虹）
 const GLOW = { 1: '#ff5c7a', 2: '#ff9ad0', 3: '#b98bff', 4: '#ffd34d', 5: '#ff7ab8' };
@@ -17,7 +17,7 @@ const root = document.documentElement.style;
 // API：Google 試算表 Apps Script 網頁應用程式的網址。空白或網址加 ?test 時用假的後台（可以指定獎項、一直抽）
 const API = 'https://script.google.com/macros/s/AKfycbwA5VfTqKGPr0_CX1UGKC23EhrpjjIoV6vPVWU1wuMSxA8wmzl0v8QVGu2Zrv0HsNLc/exec';
 const TEST = !API || new URLSearchParams(location.search).has('test');
-const FULL = { 5: 1, 4: 2, 3: 3, 2: 10, 1: 35 };
+const FULL = { 5: 1, 4: 2, 3: 3, 2: 10, 1: 34 };
 const BIG = 3; // 三獎以上上跑馬燈
 function mask(id){ const a = [...id]; if (a.length <= 2) return a[0] + '*'; if (a.length <= 4) return a[0] + '*'.repeat(a.length - 2) + a[a.length - 1]; return a.slice(0, 2).join('') + '*'.repeat(Math.min(4, a.length - 3)) + a[a.length - 1]; }
 const ls = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -71,7 +71,7 @@ function renderTicker(){
   if (!state.open && state.notice) items.push(`<span>⏰ <em>${esc(state.notice)}</em></span>`);
   state.wins.forEach(w => items.push(`<span>★ 恭喜 <em>${esc(w.id)}</em> 烤出 <em class="w${w.tier}">${TIERS[w.tier].name} ${fmt(TIERS[w.tier].amt)} 翅</em>！</span>`));
   const total = Object.values(left).reduce((a, b) => a + b, 0);
-  if (!total) items.push('<span>51 份獎品全部出爐了，謝謝大家！還沒抽到的可以登記候補</span>');
+  if (!total) items.push('<span>50 份獎品全部出爐了，謝謝大家！還沒抽到的可以登記候補</span>');
   else {
     if (left[5] > 0) items.push(`<span>頭獎 <em class="w5">50,000 翅</em> 還在烤箱裡，誰會把它烤出來？</span>`);
     if (left[4] > 0) items.push(`<span>二獎 <em class="w4">30,000 翅</em> 還沒出爐</span>`);
@@ -109,7 +109,7 @@ function syncGo(){
   const total = Object.values(state.left).reduce((a, b) => a + b, 0);
   if (!state.open){ go.disabled = true; go.textContent = '尚未開放'; $('hint').textContent = state.notice || '還沒開放抽獎喔'; return; }
   if (state.lockDevice && !TEST && ls.get('raffleMine', null)){ go.disabled = true; go.textContent = '這台裝置抽過了'; $('hint').textContent = '每台裝置只能抽一次。按下面「再看一次我的獎卡」可以重新截圖。'; return; }
-  if (!total){ go.textContent = '登記候補'; $('hint').textContent = '51 份獎品都出爐了。輸入鴨答 ID 可以登記候補，有人沒通過驗證時，抹茶會從候補名單重抽，抽中會另外通知。'; go.disabled = !input.value.trim(); return; }
+  if (!total){ go.textContent = '登記候補'; $('hint').textContent = '50 份獎品都出爐了。輸入鴨答 ID 可以登記候補，有人沒通過驗證時，抹茶會從候補名單重抽，抽中會另外通知。'; go.disabled = !input.value.trim(); return; }
   go.textContent = '開始烘烤！'; $('hint').textContent = '每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。';
   go.disabled = !input.value.trim();
 }
@@ -201,7 +201,7 @@ const WHY = {
   used: '這個鴨答 ID 已經抽過了喔',
   device: '這台裝置已經抽過了，每台裝置只能抽一次',
   closed: '還沒開放抽獎喔',
-  soldout: '51 份獎品剛好全部出爐了！已經幫你登記候補，有人沒通過驗證時會從候補名單重抽',
+  soldout: '50 份獎品剛好全部出爐了！已經幫你登記候補，有人沒通過驗證時會從候補名單重抽',
   wait: '已經幫你登記候補了！有人沒通過驗證時會從候補名單重抽，抽中會另外通知',
   busy: '排隊的人有點多，請再按一次',
   badid: 'ID 好像怪怪的，再檢查一下',
