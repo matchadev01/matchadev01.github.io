@@ -168,6 +168,13 @@ body.drawing .sample{display:none}
 body.drawing .test{opacity:0;pointer-events:none}
 
 
+.toast{position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));z-index:90;transform:translate(-50%,-20px);opacity:0;pointer-events:none;font:900 14px/1.4 'Noto Sans TC';background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:10px 16px;transition:opacity .25s,transform .25s;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mine{display:block;margin:10px auto 0;font:700 13px/1 'Noto Sans TC';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.mine[hidden],.btn[hidden]{display:none}
+.prow.out{opacity:.45}
+.prow.out .left{text-decoration:line-through}
+body.drawing .mine{display:none}
 /* ---------- 響應式 ---------- */
 .layout{display:block}
 @media (min-width:640px) and (orientation:portrait){
@@ -291,7 +298,8 @@ body.drawing .test{opacity:0;pointer-events:none}
 <section class="form" id="form">
   <div class="field"><label for="cid">鴨答 ID</label><input id="cid" placeholder="例如 Matcha_" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   <button class="go" id="go" type="button" disabled>開始烘烤！</button>
-  <p class="hint">每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。</p>
+  <p class="hint" id="hint">每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。</p>
+  <button class="mine" id="mine" type="button" hidden>再看一次我的獎卡</button>
 </section>
 
 <section class="prizes">
@@ -305,7 +313,7 @@ body.drawing .test{opacity:0;pointer-events:none}
 </section>
 
 <section class="test" id="test">
-  小樣測試區（正式版會拿掉）：選一個獎項再按「開始烘烤」，可以預覽每一種開獎演出。現在還沒接後台，可以一直抽。
+  測試區：選一個獎項再按「開始烘烤」，可以預覽每一種開獎演出，可以一直抽。這裡用的是假的後台，不會寫進試算表。
   <div class="row" id="tbtns">
     <button data-t="0" class="on">隨機</button><button data-t="1">五獎</button><button data-t="2">四獎</button><button data-t="3">三獎</button><button data-t="4">二獎</button><button data-t="5">頭獎</button>
   </div>
@@ -316,6 +324,7 @@ body.drawing .test{opacity:0;pointer-events:none}
 <canvas id="fx"></canvas>
 <div class="confetti" id="confetti"></div>
 <div class="flash" id="flash"></div>
+<div class="toast" id="toast" role="status"></div>
 <section class="reveal" id="reveal" aria-live="polite">
   <div class="card" id="card">
     <div class="art"></div>
@@ -334,7 +343,7 @@ body.drawing .test{opacity:0;pointer-events:none}
     <p>請截圖保存這張卡。<br>領獎時要回傳號碼和聊天室截圖。</p>
     <div class="row">
       <a class="btn g" id="formBtn" href="#" onclick="alert('領獎表單還在準備中');return false;">去填領獎表單</a>
-      <button class="btn" id="again" type="button">再抽一次（小樣）</button>
+      <button class="btn" id="again" type="button" hidden>再抽一次（測試）</button><button class="btn" id="close" type="button">回到烤箱</button>
     </div>
   </div>
 </section>

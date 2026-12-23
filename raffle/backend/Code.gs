@@ -1,0 +1,145 @@
+/**
+ * 色戀營業中 100K 抹茶烤箱抽獎：後台
+ * 放在 Google 試算表的 Apps Script，發布成「網頁應用程式」，存取權選「所有人」。
+ *
+ * 試算表會自動建兩個分頁：
+ *   抽獎紀錄：每抽一次多一列（時間、鴨答ID、號碼、獎項、翅膀、比對用ID）
+ *   設定：B1 打勾才開放抽獎；B2 是還沒開放時顯示在網頁上的公告
+ *
+ * 正式開始前，把「抽獎紀錄」第 2 列以下的測試資料整列刪掉就能歸零。
+ */
+
+const PRIZES = {
+  5: { name: '頭獎', amt: 50000, count: 1 },
+  4: { name: '二獎', amt: 30000, count: 1 },
+  3: { name: '三獎', amt: 10000, count: 3 },
+  2: { name: '四獎', amt: 5000, count: 10 },
+  1: { name: '五獎', amt: 2000, count: 35 },
+};
+const LOG = '抽獎紀錄';
+const CONF = '設定';
+const BIG = 3; // 三獎以上上跑馬燈
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  let out;
+  try {
+    out = p.a === 'draw' ? draw_(p.id) : status_();
+  } catch (err) {
+    out = { ok: false, reason: 'error', msg: String(err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function ensure_() {
+  const ss = SpreadsheetApp.getActive();
+  let log = ss.getSheetByName(LOG);
+  if (!log) {
+    log = ss.insertSheet(LOG);
+    log.appendRow(['時間', '鴨答ID', '號碼', '獎項', '翅膀', '比對用ID']);
+    log.setFrozenRows(1);
+    log.getRange('A:A').setNumberFormat('yyyy/mm/dd hh:mm:ss');
+    log.getRange('B:C').setNumberFormat('@');
+    log.getRange('F:F').setNumberFormat('@');
+  }
+  let conf = ss.getSheetByName(CONF);
+  if (!conf) {
+    conf = ss.insertSheet(CONF);
+    conf.getRange('A1:B3').setValues([
+      ['開放抽獎', false],
+      ['公告', '開放時間稍後公布，敬請期待！'],
+      ['說明', 'B1 打勾就開放抽獎，取消打勾就暫停。B2 是還沒開放時網頁上顯示的文字。'],
+    ]);
+    conf.getRange('B1').insertCheckboxes();
+    conf.setColumnWidth(2, 420);
+  }
+  return { log, conf };
+}
+
+function rows_(log) {
+  const n = log.getLastRow();
+  if (n < 2) return [];
+  return log.getRange(2, 1, n - 1, 6).getValues().filter(r => r[1] !== '');
+}
+
+const NAME2TIER = Object.fromEntries(Object.entries(PRIZES).map(([t, v]) => [v.name, +t]));
+
+function left_(rows) {
+  const left = {};
+  for (const t in PRIZES) left[t] = PRIZES[t].count;
+  rows.forEach(r => { const t = NAME2TIER[r[3]]; if (t) left[t]--; });
+  for (const t in left) left[t] = Math.max(0, left[t]);
+  return left;
+}
+
+function norm_(id) {
+  return String(id).trim().replace(/^@/, '').replace(/\s+/g, '').toLowerCase();
+}
+
+function mask_(id) {
+  const a = Array.from(String(id));
+  if (a.length <= 2) return a[0] + '*';
+  if (a.length <= 4) return a[0] + '*'.repeat(a.length - 2) + a[a.length - 1];
+  return a.slice(0, 2).join('') + '*'.repeat(Math.min(4, a.length - 3)) + a[a.length - 1];
+}
+
+function wins_(rows) {
+  return rows
+    .filter(r => (NAME2TIER[r[3]] || 0) >= BIG)
+    .reverse()
+    .slice(0, 20)
+    .map(r => ({ id: mask_(r[1]), tier: NAME2TIER[r[3]] }));
+}
+
+function status_() {
+  const { log, conf } = ensure_();
+  const rows = rows_(log);
+  return {
+    ok: true,
+    open: conf.getRange('B1').getValue() === true,
+    notice: String(conf.getRange('B2').getValue() || ''),
+    left: left_(rows),
+    wins: wins_(rows),
+    drawn: rows.length,
+  };
+}
+
+function draw_(rawId) {
+  const id = String(rawId || '').trim();
+  if (!id || id.length > 40) return { ok: false, reason: 'badid' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, reason: 'busy' };
+  try {
+    const { log, conf } = ensure_();
+    if (conf.getRange('B1').getValue() !== true) {
+      return { ok: false, reason: 'closed', notice: String(conf.getRange('B2').getValue() || '') };
+    }
+    const rows = rows_(log);
+    const key = norm_(id);
+    if (rows.some(r => String(r[5]) === key)) return { ok: false, reason: 'used' };
+
+    const left = left_(rows);
+    const pool = [];
+    for (const t in left) for (let i = 0; i < left[t]; i++) pool.push(+t);
+    if (!pool.length) return { ok: false, reason: 'soldout', left };
+
+    const tier = pool[Math.floor(Math.random() * pool.length)];
+    const usedNo = new Set(rows.map(r => String(r[2])));
+    let no;
+    do { no = String(1000 + Math.floor(Math.random() * 9000)); } while (usedNo.has(no));
+
+    const safe = /^[=+\-@]/.test(id) ? "'" + id : id;
+    log.appendRow([new Date(), safe, no, PRIZES[tier].name, PRIZES[tier].amt, key]);
+    SpreadsheetApp.flush();
+    left[tier]--;
+    rows.push([null, id, no, PRIZES[tier].name, PRIZES[tier].amt, key]);
+    return { ok: true, tier, no, left, wins: wins_(rows) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 在編輯器手動執行一次，會先建好兩個分頁並跳出授權
+function setup() {
+  ensure_();
+}

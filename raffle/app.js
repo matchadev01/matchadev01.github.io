@@ -13,56 +13,89 @@ const fmt = n => n.toLocaleString('en-US');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const root = document.documentElement.style;
 
-/* ---------- 後台（小樣先用假的） ---------- */
-// 正式版會換成呼叫 Google 試算表後台：送出 ID，回傳 {no, tier} 或已抽過、已抽完
+/* ---------- 後台 ---------- */
+// API：Google 試算表 Apps Script 網頁應用程式的網址。空白或網址加 ?test 時用假的後台（可以指定獎項、一直抽）
+const API = '';
+const TEST = !API || new URLSearchParams(location.search).has('test');
+const FULL = { 5: 1, 4: 1, 3: 3, 2: 10, 1: 35 };
+const BIG = 3; // 三獎以上上跑馬燈
+function mask(id){ const a = [...id]; if (a.length <= 2) return a[0] + '*'; if (a.length <= 4) return a[0] + '*'.repeat(a.length - 2) + a[a.length - 1]; return a.slice(0, 2).join('') + '*'.repeat(Math.min(4, a.length - 3)) + a[a.length - 1]; }
+const ls = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
 let forceTier = 0;
 const Mock = {
-  left(){ try { return JSON.parse(localStorage.getItem('raffleMockLeft')) || null; } catch { return null; } },
+  async status(){ return { ok: true, open: true, notice: '', left: ls.get('raffleMockLeft', { ...FULL }), wins: ls.get('raffleMockWins', []) }; },
   async draw(id){
     await wait(300);
-    let left = this.left() || { 5: 1, 4: 1, 3: 3, 2: 10, 1: 35 };
+    let left = ls.get('raffleMockLeft', { ...FULL });
     let tier = forceTier;
-    if (!tier){
-      const pool = []; for (const t in left) for (let i = 0; i < left[t]; i++) pool.push(+t);
-      if (!pool.length){ left = { 5: 1, 4: 1, 3: 3, 2: 10, 1: 35 }; for (const t in left) for (let i = 0; i < left[t]; i++) pool.push(+t); }
-      tier = pool[Math.floor(Math.random() * pool.length)];
-    }
+    const pool = []; for (const t in left) for (let i = 0; i < left[t]; i++) pool.push(+t);
+    if (!pool.length){ left = { ...FULL }; for (const t in left) for (let i = 0; i < left[t]; i++) pool.push(+t); }
+    if (!tier) tier = pool[Math.floor(Math.random() * pool.length)];
     if (left[tier] > 0) left[tier]--;
-    try { localStorage.setItem('raffleMockLeft', JSON.stringify(left)); } catch {}
-    return { ok: true, tier, no: String(1000 + Math.floor(Math.random() * 9000)), left };
+    ls.set('raffleMockLeft', left);
+    const wins = ls.get('raffleMockWins', []);
+    if (tier >= BIG){ wins.unshift({ id: mask(id), tier }); ls.set('raffleMockWins', wins.slice(0, 20)); }
+    return { ok: true, tier, no: String(1000 + Math.floor(Math.random() * 9000)), left, wins: wins.slice(0, 20) };
   },
 };
+const Live = {
+  async get(q){
+    const r = await fetch(`${API}?${q}&_=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  },
+  status(){ return this.get('a=status'); },
+  draw(id){ return this.get('a=draw&id=' + encodeURIComponent(id)); },
+};
+const Backend = TEST ? Mock : Live;
+let state = { open: true, notice: '', left: { ...FULL }, wins: [] };
 
-function renderList(left){
-  left = left || Mock.left() || {};
+function renderList(){
+  const left = state.left;
   $('plist').innerHTML = [5, 4, 3, 2, 1].map(t => {
     const T = TIERS[t], l = left[t] ?? T.count;
     const dot = t === 5 ? 'background:conic-gradient(#ff5fa2,#ffd84d,#7dffb0,#5ee0ff,#b98bff,#ff5fa2)' : `background:${T.color}`;
-    return `<div class="prow"><span class="dot" style="${dot}"></span><b>${T.name}</b><span class="amt">${fmt(T.amt)} 翅</span><span class="left">剩 ${l} / ${T.count}</span></div>`;
+    return `<div class="prow${l ? '' : ' out'}"><span class="dot" style="${dot}"></span><b>${T.name}</b><span class="amt">${fmt(T.amt)} 翅</span><span class="left">剩 ${l} / ${T.count}</span></div>`;
   }).join('');
 }
-renderList();
-
 
 /* ---------- 跑馬燈 ---------- */
-// 正式版從後台抓最近的大獎名單；小樣先記在 localStorage
-const BIG = 3; // 三獎以上算大獎
-function mask(id){ const a = [...id]; if (a.length <= 2) return a[0] + '*'; if (a.length <= 4) return a[0] + '*'.repeat(a.length - 2) + a[a.length - 1]; return a.slice(0, 2).join('') + '*'.repeat(Math.min(4, a.length - 3)) + a[a.length - 1]; }
-function winners(){ try { return JSON.parse(localStorage.getItem('raffleMockWins')) || []; } catch { return []; } }
-function addWinner(id, tier){ const w = winners(); w.unshift({ id: mask(id), tier, at: Date.now() }); try { localStorage.setItem('raffleMockWins', JSON.stringify(w.slice(0, 20))); } catch {} }
-function renderTicker(left){
-  left = left || Mock.left() || { 5: 1, 4: 1, 3: 3, 2: 10, 1: 35 };
-  const items = winners().map(w => `<span>★ 恭喜 <em>${w.id}</em> 烤出 <em class="w${w.tier}">${TIERS[w.tier].name} ${fmt(TIERS[w.tier].amt)} 翅</em>！</span>`);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let lastTicker = '';
+function renderTicker(){
+  const left = state.left;
+  const items = [];
+  if (!state.open && state.notice) items.push(`<span>⏰ <em>${esc(state.notice)}</em></span>`);
+  state.wins.forEach(w => items.push(`<span>★ 恭喜 <em>${esc(w.id)}</em> 烤出 <em class="w${w.tier}">${TIERS[w.tier].name} ${fmt(TIERS[w.tier].amt)} 翅</em>！</span>`));
   const total = Object.values(left).reduce((a, b) => a + b, 0);
-  if (left[5] > 0) items.push(`<span>頭獎 <em class="w5">50,000 翅</em> 還在烤箱裡，誰會把它烤出來？</span>`);
-  if (left[4] > 0) items.push(`<span>二獎 <em class="w4">30,000 翅</em> 還沒出爐</span>`);
-  items.push(`<span>烤箱裡還剩 <em>${total}</em> 份獎品</span>`);
+  if (!total) items.push('<span>50 份獎品全部出爐了，謝謝大家！</span>');
+  else {
+    if (left[5] > 0) items.push(`<span>頭獎 <em class="w5">50,000 翅</em> 還在烤箱裡，誰會把它烤出來？</span>`);
+    if (left[4] > 0) items.push(`<span>二獎 <em class="w4">30,000 翅</em> 還沒出爐</span>`);
+    items.push(`<span>烤箱裡還剩 <em>${total}</em> 份獎品</span>`);
+  }
+  const html = items.join('');
+  if (html === lastTicker) return;
+  lastTicker = html;
   const run = $('run');
-  run.innerHTML = items.join('');
+  run.innerHTML = html;
   run.style.setProperty('--dur', Math.max(14, items.length * 7) + 's');
   run.style.animation = 'none'; void run.offsetWidth; run.style.animation = '';
 }
-renderTicker();
+
+function applyState(s){
+  if (!s || !s.ok) return;
+  ['open', 'notice', 'left', 'wins'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
+  renderList(); renderTicker(); syncGo();
+}
+async function refresh(){
+  if (document.body.classList.contains('drawing')) return;
+  try { applyState(await Backend.status()); } catch (e) { console.warn('讀取後台失敗', e); }
+}
+renderList(); renderTicker();
+refresh();
+setInterval(refresh, 20000);
 
 /* ---------- 特效層（three.js 背景載入） ---------- */
 let vfx = null;
@@ -70,13 +103,21 @@ const vfxReady = import('./vfx.js').then(m => { if (m.init($('fx'))) vfx = m; })
 
 /* ---------- 輸入 ---------- */
 const input = $('cid'), go = $('go');
-input.addEventListener('input', () => { go.disabled = !input.value.trim(); });
+function syncGo(){
+  const total = Object.values(state.left).reduce((a, b) => a + b, 0);
+  if (!state.open){ go.disabled = true; go.textContent = '尚未開放'; $('hint').textContent = state.notice || '還沒開放抽獎喔'; return; }
+  if (!total){ go.disabled = true; go.textContent = '全部出爐了'; $('hint').textContent = '50 份獎品都抽完了，謝謝大家！'; return; }
+  go.textContent = '開始烘烤！'; $('hint').textContent = '每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。';
+  go.disabled = !input.value.trim();
+}
+input.addEventListener('input', syncGo);
 input.addEventListener('keydown', e => { if (e.key === 'Enter' && !go.disabled) go.click(); });
 $('oven').addEventListener('click', () => { if (!document.body.classList.contains('drawing')) { RSND.tap(); input.focus(); } });
+if (!TEST) $('test').remove(); else $('again').hidden = false;
 document.querySelectorAll('#tbtns button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#tbtns button').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); forceTier = +b.dataset.t;
-  if (!input.value.trim()) { input.value = '測試用ID'; go.disabled = false; }
+  if (!input.value.trim()) { input.value = '測試用ID'; syncGo(); }
 }));
 
 /* ---------- 抽獎流程 ---------- */
@@ -111,8 +152,11 @@ go.addEventListener('click', async () => {
   RSND.timer(true);
   setGlow('#fff2c9', 0.35);
 
-  const res = await Mock.draw(id);
+  let res;
+  try { res = await Backend.draw(id); } catch (e) { res = { ok: false, reason: 'net' }; }
+  if (!res.ok){ cancelDraw(res); return; }
   const n = res.tier, T = TIERS[n];
+  ls.set('raffleMine', { id, tier: n, no: res.no });
 
   // 1. 加熱中
   await step(700); setGlow(null, 0.6); RSND.heat(0.2);
@@ -142,6 +186,31 @@ go.addEventListener('click', async () => {
   busy = false;
 });
 
+const WHY = {
+  used: '這個鴨答 ID 已經抽過了喔',
+  closed: '還沒開放抽獎喔',
+  soldout: '50 份獎品全部出爐了！',
+  busy: '排隊的人有點多，請再按一次',
+  badid: 'ID 好像怪怪的，再檢查一下',
+  net: '連線出了點問題，請再試一次',
+  error: '烤箱卡住了，請再試一次',
+};
+function cancelDraw(res){
+  RSND.abort();
+  oven.classList.remove('cook', 'shake');
+  setGlow('#fff2c9', 0);
+  flip(() => document.body.classList.remove('drawing'));
+  $('tapme').style.display = '';
+  toast(WHY[res.reason] || WHY.error);
+  if (res.reason === 'closed' && res.notice !== undefined) state.notice = res.notice;
+  if (res.reason === 'closed') state.open = false;
+  if (res.left) state.left = res.left;
+  busy = false;
+  renderList(); renderTicker(); syncGo();
+}
+let toastT = 0;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
+
 function showCard(id, res){
   const n = res.tier, T = TIERS[n];
   const rv = $('reveal');
@@ -158,10 +227,9 @@ function showCard(id, res){
   setTimeout(() => { RSND.swoosh(); }, 750);
   setTimeout(() => RSND.reveal(n), 1150);
   confetti(n);
-  renderList(res.left);
-  if (n >= BIG) addWinner(id, n);
-  setTimeout(() => { renderTicker(res.left); if (n >= BIG) $('ticker').classList.add('hot'); }, 1500);
   $('ticker').classList.remove('hot');
+  if (res.left) setTimeout(() => { applyState({ ok: true, left: res.left, wins: res.wins }); if (n >= BIG) $('ticker').classList.add('hot'); }, 1500);
+  $('mine').hidden = false;
 }
 
 function confetti(n){
@@ -180,7 +248,7 @@ function confetti(n){
   }
 }
 
-$('again').addEventListener('click', () => {
+function closeCard(){
   if (vfx) vfx.stop();
   RSND.abort();
   $('confetti').innerHTML = '';
@@ -189,4 +257,19 @@ $('again').addEventListener('click', () => {
   oven.classList.remove('burst', 'shake', 'cook');
   setGlow('#fff2c9', 0);
   $('tapme').style.display = '';
+  syncGo();
+}
+$('again').addEventListener('click', closeCard);
+$('close').addEventListener('click', closeCard);
+
+// 再看一次自己的獎卡（截圖不見時用）
+const mine = ls.get('raffleMine', null);
+if (mine && !TEST) $('mine').hidden = false;
+$('mine').addEventListener('click', () => {
+  const m = ls.get('raffleMine', null); if (!m) return;
+  document.body.classList.add('drawing');
+  root.setProperty('--tierC', TIERS[m.tier].color);
+  document.body.classList.toggle('rainbow', m.tier === 5);
+  oven.classList.add('burst');
+  showCard(m.id, { tier: m.tier, no: m.no });
 });
