@@ -76,7 +76,7 @@ body.loading .busy{display:grid}
     <span class="badge">色戀營業中 100K 感謝祭</span>
     <h1><span>領獎回傳</span></h1>
     <p class="lead">填好抽獎拿到的<b>號碼</b>和<b>鴨答 ID</b>，再附上抹茶角色的聊天室證明。<br>
-    可以混搭，<b>最多 3 個角色</b>，回合數加起來要 <b>100 回合以上</b>。<br>每個角色附截圖或聊天室分享連結，二擇一就好。</p>
+    可以混搭，<b>最多 3 個角色</b>，回合數加起來要 <b>100 回合以上</b>。<br>每個角色都要附截圖，截圖要看得到回合數。</p>
   </header>
 
   <div class="form">
@@ -100,7 +100,7 @@ body.loading .busy{display:grid}
       <ul class="rl">
         <li>號碼是抽獎當下隨機產生的，要和抽獎的鴨答 ID 對得上才能送出。</li>
         <li>聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上。</li>
-        <li>每個角色附截圖或聊天室分享連結，截圖要看得到回合數。</li>
+        <li>每個角色都要附截圖，截圖要看得到回合數。</li>
         <li>抹茶會逐筆核對。回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格。</li>
       </ul>
       <label class="agree"><input type="checkbox" id="agree"><span>我已閱讀<a href="./#rules" target="_blank">活動辦法</a>，了解如經驗證發現不符合資格，將由抹茶重新抽出該獎項。</span></label>
@@ -151,12 +151,10 @@ function addChat(){
     </div>
     <label class="f">截圖<small>最多 ${MAXIMG} 張，要看得到回合數</small></label>
     <div class="up"><label class="add">＋<br>加截圖<input type="file" accept="image/*" multiple></label></div>
-    <p class="or">或貼上聊天室分享連結</p>
-    <input class="t lk" type="url" inputmode="url" placeholder="https://caveduck.io/..." style="margin-top:6px">`;
+`;
   c.el = el;
   el.querySelector('.nm').addEventListener('input', e => { c.name = e.target.value.trim(); check(); });
   el.querySelector('.rd').addEventListener('input', e => { c.rounds = Math.max(0, Math.floor(+e.target.value || 0)); check(); });
-  el.querySelector('.lk').addEventListener('input', e => { c.link = e.target.value.trim(); check(); });
   el.querySelector('.rm').addEventListener('click', () => { chats.splice(chats.indexOf(c), 1); el.remove(); relabel(); check(); });
   el.querySelector('input[type=file]').addEventListener('change', e => {
     [...e.target.files].forEach(f => { if (c.files.length < MAXIMG && f.type.startsWith('image/')) c.files.push(f); });
@@ -194,7 +192,7 @@ function check(){
   else if (!/^\d{4}$/.test(no)) why = '號碼是抽獎卡上的 4 位數字';
   else if (chats.some(c => !c.name)) why = '每個角色都要填名字';
   else if (chats.some(c => !c.rounds)) why = '每個角色都要填回合數';
-  else if (chats.some(c => !c.files.length && !c.link)) why = '每個角色都要附截圖或分享連結';
+  else if (chats.some(c => !c.files.length)) why = '每個角色都要附截圖';
   else if (total < MIN) why = `回合數加起來還差 ${MIN - total} 回合`;
   else if (!$('agree').checked) why = '請勾選同意活動辦法';
   $('why').textContent = why;
@@ -227,7 +225,7 @@ function shrink(file){
 const WHY = {
   nomatch: '號碼和鴨答 ID 對不上抽獎紀錄，請檢查一下有沒有打錯',
   rounds: '回合數加起來要 100 回合以上',
-  incomplete: '每個角色都要填名字、回合數，並附截圖或連結',
+  incomplete: '每個角色都要填名字、回合數，並附截圖',
   nochat: '請至少填一個角色的聊天室',
   badinput: '請確認鴨答 ID 和 4 位數號碼',
   error: '送出時出了點問題，請再試一次',
