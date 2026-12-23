@@ -5,6 +5,7 @@
  * 試算表會自動建兩個分頁：
  *   抽獎紀錄：每抽一次多一列（時間、鴨答ID、號碼、獎項、翅膀、比對用ID）
  *   設定：B1 打勾才開放抽獎；B2 是還沒開放時顯示在網頁上的公告
+ *   候補名單：50 份抽完後還來抽的人（B1 要保持打勾才會收）。有人沒通過驗證時，執行 redrawOne 從這裡重抽一位
  *
  * 正式開始前，把「抽獎紀錄」第 2 列以下的測試資料整列刪掉就能歸零。
  */
@@ -19,6 +20,7 @@ const PRIZES = {
 const SHEET_ID = '1yhTMbuAlNbais6jdCI8TBtaXPQXaSe_YNv_WhFEdhrg';
 const LOG = '抽獎紀錄';
 const CONF = '設定';
+const WAIT = '候補名單';
 const BIG = 3; // 三獎以上上跑馬燈
 
 function doGet(e) {
@@ -54,7 +56,15 @@ function ensure_() {
     conf.getRange('B1').insertCheckboxes();
     conf.setColumnWidth(2, 420);
   }
-  return { log, conf };
+  let wait = ss.getSheetByName(WAIT);
+  if (!wait) {
+    wait = ss.insertSheet(WAIT);
+    wait.appendRow(['時間', '鴨答ID', '比對用ID', '重抽結果']);
+    wait.setFrozenRows(1);
+    wait.getRange('A:A').setNumberFormat('yyyy/mm/dd hh:mm:ss');
+    wait.getRange('B:C').setNumberFormat('@');
+  }
+  return { log, conf, wait };
 }
 
 function rows_(log) {
@@ -111,7 +121,7 @@ function draw_(rawId) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return { ok: false, reason: 'busy' };
   try {
-    const { log, conf } = ensure_();
+    const { log, conf, wait } = ensure_();
     if (conf.getRange('B1').getValue() !== true) {
       return { ok: false, reason: 'closed', notice: String(conf.getRange('B2').getValue() || '') };
     }
@@ -122,7 +132,16 @@ function draw_(rawId) {
     const left = left_(rows);
     const pool = [];
     for (const t in left) for (let i = 0; i < left[t]; i++) pool.push(+t);
-    if (!pool.length) return { ok: false, reason: 'soldout', left };
+    if (!pool.length) {
+      // 抽完了：登記候補（同一個 ID 只登記一次）
+      const n = wait.getLastRow();
+      const keys = n < 2 ? [] : wait.getRange(2, 3, n - 1, 1).getValues().map(r => String(r[0]));
+      if (!keys.includes(key)) {
+        const safeW = /^[=+\-@]/.test(id) ? "'" + id : id;
+        wait.appendRow([new Date(), safeW, key, '']);
+      }
+      return { ok: false, reason: 'soldout', waitlisted: true, left };
+    }
 
     const tier = pool[Math.floor(Math.random() * pool.length)];
     const usedNo = new Set(rows.map(r => String(r[2])));
@@ -143,4 +162,19 @@ function draw_(rawId) {
 // 在編輯器手動執行一次，會先建好兩個分頁並跳出授權
 function setup() {
   ensure_();
+}
+
+// 有人沒通過驗證時，在編輯器上方選 redrawOne 再按「執行」：
+// 從「候補名單」還沒抽過的人裡隨機抽一位，在 D 欄寫上「重抽抽中」和時間，結果也會顯示在執行記錄
+function redrawOne() {
+  const { wait } = ensure_();
+  const n = wait.getLastRow();
+  if (n < 2) { Logger.log('候補名單是空的'); return; }
+  const rows = wait.getRange(2, 1, n - 1, 4).getValues();
+  const idx = rows.map((r, i) => (r[3] === '' ? i : -1)).filter(i => i >= 0);
+  if (!idx.length) { Logger.log('候補名單的人都抽過了'); return; }
+  const i = idx[Math.floor(Math.random() * idx.length)];
+  const when = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy/MM/dd HH:mm');
+  wait.getRange(i + 2, 4).setValue('重抽抽中 ' + when);
+  Logger.log('重抽抽中：' + rows[i][1] + '（候補名單第 ' + (i + 2) + ' 列）');
 }

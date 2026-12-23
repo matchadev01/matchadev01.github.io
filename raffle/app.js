@@ -69,7 +69,7 @@ function renderTicker(){
   if (!state.open && state.notice) items.push(`<span>⏰ <em>${esc(state.notice)}</em></span>`);
   state.wins.forEach(w => items.push(`<span>★ 恭喜 <em>${esc(w.id)}</em> 烤出 <em class="w${w.tier}">${TIERS[w.tier].name} ${fmt(TIERS[w.tier].amt)} 翅</em>！</span>`));
   const total = Object.values(left).reduce((a, b) => a + b, 0);
-  if (!total) items.push('<span>50 份獎品全部出爐了，謝謝大家！</span>');
+  if (!total) items.push('<span>50 份獎品全部出爐了，謝謝大家！還沒抽到的可以登記候補</span>');
   else {
     if (left[5] > 0) items.push(`<span>頭獎 <em class="w5">50,000 翅</em> 還在烤箱裡，誰會把它烤出來？</span>`);
     if (left[4] > 0) items.push(`<span>二獎 <em class="w4">30,000 翅</em> 還沒出爐</span>`);
@@ -106,7 +106,7 @@ const input = $('cid'), go = $('go');
 function syncGo(){
   const total = Object.values(state.left).reduce((a, b) => a + b, 0);
   if (!state.open){ go.disabled = true; go.textContent = '尚未開放'; $('hint').textContent = state.notice || '還沒開放抽獎喔'; return; }
-  if (!total){ go.disabled = true; go.textContent = '全部出爐了'; $('hint').textContent = '50 份獎品都抽完了，謝謝大家！'; return; }
+  if (!total){ go.textContent = '登記候補'; $('hint').textContent = '50 份獎品都出爐了。輸入鴨答 ID 可以登記候補，有人沒通過驗證時，抹茶會從候補名單重抽，抽中會另外通知。'; go.disabled = !input.value.trim(); return; }
   go.textContent = '開始烘烤！'; $('hint').textContent = '每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。';
   go.disabled = !input.value.trim();
 }
@@ -145,6 +145,14 @@ go.addEventListener('click', async () => {
   if (busy) return;
   const id = input.value.trim(); if (!id) return;
   busy = true; skipping = false;
+  // 抽完了：不跑烤箱，直接登記候補
+  if (!Object.values(state.left).reduce((a, b) => a + b, 0)){
+    let r; try { r = await Backend.draw(id); } catch (e) { r = { ok: false, reason: 'net' }; }
+    busy = false;
+    if (r.ok){ location.reload(); return; }
+    toast(r.reason === 'soldout' ? WHY.wait : (WHY[r.reason] || WHY.error));
+    return;
+  }
   RSND.ignite();
   flip(() => document.body.classList.add('drawing'));
   $('tapme').style.display = 'none';
@@ -189,7 +197,8 @@ go.addEventListener('click', async () => {
 const WHY = {
   used: '這個鴨答 ID 已經抽過了喔',
   closed: '還沒開放抽獎喔',
-  soldout: '50 份獎品全部出爐了！',
+  soldout: '50 份獎品剛好全部出爐了！已經幫你登記候補，有人沒通過驗證時會從候補名單重抽',
+  wait: '已經幫你登記候補了！有人沒通過驗證時會從候補名單重抽，抽中會另外通知',
   busy: '排隊的人有點多，請再按一次',
   badid: 'ID 好像怪怪的，再檢查一下',
   net: '連線出了點問題，請再試一次',
@@ -209,7 +218,7 @@ function cancelDraw(res){
   renderList(); renderTicker(); syncGo();
 }
 let toastT = 0;
-function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), msg.length > 30 ? 5500 : 3200); }
 
 function showCard(id, res){
   const n = res.tier, T = TIERS[n];
