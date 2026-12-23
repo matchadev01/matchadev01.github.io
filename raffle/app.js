@@ -1,11 +1,11 @@
 // 抹茶烤箱抽獎：畫面流程
 const $ = id => document.getElementById(id);
 const TIERS = {
-  5: { name: '頭獎', amt: 50000, count: 1, color: '#ff7ab8', stars: 5 },
-  4: { name: '二獎', amt: 30000, count: 2, color: '#ffc93c', stars: 4 },
-  3: { name: '三獎', amt: 10000, count: 3, color: '#b07cff', stars: 3 },
-  2: { name: '四獎', amt: 5000, count: 10, color: '#ff8fc4', stars: 2 },
-  1: { name: '五獎', amt: 2000, count: 34, color: '#ff4d6d', stars: 1 },
+  5: { name: '頭獎', amt: 50000, count: 1, color: '#ff7ab8', stars: 5, film: '極道浪漫片・牡丹 × 蓮' },
+  4: { name: '二獎', amt: 30000, count: 2, color: '#ffc93c', stars: 4, film: '大正時代劇・蓮' },
+  3: { name: '三獎', amt: 10000, count: 3, color: '#b07cff', stars: 3, film: '賽博科幻片・真央' },
+  2: { name: '四獎', amt: 5000, count: 10, color: '#ff8fc4', stars: 2, film: '夜櫻愛情片・蓮' },
+  1: { name: '五獎', amt: 2000, count: 34, color: '#ff4d6d', stars: 1, film: '港片黑幫・牡丹' },
 };
 // 烤箱光一路升級的顏色（五獎紅、四獎粉、三獎紫、二獎金、頭獎彩虹）
 const GLOW = { 1: '#ff5c7a', 2: '#ff9ad0', 3: '#b98bff', 4: '#ffd34d', 5: '#ff7ab8' };
@@ -167,6 +167,7 @@ go.addEventListener('click', async () => {
   try { res = await Backend.draw(id); } catch (e) { res = { ok: false, reason: 'net' }; }
   if (!res.ok){ cancelDraw(res); return; }
   const n = res.tier, T = TIERS[n];
+  new Image().src = `./cards/t${n}.webp`; // 先載好獎卡圖
   ls.set('raffleMine', { id, tier: n, no: res.no });
 
   // 1. 加熱中
@@ -229,6 +230,7 @@ function showCard(id, res){
   const rv = $('reveal');
   rv.className = 'reveal t' + n;
   $('rName').textContent = T.name;
+  $('rFilm').textContent = T.film;
   $('rStars').textContent = '★'.repeat(T.stars);
   $('rAmt').innerHTML = `${fmt(T.amt)}<small>翅</small>`;
   $('rNo').textContent = 'No.' + res.no;
