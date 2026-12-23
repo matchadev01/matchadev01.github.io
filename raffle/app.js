@@ -108,7 +108,7 @@ const input = $('cid'), go = $('go');
 function syncGo(){
   const total = Object.values(state.left).reduce((a, b) => a + b, 0);
   if (!state.open){ go.disabled = true; go.textContent = '尚未開放'; $('hint').textContent = state.notice || '還沒開放抽獎喔'; return; }
-  if (state.lockDevice && !TEST && ls.get('raffleMine', null)){ go.disabled = true; go.textContent = '這台裝置抽過了'; $('hint').textContent = '每台裝置只能抽一次。按下面「再看一次我的獎卡」可以重新截圖。'; return; }
+  if (state.lockDevice && !TEST && ls.get('raffleMine2', null)){ go.disabled = true; go.textContent = '這台裝置抽過了'; $('hint').textContent = '每台裝置只能抽一次。按下面「再看一次我的獎卡」可以重新截圖。'; return; }
   if (!total){ go.textContent = '登記候補'; $('hint').textContent = '50 份獎品都出爐了。輸入鴨答 ID 可以登記候補，有人沒通過驗證時，抹茶會從候補名單重抽，抽中會另外通知。'; go.disabled = !input.value.trim(); return; }
   go.textContent = '開始烘烤！'; $('hint').textContent = '每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。';
   go.disabled = !input.value.trim();
@@ -168,7 +168,7 @@ go.addEventListener('click', async () => {
   if (!res.ok){ cancelDraw(res); return; }
   const n = res.tier, T = TIERS[n];
   new Image().src = `./cards/t${n}.webp`; // 先載好獎卡圖
-  ls.set('raffleMine', { id, tier: n, no: res.no });
+  ls.set('raffleMine2', { id, tier: n, no: res.no });
 
   // 1. 加熱中
   await step(700); setGlow(null, 0.6); RSND.heat(0.2);
@@ -280,10 +280,10 @@ $('again').addEventListener('click', closeCard);
 $('close').addEventListener('click', closeCard);
 
 // 再看一次自己的獎卡（截圖不見時用）
-const mine = ls.get('raffleMine', null);
+const mine = ls.get('raffleMine2', null);
 if (mine && !TEST) $('mine').hidden = false;
 $('mine').addEventListener('click', () => {
-  const m = ls.get('raffleMine', null); if (!m) return;
+  const m = ls.get('raffleMine2', null); if (!m) return;
   document.body.classList.add('drawing');
   root.setProperty('--tierC', TIERS[m.tier].color);
   document.body.classList.toggle('rainbow', m.tier === 5);

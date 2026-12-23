@@ -133,7 +133,7 @@ const chats = [];
 // 帶入抽獎資料：網址參數或這台裝置抽過的紀錄
 (function(){
   const q = new URLSearchParams(location.search);
-  let mine = null; try { mine = JSON.parse(localStorage.getItem('raffleMine')); } catch {}
+  let mine = null; try { mine = JSON.parse(localStorage.getItem('raffleMine2')); } catch {}
   $('cid').value = q.get('id') || (mine && mine.id) || '';
   $('cno').value = q.get('no') || (mine && mine.no) || '';
 })();
