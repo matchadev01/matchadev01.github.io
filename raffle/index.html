@@ -85,7 +85,9 @@ button,input{font-family:inherit}
 .prow b{font:900 15px/1 'Noto Sans TC';min-width:3em}
 .prow .amt{flex:1;font:700 15px/1 'Noto Sans TC'}
 .prow .left{font:700 12px/1 'Noto Sans TC';opacity:.7}
-.rules{font:500 12.5px/1.8 'Noto Sans TC';opacity:.75;margin-top:14px;padding-left:18px}
+.rules{font:500 13px/1.85 'Noto Sans TC';opacity:.85;margin-top:10px;padding-left:20px}
+.rules li{margin-bottom:6px}
+.rules a{color:inherit;font-weight:700}
 
 /* ---------- 抽獎中 ---------- */
 body.drawing .top,body.drawing .form,body.drawing .prizes{opacity:0;pointer-events:none}
@@ -305,11 +307,18 @@ body.drawing .mine{display:none}
 <section class="prizes">
   <h2>今日出爐</h2>
   <div id="plist"></div>
-  <ul class="rules">
-    <li>50 份獎品全部有獎，抽完就結束。</li>
-    <li>抽到的人請到<a href="./claim.html">領獎表單</a>回傳：抽到的號碼，以及抹茶角色的聊天室截圖或分享連結。可以混搭最多 3 個角色，回合數加起來要 100 回合以上。</li>
-    <li>號碼和 ID 對不上、截圖不符的，不發獎。</li>
-  </ul>
+  <h2 id="rules" style="margin-top:26px">活動辦法</h2>
+  <ol class="rules">
+    <li><b>活動內容</b>：色戀營業中 100K 感謝抽獎，共 50 份獎品，全部有獎，先抽先得，抽完為止。</li>
+    <li><b>參加方式</b>：輸入自己的鴨答 ID，按「開始烘烤」，當場開獎。</li>
+    <li><b>參加次數</b>：每人限抽一次。同一個鴨答 ID、同一台裝置都只能抽一次。</li>
+    <li><b>保存號碼</b>：抽到的卡片上有 4 位數號碼，是領獎的唯一憑證。請截圖保存，也請不要給別人看。號碼是開獎當下隨機產生的，抹茶事先也不知道。</li>
+    <li><b>領獎方式</b>：到<a href="./claim.html">領獎頁</a>回傳鴨答 ID、號碼和聊天室證明。聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上，每個角色附截圖或聊天室分享連結。回傳期限另行公告。</li>
+    <li><b>資格審核</b>：抹茶會核對號碼、鴨答 ID 和聊天紀錄。號碼和 ID 對不上、回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格，該獎項由抹茶重新抽出。</li>
+    <li><b>候補</b>：50 份抽完後還來的人，按「登記候補」就能留下 ID。有人資格不符時，抹茶會從候補名單重抽，抽中另行通知。</li>
+    <li><b>發獎</b>：審核通過後，由抹茶發放翅膀。</li>
+    <li>活動如有未盡事宜，抹茶保留調整的權利。</li>
+  </ol>
 </section>
 
 <section class="test" id="test">
@@ -358,6 +367,6 @@ body.drawing .mine{display:none}
   sync();
 })();
 </script>
-<script type="module" src="./app.js?v=7"></script>
+<script type="module" src="./app.js?v=8"></script>
 </body>
 </html>

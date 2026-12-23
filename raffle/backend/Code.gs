@@ -4,7 +4,7 @@
  *
  * 試算表會自動建兩個分頁：
  *   抽獎紀錄：每抽一次多一列（時間、鴨答ID、號碼、獎項、翅膀、比對用ID）
- *   設定：B1 打勾才開放抽獎；B2 是還沒開放時顯示在網頁上的公告
+ *   設定：B1 打勾才開放抽獎；B2 是還沒開放時顯示在網頁上的公告；B4 打勾後一台裝置只能抽一次
  *   候補名單：50 份抽完後還來抽的人（B1 要保持打勾才會收）。有人沒通過驗證時，執行 redrawOne 從這裡重抽一位
  *   領獎回傳：中獎者從領獎頁送出的資料；截圖存在雲端硬碟「色戀100K領獎截圖」資料夾
  *
@@ -31,7 +31,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   let out;
   try {
-    out = p.a === 'draw' ? draw_(p.id) : status_();
+    out = p.a === 'draw' ? draw_(p.id, p.d) : status_();
   } catch (err) {
     out = { ok: false, reason: 'error', msg: String(err) };
   }
@@ -120,7 +120,7 @@ function ensure_() {
   let log = ss.getSheetByName(LOG);
   if (!log) {
     log = ss.insertSheet(LOG);
-    log.appendRow(['時間', '鴨答ID', '號碼', '獎項', '翅膀', '比對用ID']);
+    log.appendRow(['時間', '鴨答ID', '號碼', '獎項', '翅膀', '比對用ID', '裝置碼']);
     log.setFrozenRows(1);
     log.getRange('A:A').setNumberFormat('yyyy/mm/dd hh:mm:ss');
     log.getRange('B:C').setNumberFormat('@');
@@ -145,13 +145,20 @@ function ensure_() {
     wait.getRange('A:A').setNumberFormat('yyyy/mm/dd hh:mm:ss');
     wait.getRange('B:C').setNumberFormat('@');
   }
+  // 舊版試算表補上新欄位
+  if (log.getRange('G1').getValue() === '') log.getRange('G1').setValue('裝置碼');
+  if (conf.getRange('A4').getValue() === '') {
+    conf.getRange('A4').setValue('一台裝置只能抽一次');
+    conf.getRange('B4').insertCheckboxes();
+    conf.getRange('B3').setValue('B1 打勾就開放抽獎，取消打勾就暫停。B2 是還沒開放時網頁上顯示的文字。B4 打勾後同一台裝置只能抽一次（測試時可以先不勾）。');
+  }
   return { log, conf, wait };
 }
 
 function rows_(log) {
   const n = log.getLastRow();
   if (n < 2) return [];
-  return log.getRange(2, 1, n - 1, 6).getValues().filter(r => r[1] !== '');
+  return log.getRange(2, 1, n - 1, 7).getValues().filter(r => r[1] !== '');
 }
 
 const NAME2TIER = Object.fromEntries(Object.entries(PRIZES).map(([t, v]) => [v.name, +t]));
@@ -189,6 +196,7 @@ function status_() {
   return {
     ok: true,
     open: conf.getRange('B1').getValue() === true,
+    lockDevice: conf.getRange('B4').getValue() === true,
     notice: String(conf.getRange('B2').getValue() || ''),
     left: left_(rows),
     wins: wins_(rows),
@@ -196,7 +204,8 @@ function status_() {
   };
 }
 
-function draw_(rawId) {
+function draw_(rawId, rawDev) {
+  const dev = String(rawDev || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
   const id = String(rawId || '').trim();
   if (!id || id.length > 40) return { ok: false, reason: 'badid' };
   const lock = LockService.getScriptLock();
@@ -209,6 +218,7 @@ function draw_(rawId) {
     const rows = rows_(log);
     const key = norm_(id);
     if (rows.some(r => String(r[5]) === key)) return { ok: false, reason: 'used' };
+    if (conf.getRange('B4').getValue() === true && dev && rows.some(r => String(r[6]) === dev)) return { ok: false, reason: 'device' };
 
     const left = left_(rows);
     const pool = [];
@@ -230,10 +240,10 @@ function draw_(rawId) {
     do { no = String(1000 + Math.floor(Math.random() * 9000)); } while (usedNo.has(no));
 
     const safe = /^[=+\-@]/.test(id) ? "'" + id : id;
-    log.appendRow([new Date(), safe, no, PRIZES[tier].name, PRIZES[tier].amt, key]);
+    log.appendRow([new Date(), safe, no, PRIZES[tier].name, PRIZES[tier].amt, key, dev]);
     SpreadsheetApp.flush();
     left[tier]--;
-    rows.push([null, id, no, PRIZES[tier].name, PRIZES[tier].amt, key]);
+    rows.push([null, id, no, PRIZES[tier].name, PRIZES[tier].amt, key, dev]);
     return { ok: true, tier, no, left, wins: wins_(rows) };
   } finally {
     lock.releaseLock();

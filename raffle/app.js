@@ -46,10 +46,12 @@ const Live = {
     return r.json();
   },
   status(){ return this.get('a=status'); },
-  draw(id){ return this.get('a=draw&id=' + encodeURIComponent(id)); },
+  draw(id){ return this.get('a=draw&id=' + encodeURIComponent(id) + '&d=' + encodeURIComponent(DEV)); },
 };
 const Backend = TEST ? Mock : Live;
-let state = { open: true, notice: '', left: { ...FULL }, wins: [] };
+// 裝置碼：存在這台裝置的瀏覽器裡，後台用來擋同一台裝置換 ID 重抽
+const DEV = (() => { let d = ls.get('raffleDev', ''); if (!d){ d = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); ls.set('raffleDev', d); } return d; })();
+let state = { open: true, lockDevice: false, notice: '', left: { ...FULL }, wins: [] };
 
 function renderList(){
   const left = state.left;
@@ -86,7 +88,7 @@ function renderTicker(){
 
 function applyState(s){
   if (!s || !s.ok) return;
-  ['open', 'notice', 'left', 'wins'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
+  ['open', 'lockDevice', 'notice', 'left', 'wins'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
   renderList(); renderTicker(); syncGo();
 }
 async function refresh(){
@@ -106,6 +108,7 @@ const input = $('cid'), go = $('go');
 function syncGo(){
   const total = Object.values(state.left).reduce((a, b) => a + b, 0);
   if (!state.open){ go.disabled = true; go.textContent = '尚未開放'; $('hint').textContent = state.notice || '還沒開放抽獎喔'; return; }
+  if (state.lockDevice && !TEST && ls.get('raffleMine', null)){ go.disabled = true; go.textContent = '這台裝置抽過了'; $('hint').textContent = '每台裝置只能抽一次。按下面「再看一次我的獎卡」可以重新截圖。'; return; }
   if (!total){ go.textContent = '登記候補'; $('hint').textContent = '50 份獎品都出爐了。輸入鴨答 ID 可以登記候補，有人沒通過驗證時，抹茶會從候補名單重抽，抽中會另外通知。'; go.disabled = !input.value.trim(); return; }
   go.textContent = '開始烘烤！'; $('hint').textContent = '每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。';
   go.disabled = !input.value.trim();
@@ -196,6 +199,7 @@ go.addEventListener('click', async () => {
 
 const WHY = {
   used: '這個鴨答 ID 已經抽過了喔',
+  device: '這台裝置已經抽過了，每台裝置只能抽一次',
   closed: '還沒開放抽獎喔',
   soldout: '50 份獎品剛好全部出爐了！已經幫你登記候補，有人沒通過驗證時會從候補名單重抽',
   wait: '已經幫你登記候補了！有人沒通過驗證時會從候補名單重抽，抽中會另外通知',

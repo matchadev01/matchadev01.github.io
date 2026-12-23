@@ -54,6 +54,10 @@ input.t:focus{box-shadow:0 0 0 4px #d6f2a8}
 .go{display:block;width:100%;margin-top:22px;padding:14px 0 15px;font:900 19px/1 'Noto Sans TC';letter-spacing:.1em;background:var(--matcha);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 .go:disabled{filter:grayscale(.7) opacity(.6);cursor:not-allowed}
+.rl{margin:0;padding-left:20px;font:500 13px/1.8 'Noto Sans TC'}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:2.5px solid var(--ink);border-radius:12px;background:#fff8d6;font:700 13.5px/1.6 'Noto Sans TC';cursor:pointer}
+.agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#6fae2e}
+.agree a{color:inherit}
 .why{margin:10px 0 0;text-align:center;font:700 12.5px/1.6 'Noto Sans TC';color:#c2365f;min-height:1.6em}
 .done{display:none;text-align:center}
 .done .big{font:900 26px/1.3 'Noto Sans TC';margin:6px 0 10px}
@@ -89,6 +93,17 @@ body.loading .busy{display:grid}
       <div id="chats"></div>
       <button class="addchat" id="addchat" type="button">＋ 再加一個角色</button>
       <div class="meter" id="meter"><span id="sum">合計 0 / 100 回合</span><div class="bar"><i id="barI"></i></div></div>
+    </section>
+
+    <section class="box">
+      <h2><i>3</i>確認</h2>
+      <ul class="rl">
+        <li>號碼是抽獎當下隨機產生的，要和抽獎的鴨答 ID 對得上才能送出。</li>
+        <li>聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上。</li>
+        <li>每個角色附截圖或聊天室分享連結，截圖要看得到回合數。</li>
+        <li>抹茶會逐筆核對。回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格。</li>
+      </ul>
+      <label class="agree"><input type="checkbox" id="agree"><span>我已閱讀<a href="./#rules" target="_blank">活動辦法</a>，了解如經驗證發現不符合資格，將由抹茶重新抽出該獎項。</span></label>
     </section>
 
     <button class="go" id="go" type="button" disabled>送出領獎資料</button>
@@ -181,12 +196,14 @@ function check(){
   else if (chats.some(c => !c.rounds)) why = '每個角色都要填回合數';
   else if (chats.some(c => !c.files.length && !c.link)) why = '每個角色都要附截圖或分享連結';
   else if (total < MIN) why = `回合數加起來還差 ${MIN - total} 回合`;
+  else if (!$('agree').checked) why = '請勾選同意活動辦法';
   $('why').textContent = why;
   $('go').disabled = !!why;
   return !why;
 }
 $('cid').addEventListener('input', check);
 $('cno').addEventListener('input', check);
+$('agree').addEventListener('change', check);
 $('addchat').addEventListener('click', addChat);
 addChat();
 
@@ -220,7 +237,7 @@ $('go').addEventListener('click', async () => {
   if (!check()) return;
   document.body.classList.add('loading');
   try {
-    const payload = { a: 'claim', id: $('cid').value.trim(), no: $('cno').value.trim(), chats: [] };
+    const payload = { a: 'claim', id: $('cid').value.trim(), no: $('cno').value.trim(), agree: true, chats: [] };
     for (const c of chats){
       const images = [];
       for (const f of c.files) images.push(await shrink(f));
