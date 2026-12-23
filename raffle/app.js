@@ -100,7 +100,7 @@ refresh();
 setInterval(refresh, 20000);
 
 /* ---------- 特效層（three.js 背景載入） ---------- */
-let vfx = null;
+let vfx = null, fxT = 0;
 const vfxReady = import('./vfx.js').then(m => { if (m.init($('fx'))) vfx = m; }).catch(e => console.warn('vfx 載入失敗', e));
 
 /* ---------- 輸入 ---------- */
@@ -237,7 +237,7 @@ function showCard(id, res){
   const card = $('card'); card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
   const after = rv.querySelector('.after'); after.style.animation = 'none'; void after.offsetWidth; after.style.animation = '';
   document.body.classList.add('revealed');
-  if (vfx) vfx.play(n);
+  if (vfx){ const fx = $('fx'); fx.classList.add('on'); const off = () => { clearTimeout(fxT); fx.classList.remove('on'); }; vfx.play(n).then(off); clearTimeout(fxT); fxT = setTimeout(() => { vfx.stop(); off(); }, 8000); }
   setTimeout(() => { RSND.swoosh(); }, 750);
   setTimeout(() => RSND.reveal(n), 1150);
   confetti(n);
@@ -264,6 +264,7 @@ function confetti(n){
 
 function closeCard(){
   if (vfx) vfx.stop();
+  $('fx').classList.remove('on');
   RSND.abort();
   $('confetti').innerHTML = '';
   document.body.classList.remove('revealed', 'rainbow');
