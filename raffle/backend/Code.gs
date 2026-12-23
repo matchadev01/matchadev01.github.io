@@ -6,6 +6,7 @@
  *   抽獎紀錄：每抽一次多一列（時間、鴨答ID、號碼、獎項、翅膀、比對用ID）
  *   設定：B1 打勾才開放抽獎；B2 是還沒開放時顯示在網頁上的公告
  *   候補名單：50 份抽完後還來抽的人（B1 要保持打勾才會收）。有人沒通過驗證時，執行 redrawOne 從這裡重抽一位
+ *   領獎回傳：中獎者從領獎頁送出的資料；截圖存在雲端硬碟「色戀100K領獎截圖」資料夾
  *
  * 正式開始前，把「抽獎紀錄」第 2 列以下的測試資料整列刪掉就能歸零。
  */
@@ -21,6 +22,9 @@ const SHEET_ID = '1yhTMbuAlNbais6jdCI8TBtaXPQXaSe_YNv_WhFEdhrg';
 const LOG = '抽獎紀錄';
 const CONF = '設定';
 const WAIT = '候補名單';
+const CLAIM = '領獎回傳';
+const FOLDER = '色戀100K領獎截圖';
+const MIN_ROUNDS = 100;
 const BIG = 3; // 三獎以上上跑馬燈
 
 function doGet(e) {
@@ -32,6 +36,83 @@ function doGet(e) {
     out = { ok: false, reason: 'error', msg: String(err) };
   }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  let out;
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    out = body.a === 'claim' ? claim_(body) : { ok: false, reason: 'bad' };
+  } catch (err) {
+    out = { ok: false, reason: 'error', msg: String(err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function claimSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(CLAIM);
+  if (!sh) {
+    sh = ss.insertSheet(CLAIM);
+    sh.appendRow(['時間', '鴨答ID', '號碼', '獎項', '翅膀', '合計回合',
+      '角色1', '回合1', '連結1', '角色2', '回合2', '連結2', '角色3', '回合3', '連結3',
+      '截圖資料夾', '截圖張數', '審核（自己填）']);
+    sh.setFrozenRows(1);
+    sh.getRange('B:C').setNumberFormat('@');
+  }
+  return sh;
+}
+
+function txt_(v) { v = String(v); return /^[=+\-@]/.test(v) ? "'" + v : v; }
+
+function claim_(b) {
+  const id = String(b.id || '').trim();
+  const no = String(b.no || '').trim().replace(/^No\.?/i, '');
+  if (!id || !/^\d{4}$/.test(no)) return { ok: false, reason: 'badinput' };
+  const chats = (Array.isArray(b.chats) ? b.chats : []).slice(0, 3).map(c => ({
+    name: String(c.name || '').trim().slice(0, 60),
+    rounds: Math.max(0, Math.floor(Number(c.rounds) || 0)),
+    link: String(c.link || '').trim().slice(0, 500),
+    images: (Array.isArray(c.images) ? c.images : []).slice(0, 4),
+  })).filter(c => c.name || c.rounds || c.link || c.images.length);
+  if (!chats.length) return { ok: false, reason: 'nochat' };
+  if (chats.some(c => !c.name || !c.rounds || (!c.link && !c.images.length))) return { ok: false, reason: 'incomplete' };
+  const total = chats.reduce((a, c) => a + c.rounds, 0);
+  if (total < MIN_ROUNDS) return { ok: false, reason: 'rounds', total };
+
+  // 號碼和 ID 要對得上抽獎紀錄
+  const { log } = ensure_();
+  const key = norm_(id);
+  const row = rows_(log).find(r => String(r[5]) === key && String(r[2]) === no);
+  if (!row) return { ok: false, reason: 'nomatch' };
+
+  // 存截圖
+  let folderUrl = '', count = 0;
+  const imgs = [];
+  chats.forEach((c, i) => c.images.forEach((d, j) => imgs.push({ d, name: `${no}_${i + 1}-${j + 1}_${c.name}` })));
+  if (imgs.length) {
+    const it = DriveApp.getFoldersByName(FOLDER);
+    const root = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);
+    const sub = root.createFolder(`${no}_${id}_${Utilities.formatDate(new Date(), 'Asia/Taipei', 'MMdd-HHmm')}`);
+    imgs.forEach(({ d, name }) => {
+      const m = String(d).match(/^data:(image\/[a-z+]+);base64,(.+)$/);
+      if (!m) return;
+      const ext = m[1].split('/')[1].replace('jpeg', 'jpg');
+      sub.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], `${name}.${ext}`));
+      count++;
+    });
+    folderUrl = sub.getUrl();
+  }
+
+  const sh = claimSheet_();
+  const cells = [];
+  for (let i = 0; i < 3; i++) {
+    const c = chats[i];
+    cells.push(c ? txt_(c.name) : '', c ? c.rounds : '', c ? txt_(c.link) : '');
+  }
+  const safe = /^[=+\-@]/.test(id) ? "'" + id : id;
+  sh.appendRow([new Date(), safe, no, row[3], row[4], total, ...cells, folderUrl, count, '']);
+  return { ok: true, prize: row[3], amt: row[4], total };
 }
 
 function ensure_() {

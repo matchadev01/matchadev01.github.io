@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>領獎回傳｜色戀營業中 100K 感謝祭</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2433;--matcha:#9BD14B;--pink:#ff8fc4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(circle at 20% 15%,#fff 0 2px,transparent 3px) 0 0/46px 46px,
+    radial-gradient(circle at 70% 60%,#ffe6f0 0 3px,transparent 4px) 0 0/58px 58px,
+    linear-gradient(180deg,#ffe3ee 0%,#fff3e8 55%,#fff8f1 100%);
+  background-attachment:fixed}
+button,input{font-family:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom))}
+.top{text-align:center}
+.badge{display:inline-block;font:900 12px/1 'Noto Sans TC';letter-spacing:.12em;color:#fff;background:#e2557f;border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
+h1{margin:12px 0 4px;font:900 30px/1.15 'Noto Sans TC';letter-spacing:.06em}
+h1 span{display:inline-block;background:var(--matcha);border:3px solid var(--ink);border-radius:18px;padding:4px 14px 6px;box-shadow:0 5px 0 var(--ink);transform:rotate(-1.5deg)}
+.lead{margin:14px 0 0;font:500 13.5px/1.75 'Noto Sans TC'}
+.lead b{background:#fff3a6;padding:0 3px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:16px;margin-top:20px}
+.box h2{margin:0 0 12px;font:900 17px/1.2 'Noto Sans TC';display:flex;align-items:center;gap:8px}
+.box h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--matcha);border:2.5px solid var(--ink);font-size:13px}
+label.f{display:block;font:900 13px/1 'Noto Sans TC';margin:12px 0 6px}
+label.f small{font-weight:500;opacity:.6;margin-left:4px}
+input.t{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font:700 16px/1.3 'Noto Sans TC';background:#fffdfa;outline:0}
+input.t:focus{box-shadow:0 0 0 4px #d6f2a8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chat{position:relative;border:2.5px dashed var(--ink);border-radius:14px;padding:12px 12px 14px;margin-top:12px;background:#fffaf4}
+.chat .hd{display:flex;justify-content:space-between;align-items:center;font:900 14px/1 'Noto Sans TC'}
+.chat .rm{border:2px solid var(--ink);background:#fff;border-radius:999px;font:700 12px/1 'Noto Sans TC';padding:5px 10px;cursor:pointer}
+.chat .crow{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.up{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.up label.add{display:grid;place-items:center;width:74px;height:74px;border:2.5px dashed var(--ink);border-radius:12px;cursor:pointer;font:900 12px/1.3 'Noto Sans TC';text-align:center;background:#fff}
+.up label.add input{display:none}
+.thumb{position:relative;width:74px;height:74px;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#eee}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:900 12px/1 sans-serif;cursor:pointer;padding:0}
+.or{font:700 12px/1 'Noto Sans TC';opacity:.55;margin:10px 0 0}
+.addchat{display:block;width:100%;margin-top:12px;padding:11px 0;border:2.5px dashed var(--ink);border-radius:14px;background:#fff;font:900 14px/1 'Noto Sans TC';cursor:pointer}
+.addchat[hidden]{display:none}
+.meter{margin-top:16px;font:900 14px/1 'Noto Sans TC';display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .3s,background .3s}
+.meter.ok .bar i{background:var(--matcha)}
+.go{display:block;width:100%;margin-top:22px;padding:14px 0 15px;font:900 19px/1 'Noto Sans TC';letter-spacing:.1em;background:var(--matcha);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.go:disabled{filter:grayscale(.7) opacity(.6);cursor:not-allowed}
+.why{margin:10px 0 0;text-align:center;font:700 12.5px/1.6 'Noto Sans TC';color:#c2365f;min-height:1.6em}
+.done{display:none;text-align:center}
+.done .big{font:900 26px/1.3 'Noto Sans TC';margin:6px 0 10px}
+.done p{font:500 14px/1.8 'Noto Sans TC';margin:0}
+body.sent .form{display:none}
+body.sent .done{display:block}
+.back{display:inline-block;margin-top:18px;font:900 14px/1 'Noto Sans TC';color:var(--ink);text-decoration:none;border:2.5px solid var(--ink);border-radius:999px;padding:9px 16px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.busy{position:fixed;inset:0;z-index:50;background:rgba(58,36,51,.45);display:none;place-items:center}
+.busy div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 22px;font:900 15px/1.5 'Noto Sans TC';text-align:center;box-shadow:0 5px 0 var(--ink)}
+body.loading .busy{display:grid}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="badge">色戀營業中 100K 感謝祭</span>
+    <h1><span>領獎回傳</span></h1>
+    <p class="lead">填好抽獎拿到的<b>號碼</b>和<b>鴨答 ID</b>，再附上抹茶角色的聊天室證明。<br>
+    可以混搭，<b>最多 3 個角色</b>，回合數加起來要 <b>100 回合以上</b>。<br>每個角色附截圖或聊天室分享連結，二擇一就好。</p>
+  </header>
+
+  <div class="form">
+    <section class="box">
+      <h2><i>1</i>抽獎資料</h2>
+      <div class="row2">
+        <div><label class="f" for="cid">鴨答 ID</label><input class="t" id="cid" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="抽獎時填的 ID"></div>
+        <div><label class="f" for="cno">號碼</label><input class="t" id="cno" inputmode="numeric" maxlength="8" placeholder="例如 4829"></div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><i>2</i>聊天室證明</h2>
+      <div id="chats"></div>
+      <button class="addchat" id="addchat" type="button">＋ 再加一個角色</button>
+      <div class="meter" id="meter"><span id="sum">合計 0 / 100 回合</span><div class="bar"><i id="barI"></i></div></div>
+    </section>
+
+    <button class="go" id="go" type="button" disabled>送出領獎資料</button>
+    <p class="why" id="why"></p>
+  </div>
+
+  <section class="box done" id="done">
+    <div style="font-size:40px">🎉</div>
+    <div class="big" id="doneT">收到了！</div>
+    <p id="doneP">抹茶確認完就會發翅膀給你，請耐心等等。</p>
+  </section>
+
+  <div style="text-align:center"><a class="back" href="./">回到抹茶烤箱</a></div>
+</div>
+<div class="busy"><div id="busyT">上傳中，請不要關掉頁面…</div></div>
+
+<datalist id="names">
+  <option value="色戀營業中"><option value="電競經理今天也在寫辭職信"><option value="浣熊大戰佛州殭屍"><option value="雷恩"><option value="諾拉"><option value="塞傑姆"><option value="韓承佑"><option value="艾爾溫"><option value="色鬼模擬器"><option value="伊萊＆迦勒"><option value="尼克"><option value="文風指南助手"><option value="FOWL PLAY：一隻鳥的犯罪生涯"><option value="傑伊"><option value="慕容珣"><option value="同臉"><option value="洛肯"><option value="鳶"><option value="晨夕與共"><option value="宇哲"><option value="尤里"><option value="凱恩"><option value="李蓮"><option value="星星">
+</datalist>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbwA5VfTqKGPr0_CX1UGKC23EhrpjjIoV6vPVWU1wuMSxA8wmzl0v8QVGu2Zrv0HsNLc/exec';
+const MIN = 100, MAXCHAT = 3, MAXIMG = 4;
+const $ = id => document.getElementById(id);
+const chats = [];
+
+// 帶入抽獎資料：網址參數或這台裝置抽過的紀錄
+(function(){
+  const q = new URLSearchParams(location.search);
+  let mine = null; try { mine = JSON.parse(localStorage.getItem('raffleMine')); } catch {}
+  $('cid').value = q.get('id') || (mine && mine.id) || '';
+  $('cno').value = q.get('no') || (mine && mine.no) || '';
+})();
+
+function addChat(){
+  if (chats.length >= MAXCHAT) return;
+  const c = { name: '', rounds: 0, link: '', files: [] };
+  const el = document.createElement('div');
+  el.className = 'chat';
+  el.innerHTML = `
+    <div class="hd"><span class="ttl"></span><button class="rm" type="button">移除</button></div>
+    <div class="crow">
+      <div><label class="f">角色<small>可以直接打字</small></label><input class="t nm" list="names" maxlength="60" placeholder="選擇或輸入角色名"></div>
+      <div><label class="f">回合數</label><input class="t rd" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
+    </div>
+    <label class="f">截圖<small>最多 ${MAXIMG} 張，要看得到回合數</small></label>
+    <div class="up"><label class="add">＋<br>加截圖<input type="file" accept="image/*" multiple></label></div>
+    <p class="or">或貼上聊天室分享連結</p>
+    <input class="t lk" type="url" inputmode="url" placeholder="https://caveduck.io/..." style="margin-top:6px">`;
+  c.el = el;
+  el.querySelector('.nm').addEventListener('input', e => { c.name = e.target.value.trim(); check(); });
+  el.querySelector('.rd').addEventListener('input', e => { c.rounds = Math.max(0, Math.floor(+e.target.value || 0)); check(); });
+  el.querySelector('.lk').addEventListener('input', e => { c.link = e.target.value.trim(); check(); });
+  el.querySelector('.rm').addEventListener('click', () => { chats.splice(chats.indexOf(c), 1); el.remove(); relabel(); check(); });
+  el.querySelector('input[type=file]').addEventListener('change', e => {
+    [...e.target.files].forEach(f => { if (c.files.length < MAXIMG && f.type.startsWith('image/')) c.files.push(f); });
+    e.target.value = '';
+    drawThumbs(c); check();
+  });
+  chats.push(c);
+  $('chats').appendChild(el);
+  relabel(); check();
+}
+function drawThumbs(c){
+  const up = c.el.querySelector('.up');
+  up.querySelectorAll('.thumb').forEach(t => t.remove());
+  c.files.forEach((f, i) => {
+    const t = document.createElement('div'); t.className = 'thumb';
+    const img = document.createElement('img'); img.src = URL.createObjectURL(f);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×';
+    x.onclick = () => { c.files.splice(i, 1); drawThumbs(c); check(); };
+    t.append(img, x); up.insertBefore(t, up.querySelector('.add'));
+  });
+  c.el.querySelector('.add').style.display = c.files.length >= MAXIMG ? 'none' : '';
+}
+function relabel(){
+  chats.forEach((c, i) => { c.el.querySelector('.ttl').textContent = `角色 ${i + 1}`; c.el.querySelector('.rm').style.display = chats.length > 1 ? '' : 'none'; });
+  $('addchat').hidden = chats.length >= MAXCHAT;
+}
+function check(){
+  const total = chats.reduce((a, c) => a + c.rounds, 0);
+  $('sum').textContent = `合計 ${total} / ${MIN} 回合`;
+  $('barI').style.width = Math.min(100, total / MIN * 100) + '%';
+  $('meter').classList.toggle('ok', total >= MIN);
+  let why = '';
+  const id = $('cid').value.trim(), no = $('cno').value.trim().replace(/^No\.?/i, '');
+  if (!id) why = '請填鴨答 ID';
+  else if (!/^\d{4}$/.test(no)) why = '號碼是抽獎卡上的 4 位數字';
+  else if (chats.some(c => !c.name)) why = '每個角色都要填名字';
+  else if (chats.some(c => !c.rounds)) why = '每個角色都要填回合數';
+  else if (chats.some(c => !c.files.length && !c.link)) why = '每個角色都要附截圖或分享連結';
+  else if (total < MIN) why = `回合數加起來還差 ${MIN - total} 回合`;
+  $('why').textContent = why;
+  $('go').disabled = !!why;
+  return !why;
+}
+$('cid').addEventListener('input', check);
+$('cno').addEventListener('input', check);
+$('addchat').addEventListener('click', addChat);
+addChat();
+
+// 截圖壓成 JPEG，長邊最多 1600px
+function shrink(file){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      res(cv.toDataURL('image/jpeg', 0.82));
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = rej;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+const WHY = {
+  nomatch: '號碼和鴨答 ID 對不上抽獎紀錄，請檢查一下有沒有打錯',
+  rounds: '回合數加起來要 100 回合以上',
+  incomplete: '每個角色都要填名字、回合數，並附截圖或連結',
+  nochat: '請至少填一個角色的聊天室',
+  badinput: '請確認鴨答 ID 和 4 位數號碼',
+  error: '送出時出了點問題，請再試一次',
+  net: '連線出了點問題，請再試一次',
+};
+$('go').addEventListener('click', async () => {
+  if (!check()) return;
+  document.body.classList.add('loading');
+  try {
+    const payload = { a: 'claim', id: $('cid').value.trim(), no: $('cno').value.trim(), chats: [] };
+    for (const c of chats){
+      const images = [];
+      for (const f of c.files) images.push(await shrink(f));
+      payload.chats.push({ name: c.name, rounds: c.rounds, link: c.link, images });
+    }
+    let r;
+    try {
+      const resp = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      r = await resp.json();
+    } catch (e) { r = { ok: false, reason: 'net' }; }
+    if (r.ok){
+      $('doneT').textContent = `收到了！${r.prize || ''}`;
+      $('doneP').innerHTML = `合計 ${r.total} 回合。抹茶確認完就會發 ${r.amt ? Number(r.amt).toLocaleString('en-US') + ' 翅' : '翅膀'} 給你，請耐心等等。`;
+      document.body.classList.add('sent');
+      scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      $('why').textContent = WHY[r.reason] || WHY.error;
+    }
+  } finally {
+    document.body.classList.remove('loading');
+  }
+});
+</script>
+</body>
+</html>

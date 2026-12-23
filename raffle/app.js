@@ -229,6 +229,7 @@ function showCard(id, res){
   $('rAmt').innerHTML = `${fmt(T.amt)}<small>翅</small>`;
   $('rNo').textContent = 'No.' + res.no;
   $('rWho').textContent = '鴨答 ID：' + id;
+  $('formBtn').href = `./claim.html?id=${encodeURIComponent(id)}&no=${encodeURIComponent(res.no)}`;
   const card = $('card'); card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
   const after = rv.querySelector('.after'); after.style.animation = 'none'; void after.offsetWidth; after.style.animation = '';
   document.body.classList.add('revealed');
