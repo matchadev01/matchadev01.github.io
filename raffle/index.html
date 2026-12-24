@@ -200,6 +200,12 @@ body.drawing .test{opacity:0;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mine{display:block;margin:10px auto 0;font:700 13px/1 'Noto Sans TC';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
 .mine[hidden],.btn[hidden]{display:none}
+.find{margin:14px 0 0;padding:13px 14px 14px;border:3px solid var(--ink);border-radius:16px;background:#ffe3f0;box-shadow:0 4px 0 var(--ink);text-align:left}
+.find b{display:block;font:900 16px/1.4 'Noto Sans TC'}.find p{margin:2px 0 9px;font:700 12.5px/1.55 'Noto Sans TC'}
+.frow{display:flex;gap:8px}.frow input{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;padding:0 12px;font:700 16px/2.4 'Noto Sans TC';color:var(--ink);background:#fff;outline:0}
+.frow button{flex:none;border:2.5px solid var(--ink);border-radius:12px;padding:0 13px;font:900 14px/1 'Noto Sans TC';color:var(--ink);background:var(--matcha);box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.frow button:disabled{opacity:.55;cursor:wait}.find .fmsg{margin:10px 0 0;color:#b3174f}.find .fmsg[hidden]{display:none}
+body.drawing .find{visibility:hidden}
 .prow.out{opacity:.45}
 .prow.out .left{text-decoration:line-through}
 body.drawing .mine{display:none}
@@ -334,8 +340,11 @@ body.drawing .mine{display:none}
   <div class="field"><label for="cid" data-t="cid">鴨答 ID</label><input id="cid" data-tp="cidPh" placeholder="例如 Matcha_" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   <button class="go" id="go" type="button" disabled>開始烘烤！</button>
   <p class="hint" id="hint">每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。</p>
-  <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg?v=2" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="348"></a><figcaption data-t="idg"><b>ID 填哪個？</b>填你個人頁上 @ 後面那段，像範例就是填 Matcha_</figcaption></figure>
   <button class="mine" id="mine" data-t="mine" type="button" hidden>再看一次我的獎卡</button>
+  <form class="find" id="find"><b data-t="fH">抽過了，找不到獎卡？</b><p data-t="fP">輸入抽獎時的鴨答 ID，就能看到你的獎卡和號碼。</p>
+    <div class="frow"><input id="fid" data-tp="cidPh" aria-label="ID" placeholder="例如 Matcha_" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="fgo" type="submit" data-t="fB">查我的獎卡</button></div>
+    <p class="fmsg" id="fmsg" role="status" hidden></p></form>
+  <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg?v=2" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="348"></a><figcaption data-t="idg"><b>ID 填哪個？</b>填你個人頁上 @ 後面那段，像範例就是填 Matcha_</figcaption></figure>
 </section>
 
 <section class="prizes">
@@ -389,7 +398,7 @@ body.drawing .mine{display:none}
   </div>
 </section>
 
-<script src="./i18n.js?v=1"></script>
+<script src="./i18n.js?v=2"></script>
 <script src="./sound.js?v=4"></script>
 <script>
 (function(){
@@ -400,6 +409,6 @@ body.drawing .mine{display:none}
   sync();
 })();
 </script>
-<script type="module" src="./app.js?v=14"></script>
+<script type="module" src="./app.js?v=15"></script>
 </body>
 </html>

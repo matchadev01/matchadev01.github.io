@@ -2,6 +2,7 @@
 window.I18N = (() => {
 const D = {
 zh: {
+  fB: "查我的獎卡", fW: "查詢中…", f_none: "查不到這個 ID 的抽獎紀錄。確認一下是不是抽獎時填的 ID，還是找不到就留言跟抹茶說。", f_waiting: "這個 ID 在候補名單裡，還沒有抽到獎。有遞補到的話，再查一次就會看到獎卡。",
   tier5: '頭獎', tier4: '二獎', tier3: '三獎', tier2: '四獎', tier1: '五獎', wing: '翅',
   film5: '極道浪漫片・牡丹 × 蓮', film4: '大正時代劇・蓮', film3: '賽博科幻片・真央', film2: '夜櫻愛情片・蓮', film1: '港片黑幫・牡丹',
   left: (l, c) => `剩 ${l} / ${c}`,
@@ -22,6 +23,7 @@ zh: {
   okT: p => `收到了！${p}`, okP: (n, a) => `合計 ${n} 回合。抹茶確認完就會發 ${a} 翅給你，請耐心等等。`,
 },
 en: {
+  fH: "Drew already but can't find your card?", fP: "Enter the CaveDuck ID you drew with to see your card and number.", fB: "Find my card", fW: "Searching…", f_none: "No draw found for this ID. Check that it's the one you drew with. If you still can't find it, leave Matcha a comment.", f_waiting: "This ID is on the waitlist and hasn't won yet. If you get a prize later, search again to see your card.",
   title: "Matcha's Oven Raffle", titleC: 'Claim your prize | Open for Romance 100K',
   tier5: 'Grand prize', tier4: '2nd prize', tier3: '3rd prize', tier2: '4th prize', tier1: '5th prize', wing: 'Wings',
   film5: 'Yakuza romance · Botan × Ren', film4: 'Taisho drama · Ren', film3: 'Cyberpunk sci-fi · Mao', film2: 'Night sakura romance · Ren', film1: 'Hong Kong noir · Botan',
@@ -66,6 +68,7 @@ en: {
   okT: p => `Got it! ${p}`, okP: (n, a) => `${n} rounds in total. Matcha will send you ${a} Wings after checking. Please hang tight.`,
 },
 ko: {
+  fH: "뽑았는데 카드가 안 보이나요?", fP: "추첨 때 쓴 케이브덕 ID를 입력하면 상품 카드와 번호를 볼 수 있어요.", fB: "내 카드 찾기", fW: "찾는 중…", f_none: "이 ID로 뽑은 기록이 없어요. 추첨 때 쓴 ID가 맞는지 확인해 주세요. 그래도 안 보이면 말차에게 댓글로 알려 주세요.", f_waiting: "이 ID는 대기 명단에 있고 아직 당첨되지 않았어요. 나중에 당첨되면 다시 검색했을 때 카드가 보여요.",
   title: '말차 오븐 추첨', titleC: '상품 수령 | 연애 영업 중 100K',
   tier5: '1등', tier4: '2등', tier3: '3등', tier2: '4등', tier1: '5등', wing: '날개',
   film5: '야쿠자 로맨스・보탄 × 렌', film4: '다이쇼 시대극・렌', film3: '사이버 SF・마오', film2: '밤 벚꽃 멜로・렌', film1: '홍콩 누아르・보탄',
@@ -110,6 +113,7 @@ ko: {
   okT: p => `접수했어요! ${p}`, okP: (n, a) => `합계 ${n}턴이에요. 말차가 확인한 뒤 날개 ${a}개를 보내 드려요. 조금만 기다려 주세요.`,
 },
 ja: {
+  fH: "引いたのにカードが見つからない？", fP: "抽選で使ったCaveDuck IDを入力すると、賞品カードと番号が見られます。", fB: "カードを探す", fW: "検索中…", f_none: "このIDの抽選記録がありません。抽選で使ったIDか確認してね。それでも見つからなければ、抹茶にコメントで教えてね。", f_waiting: "このIDは補欠リストにあり、まだ当選していません。繰り上げ当選したら、もう一度検索するとカードが見られます。",
   title: '抹茶オーブン抽選', titleC: '賞品の受け取り｜色恋営業中 100K',
   tier5: '特賞', tier4: '二等賞', tier3: '三等賞', tier2: '四等賞', tier1: '五等賞', wing: '翼',
   film5: '極道ロマンス・牡丹 × 蓮', film4: '大正時代劇・蓮', film3: 'サイバーSF・真央', film2: '夜桜ラブストーリー・蓮', film1: '香港ノワール・牡丹',
@@ -154,6 +158,7 @@ ja: {
   okT: p => `受け付けました！${p}`, okP: (n, a) => `合計 ${n} ターンです。抹茶が確認したら ${a} 翼を送ります。少し待っていてね。`,
 },
 es: {
+  fH: "¿Ya jugaste y no ves tu tarjeta?", fP: "Escribe el ID de CaveDuck que usaste para ver tu tarjeta y tu número.", fB: "Buscar", fW: "Buscando…", f_none: "No hay ningún registro con este ID. Revisa que sea el que usaste en el sorteo. Si sigues sin encontrarlo, déjale un comentario a Matcha.", f_waiting: "Este ID está en la lista de espera y aún no tiene premio. Si te toca uno, busca otra vez y verás tu tarjeta.",
   title: 'Sorteo del Horno de Matcha', titleC: 'Reclamar premio | Abierto al romance 100K',
   tier5: 'Gran premio', tier4: '2.º premio', tier3: '3.er premio', tier2: '4.º premio', tier1: '5.º premio', wing: 'Alas',
   film5: 'Romance yakuza · Botan × Ren', film4: 'Drama Taisho · Ren', film3: 'Ciencia ficción cyberpunk · Mao', film2: 'Romance bajo los cerezos · Ren', film1: 'Noir de Hong Kong · Botan',

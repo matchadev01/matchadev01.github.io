@@ -26,6 +26,7 @@ const ls = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 let forceTier = 0;
 const Mock = {
   async status(){ return { ok: true, open: true, notice: '', left: ls.get('raffleMockLeft', { ...FULL }), wins: ls.get('raffleMockWins', []) }; },
+  async find(id){ await wait(300); return id === 'none' ? { ok: false, reason: 'none' } : { ok: true, id, tier: forceTier || 3, no: '4829' }; },
   async draw(id){
     await wait(300);
     let left = ls.get('raffleMockLeft', { ...FULL });
@@ -47,6 +48,7 @@ const Live = {
     return r.json();
   },
   status(){ return this.get('a=status'); },
+  find(id){ return this.get('a=find&id=' + encodeURIComponent(id)); },
   draw(id){ return this.get('a=draw&id=' + encodeURIComponent(id) + '&d=' + encodeURIComponent(DEV)); },
 };
 const Backend = TEST ? Mock : Live;
@@ -155,6 +157,7 @@ go.addEventListener('click', async () => {
     let r; try { r = await Backend.draw(id); } catch (e) { r = { ok: false, reason: 'net' }; }
     busy = false;
     if (r.ok){ location.reload(); return; }
+    if (r.reason === 'used'){ findCard(id); return; } // 其實抽過了：直接把獎卡拿出來
     toast(r.reason === 'soldout' ? tr('w_wait') : why(r.reason));
     return;
   }
@@ -275,10 +278,25 @@ $('close').addEventListener('click', closeCard);
 const mine = ls.get('raffleMine2', null);
 if (mine && !TEST) $('mine').hidden = false;
 $('mine').addEventListener('click', () => {
-  const m = ls.get('raffleMine2', null); if (!m) return;
+  const m = ls.get('raffleMine2', null) || found; if (m) openCard(m);
+});
+function openCard(m){
   document.body.classList.add('drawing');
   root.setProperty('--tierC', TIERS[m.tier].color);
   document.body.classList.toggle('rainbow', m.tier === 5);
   oven.classList.add('burst');
   showCard(m.id, { tier: m.tier, no: m.no });
-});
+}
+
+// 用鴨答 ID 查獎卡（換瀏覽器、斷線沒看到結果的人用）
+let found = null, finding = false;
+async function findCard(id){
+  if (finding || !id) return;
+  finding = true; $('fgo').disabled = true; $('fgo').textContent = tr('fW');
+  const msg = $('fmsg'); msg.hidden = true;
+  let r; try { r = await Backend.find(id); } catch { r = { ok: false, reason: 'net' }; }
+  finding = false; $('fgo').disabled = false; $('fgo').textContent = tr('fB');
+  if (r.ok && TIERS[r.tier]){ found = { id: r.id, tier: r.tier, no: r.no }; $('fid').blur(); scrollTo(0, 0); openCard(found); return; }
+  msg.textContent = r.reason === 'none' || r.reason === 'waiting' ? tr('f_' + r.reason) : why(r.reason); msg.hidden = false; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+$('find').addEventListener('submit', e => { e.preventDefault(); findCard($('fid').value.trim()); });

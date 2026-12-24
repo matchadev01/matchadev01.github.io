@@ -31,7 +31,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   let out;
   try {
-    out = p.a === 'draw' ? draw_(p.id, p.d) : status_();
+    out = p.a === 'draw' ? draw_(p.id, p.d) : p.a === 'find' ? find_(p.id) : status_();
   } catch (err) {
     out = { ok: false, reason: 'error', msg: String(err) };
   }
@@ -202,6 +202,19 @@ function status_() {
     wins: wins_(rows),
     drawn: rows.length,
   };
+}
+
+// 查自己的獎卡：只讀不寫。抽過回傳獎項和號碼，在候補名單回傳 waiting，都沒有回傳 none
+function find_(rawId) {
+  const id = String(rawId || '').trim();
+  if (!id || id.length > 40) return { ok: false, reason: 'badid' };
+  const { log, wait } = ensure_();
+  const key = norm_(id);
+  const r = rows_(log).find(x => String(x[5]) === key);
+  if (r) return { ok: true, id: String(r[1]).replace(/^@/, ''), tier: NAME2TIER[r[3]], no: String(r[2]) };
+  const n = wait.getLastRow();
+  const keys = n < 2 ? [] : wait.getRange(2, 3, n - 1, 1).getValues().map(x => String(x[0]));
+  return { ok: false, reason: keys.includes(key) ? 'waiting' : 'none' };
 }
 
 function draw_(rawId, rawDev) {
