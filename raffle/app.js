@@ -1,11 +1,12 @@
 // 抹茶烤箱抽獎：畫面流程
 const $ = id => document.getElementById(id);
+const tr = I18N.t, tn = n => tr('tier' + n);
 const TIERS = {
-  5: { name: '頭獎', amt: 50000, count: 1, color: '#ff7ab8', stars: 5, film: '極道浪漫片・牡丹 × 蓮' },
-  4: { name: '二獎', amt: 30000, count: 2, color: '#ffc93c', stars: 4, film: '大正時代劇・蓮' },
-  3: { name: '三獎', amt: 10000, count: 3, color: '#b07cff', stars: 3, film: '賽博科幻片・真央' },
-  2: { name: '四獎', amt: 5000, count: 10, color: '#ff8fc4', stars: 2, film: '夜櫻愛情片・蓮' },
-  1: { name: '五獎', amt: 2000, count: 34, color: '#ff4d6d', stars: 1, film: '港片黑幫・牡丹' },
+  5: { amt: 50000, count: 1, color: '#ff7ab8', stars: 5 },
+  4: { amt: 30000, count: 2, color: '#ffc93c', stars: 4 },
+  3: { amt: 10000, count: 3, color: '#b07cff', stars: 3 },
+  2: { amt: 5000, count: 10, color: '#ff8fc4', stars: 2 },
+  1: { amt: 2000, count: 34, color: '#ff4d6d', stars: 1 },
 };
 // 烤箱光一路升級的顏色（五獎紅、四獎粉、三獎紫、二獎金、頭獎彩虹）
 const GLOW = { 1: '#ff5c7a', 2: '#ff9ad0', 3: '#b98bff', 4: '#ffd34d', 5: '#ff7ab8' };
@@ -58,7 +59,7 @@ function renderList(){
   $('plist').innerHTML = [5, 4, 3, 2, 1].map(t => {
     const T = TIERS[t], l = left[t] ?? T.count;
     const dot = t === 5 ? 'background:conic-gradient(#ff5fa2,#ffd84d,#7dffb0,#5ee0ff,#b98bff,#ff5fa2)' : `background:${T.color}`;
-    return `<div class="prow${l ? '' : ' out'}"><span class="dot" style="${dot}"></span><b>${T.name}</b><span class="amt">${fmt(T.amt)} 翅</span><span class="left">剩 ${l} / ${T.count}</span></div>`;
+    return `<div class="prow${l ? '' : ' out'}"><span class="dot" style="${dot}"></span><b>${tn(t)}</b><span class="amt">${fmt(T.amt)} ${tr('wing')}</span><span class="left">${tr('left', l, T.count)}</span></div>`;
   }).join('');
 }
 
@@ -68,14 +69,14 @@ let lastTicker = '';
 function renderTicker(){
   const left = state.left;
   const items = [];
-  if (!state.open && state.notice) items.push(`<span>⏰ <em>${esc(state.notice)}</em></span>`);
-  state.wins.forEach(w => items.push(`<span>★ 恭喜 <em>${esc(w.id)}</em> 烤出 <em class="w${w.tier}">${TIERS[w.tier].name} ${fmt(TIERS[w.tier].amt)} 翅</em>！</span>`));
+  if (!state.open && state.notice && I18N.lang === 'zh') items.push(`<span>⏰ <em>${esc(state.notice)}</em></span>`);
+  state.wins.forEach(w => items.push(`<span>${tr('tkWin', `<em>${esc(w.id)}</em>`, `<em class="w${w.tier}">${tn(w.tier)} ${fmt(TIERS[w.tier].amt)} ${tr('wing')}</em>`)}</span>`));
   const total = Object.values(left).reduce((a, b) => a + b, 0);
-  if (!total) items.push('<span>50 份獎品全部出爐了，謝謝大家！還沒抽到的可以登記候補</span>');
+  if (!total) items.push(`<span>${tr('tkOut')}</span>`);
   else {
-    if (left[5] > 0) items.push(`<span>頭獎 <em class="w5">50,000 翅</em> 還在烤箱裡，誰會把它烤出來？</span>`);
-    if (left[4] > 0) items.push(`<span>二獎 <em class="w4">30,000 翅</em> 還沒出爐</span>`);
-    items.push(`<span>烤箱裡還剩 <em>${total}</em> 份獎品</span>`);
+    if (left[5] > 0) items.push(`<span>${tr('tk5', `<em class="w5">50,000 ${tr('wing')}</em>`)}</span>`);
+    if (left[4] > 0) items.push(`<span>${tr('tk4', `<em class="w4">30,000 ${tr('wing')}</em>`)}</span>`);
+    items.push(`<span>${tr('tkLeft', `<em>${total}</em>`)}</span>`);
   }
   const html = items.join('');
   if (html === lastTicker) return;
@@ -107,13 +108,14 @@ const vfxReady = import('./vfx.js').then(m => { if (m.init($('fx'))) vfx = m; })
 const input = $('cid'), go = $('go');
 function syncGo(){
   const total = Object.values(state.left).reduce((a, b) => a + b, 0);
-  if (!state.open){ go.disabled = true; go.textContent = '尚未開放'; $('hint').textContent = state.notice || '還沒開放抽獎喔'; return; }
-  if (state.lockDevice && !TEST && ls.get('raffleMine2', null)){ go.disabled = true; go.textContent = '這台裝置抽過了'; $('hint').textContent = '每台裝置只能抽一次。按下面「再看一次我的獎卡」可以重新截圖。'; return; }
-  if (!total){ go.textContent = '登記候補'; $('hint').textContent = '50 份獎品都出爐了。輸入鴨答 ID 可以登記候補，有人沒通過驗證時，抹茶會從候補名單重抽，抽中會另外通知。'; go.disabled = !input.value.trim(); return; }
-  go.textContent = '開始烘烤！'; $('hint').textContent = '每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。';
+  if (!state.open){ go.disabled = true; go.textContent = tr('goClosed'); $('hint').textContent = (I18N.lang === 'zh' && state.notice) || tr('hClosed'); return; }
+  if (state.lockDevice && !TEST && ls.get('raffleMine2', null)){ go.disabled = true; go.textContent = tr('goMine'); $('hint').textContent = tr('hMine'); return; }
+  if (!total){ go.textContent = tr('goWait'); $('hint').textContent = tr('hWait'); go.disabled = !input.value.trim(); return; }
+  go.textContent = tr('go'); $('hint').textContent = tr('hint');
   go.disabled = !input.value.trim();
 }
 input.addEventListener('input', syncGo);
+document.addEventListener('langchange', () => { renderList(); renderTicker(); syncGo(); });
 input.addEventListener('keydown', e => { if (e.key === 'Enter' && !go.disabled) go.click(); });
 $('oven').addEventListener('click', () => { if (!document.body.classList.contains('drawing')) { RSND.tap(); input.focus(); } });
 if (!TEST) $('test').remove(); else $('again').hidden = false;
@@ -153,7 +155,7 @@ go.addEventListener('click', async () => {
     let r; try { r = await Backend.draw(id); } catch (e) { r = { ok: false, reason: 'net' }; }
     busy = false;
     if (r.ok){ location.reload(); return; }
-    toast(r.reason === 'soldout' ? WHY.wait : (WHY[r.reason] || WHY.error));
+    toast(r.reason === 'soldout' ? tr('w_wait') : why(r.reason));
     return;
   }
   RSND.ignite();
@@ -198,24 +200,14 @@ go.addEventListener('click', async () => {
   busy = false;
 });
 
-const WHY = {
-  used: '這個鴨答 ID 已經抽過了喔',
-  device: '這台裝置已經抽過了，每台裝置只能抽一次',
-  closed: '還沒開放抽獎喔',
-  soldout: '50 份獎品剛好全部出爐了！已經幫你登記候補，有人沒通過驗證時會從候補名單重抽',
-  wait: '已經幫你登記候補了！有人沒通過驗證時會從候補名單重抽，抽中會另外通知',
-  busy: '排隊的人有點多，請再按一次',
-  badid: 'ID 好像怪怪的，再檢查一下',
-  net: '連線出了點問題，請再試一次',
-  error: '烤箱卡住了，請再試一次',
-};
+const why = r => tr('w_' + r) || tr('w_error');
 function cancelDraw(res){
   RSND.abort();
   oven.classList.remove('cook', 'shake');
   setGlow('#fff2c9', 0);
   flip(() => document.body.classList.remove('drawing'));
   $('tapme').style.display = '';
-  toast(WHY[res.reason] || WHY.error);
+  toast(why(res.reason));
   if (res.reason === 'closed' && res.notice !== undefined) state.notice = res.notice;
   if (res.reason === 'closed') state.open = false;
   if (res.left) state.left = res.left;
@@ -229,12 +221,12 @@ function showCard(id, res){
   const n = res.tier, T = TIERS[n];
   const rv = $('reveal');
   rv.className = 'reveal t' + n;
-  $('rName').textContent = T.name;
-  $('rFilm').textContent = T.film;
+  $('rName').textContent = tn(n);
+  $('rFilm').textContent = tr('film' + n);
   $('rStars').textContent = '★'.repeat(T.stars);
-  $('rAmt').innerHTML = `${fmt(T.amt)}<small>翅</small>`;
+  $('rAmt').innerHTML = `${fmt(T.amt)}<small>${tr('wing')}</small>`;
   $('rNo').textContent = 'No.' + res.no;
-  $('rWho').textContent = '鴨答 ID：' + id;
+  $('rWho').textContent = tr('who', id);
   $('formBtn').href = `./claim.html?id=${encodeURIComponent(id)}&no=${encodeURIComponent(res.no)}`;
   const card = $('card'); card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
   const after = rv.querySelector('.after'); after.style.animation = 'none'; void after.offsetWidth; after.style.animation = '';

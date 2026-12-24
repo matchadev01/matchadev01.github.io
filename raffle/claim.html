@@ -49,6 +49,12 @@ input.t:focus{box-shadow:0 0 0 4px #d6f2a8}
 .idg a{flex:0 0 190px}.idg img{display:block;width:190px;height:auto;border:2.5px solid var(--ink);border-radius:10px}
 .idg figcaption{font:700 13px/1.65 'Noto Sans TC'}.idg b{display:block;font-weight:900;font-size:14.5px}
 @media(max-width:420px){.idg a{flex-basis:150px}.idg img{width:150px}}
+html:lang(ko) body{word-break:keep-all}
+.lang{position:absolute;right:12px;z-index:30;appearance:none;font:900 13px/1.4 'Noto Sans TC',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 13px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.lang{top:12px}
+html:not([lang^=zh]) .badge{letter-spacing:.02em}
+@media(max-width:700px){.lang{width:38px;height:38px;padding:0 0 0 8px;font-size:17px;line-height:33px;overflow:hidden;text-overflow:clip;white-space:nowrap}
+html:not([lang^=zh]) .badge{font-size:11px;padding:6px 9px}}
 .eg{display:flex;gap:14px;align-items:center;margin:12px 0 0;padding:12px;border:2.5px solid var(--ink);border-radius:14px;background:#f3fbe4}
 .eg a{flex:0 0 118px}.eg img{display:block;width:118px;height:auto;border:2.5px solid var(--ink);border-radius:10px}
 .eg figcaption{font:700 13.5px/1.7 'Noto Sans TC'}.eg b{display:block;font-weight:900;font-size:15px}
@@ -77,65 +83,68 @@ body.sent .done{display:block}
 body.loading .busy{display:grid}
 </style>
 </head>
-<body>
+<body data-title="titleC">
 <div class="wrap">
+  <select class="lang" id="lang" aria-label="Language"><option value="zh">🌏 中文</option><option value="en">🌏 English</option><option value="ko">🌏 한국어</option><option value="ja">🌏 日本語</option><option value="es">🌏 Español</option></select>
   <header class="top">
-    <span class="badge">色戀營業中 100K 感謝祭</span>
-    <h1><span>領獎回傳</span></h1>
-    <p class="lead">填好抽獎拿到的<b>號碼</b>和<b>鴨答 ID</b>，再附上抹茶角色的聊天室證明。<br>
+    <span class="badge" data-t="badge">色戀營業中 100K 感謝祭</span>
+    <h1><span data-t="h1c">領獎回傳</span></h1>
+    <p class="lead" data-t="lead">填好抽獎拿到的<b>號碼</b>和<b>鴨答 ID</b>，再附上抹茶角色的聊天室證明。<br>
     可以混搭，<b>最多 3 個角色</b>，回合數加起來要 <b>100 回合以上</b>。<br>每個角色都要附截圖，截圖要看得到回合數。</p>
   </header>
 
   <div class="form">
     <section class="box">
-      <h2><i>1</i>抽獎資料</h2>
+      <h2><i>1</i><span data-t="b1">抽獎資料</span></h2>
       <div class="row2">
-        <div><label class="f" for="cid">鴨答 ID</label><input class="t" id="cid" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="抽獎時填的 ID"></div>
-        <div><label class="f" for="cno">號碼</label><input class="t" id="cno" inputmode="numeric" maxlength="8" placeholder="例如 4829"></div>
+        <div><label class="f" for="cid" data-t="cid">鴨答 ID</label><input class="t" id="cid" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="抽獎時填的 ID" data-tp="cidPhC"></div>
+        <div><label class="f" for="cno" data-t="no">號碼</label><input class="t" id="cno" inputmode="numeric" maxlength="8" placeholder="例如 4829" data-tp="noPh"></div>
       </div>
-      <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="458"></a><figcaption><b>ID 填哪個？</b>和抽獎時填的一樣，就是個人頁上 @ 後面那段</figcaption></figure>
+      <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg?v=2" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="348"></a><figcaption data-t="idgC"><b>ID 填哪個？</b>和抽獎時填的一樣，就是個人頁上 @ 後面那段</figcaption></figure>
     </section>
 
     <section class="box">
-      <h2><i>2</i>聊天室證明</h2>
-      <figure class="eg"><a href="./example.jpg" target="_blank"><img src="./example.jpg" alt="截圖範例：聊天列表裡，角色名稱後面的 +106 就是回合數" width="896" height="1420"></a>
-        <figcaption><b>截圖範例</b>打開鴨答的聊天列表，角色名稱後面的「+106」就是回合數。截圖要拍到角色名稱和這個數字，對話內容可以先遮掉。</figcaption></figure>
+      <h2><i>2</i><span data-t="b2">聊天室證明</span></h2>
+      <figure class="eg"><a href="./example.jpg" target="_blank"><img src="./example.jpg?v=2" alt="截圖範例：聊天列表裡，角色名稱後面的 +106 就是回合數" width="896" height="1280"></a>
+        <figcaption data-t="eg"><b>截圖範例</b>打開鴨答的聊天列表，角色名稱後面的「+106」就是回合數。截圖要拍到角色名稱和這個數字，對話內容可以先遮掉。</figcaption></figure>
       <div id="chats"></div>
-      <button class="addchat" id="addchat" type="button">＋ 再加一個角色</button>
+      <button class="addchat" id="addchat" data-t="addChat" type="button">＋ 再加一個角色</button>
       <div class="meter" id="meter"><span id="sum">合計 0 / 100 回合</span><div class="bar"><i id="barI"></i></div></div>
     </section>
 
     <section class="box">
-      <h2><i>3</i>確認</h2>
+      <h2><i>3</i><span data-t="b3">確認</span></h2>
       <ul class="rl">
-        <li>號碼是抽獎當下隨機產生的，要和抽獎的鴨答 ID 對得上才能送出。</li>
-        <li>聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上。</li>
-        <li>每個角色都要附截圖，截圖要看得到回合數。</li>
-        <li>領獎到 1/2（六）23:59（台灣時間）為止，逾期視同放棄。</li>
-        <li>抹茶會逐筆核對。回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格。</li>
+        <li data-t="c1">號碼是抽獎當下隨機產生的，要和抽獎的鴨答 ID 對得上才能送出。</li>
+        <li data-t="c2">聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上。</li>
+        <li data-t="c3">每個角色都要附截圖，截圖要看得到回合數。</li>
+        <li data-t="c4">領獎到 1/2（六）23:59（台灣時間）為止，逾期視同放棄。</li>
+        <li data-t="c5">抹茶會逐筆核對。回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格。</li>
       </ul>
-      <label class="agree"><input type="checkbox" id="agree"><span>我已閱讀<a href="./#rules" target="_blank">活動辦法</a>，了解如經驗證發現不符合資格，將由抹茶重新抽出該獎項。</span></label>
+      <label class="agree"><input type="checkbox" id="agree"><span data-t="agree">我已閱讀<a href="./#rules" target="_blank">活動辦法</a>，了解如經驗證發現不符合資格，將由抹茶重新抽出該獎項。</span></label>
     </section>
 
-    <button class="go" id="go" type="button" disabled>送出領獎資料</button>
+    <button class="go" id="go" data-t="send" type="button" disabled>送出領獎資料</button>
     <p class="why" id="why"></p>
   </div>
 
   <section class="box done" id="done">
     <div style="font-size:40px">🎉</div>
-    <div class="big" id="doneT">收到了！</div>
-    <p id="doneP">抹茶確認完就會發翅膀給你，請耐心等等。</p>
+    <div class="big" id="doneT" data-t="doneT">收到了！</div>
+    <p id="doneP" data-t="doneP">抹茶確認完就會發翅膀給你，請耐心等等。</p>
   </section>
 
-  <div style="text-align:center"><a class="back" href="./">回到抹茶烤箱</a></div>
+  <div style="text-align:center"><a class="back" href="./" data-t="back">回到抹茶烤箱</a></div>
 </div>
-<div class="busy"><div id="busyT">上傳中，請不要關掉頁面…</div></div>
+<div class="busy"><div id="busyT" data-t="busy">上傳中，請不要關掉頁面…</div></div>
 
 <datalist id="names">
   <option value="色戀營業中"><option value="電競經理今天也在寫辭職信"><option value="浣熊大戰佛州殭屍"><option value="雷恩"><option value="諾拉"><option value="塞傑姆"><option value="韓承佑"><option value="艾爾溫"><option value="色鬼模擬器"><option value="伊萊＆迦勒"><option value="尼克"><option value="文風指南助手"><option value="FOWL PLAY：一隻鳥的犯罪生涯"><option value="傑伊"><option value="慕容珣"><option value="同臉"><option value="洛肯"><option value="鳶"><option value="晨夕與共"><option value="宇哲"><option value="尤里"><option value="凱恩"><option value="李蓮"><option value="星星">
 </datalist>
 
+<script src="./i18n.js?v=1"></script>
 <script>
+const tr = I18N.t;
 const API = 'https://script.google.com/macros/s/AKfycbwA5VfTqKGPr0_CX1UGKC23EhrpjjIoV6vPVWU1wuMSxA8wmzl0v8QVGu2Zrv0HsNLc/exec';
 const MIN = 100, MAXCHAT = 3, MAXIMG = 4;
 const $ = id => document.getElementById(id);
@@ -155,13 +164,13 @@ function addChat(){
   const el = document.createElement('div');
   el.className = 'chat';
   el.innerHTML = `
-    <div class="hd"><span class="ttl"></span><button class="rm" type="button">移除</button></div>
+    <div class="hd"><span class="ttl"></span><button class="rm" type="button" data-t="rm">移除</button></div>
     <div class="crow">
-      <div><label class="f">角色<small>可以直接打字</small></label><input class="t nm" list="names" maxlength="60" placeholder="選擇或輸入角色名"></div>
-      <div><label class="f">回合數</label><input class="t rd" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
+      <div><label class="f" data-t="nm">角色<small>可以直接打字</small></label><input class="t nm" list="names" maxlength="60" placeholder="選擇或輸入角色名" data-tp="nmPh"></div>
+      <div><label class="f" data-t="rd">回合數</label><input class="t rd" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
     </div>
-    <label class="f">截圖<small>最多 ${MAXIMG} 張，要看得到回合數</small></label>
-    <div class="up"><label class="add">＋<br>加截圖<input type="file" accept="image/*" multiple></label></div>
+    <label class="f" data-t="shot">截圖<small>最多 ${MAXIMG} 張，要看得到回合數</small></label>
+    <div class="up"><label class="add"><span data-t="add">＋<br>加截圖</span><input type="file" accept="image/*" multiple></label></div>
 `;
   c.el = el;
   el.querySelector('.nm').addEventListener('input', e => { c.name = e.target.value.trim(); check(); });
@@ -173,7 +182,7 @@ function addChat(){
     drawThumbs(c); check();
   });
   chats.push(c);
-  $('chats').appendChild(el);
+  $('chats').appendChild(el); I18N.scan(el);
   relabel(); check();
 }
 function drawThumbs(c){
@@ -189,23 +198,23 @@ function drawThumbs(c){
   c.el.querySelector('.add').style.display = c.files.length >= MAXIMG ? 'none' : '';
 }
 function relabel(){
-  chats.forEach((c, i) => { c.el.querySelector('.ttl').textContent = `角色 ${i + 1}`; c.el.querySelector('.rm').style.display = chats.length > 1 ? '' : 'none'; });
+  chats.forEach((c, i) => { c.el.querySelector('.ttl').textContent = tr('chatN', i + 1); c.el.querySelector('.rm').style.display = chats.length > 1 ? '' : 'none'; });
   $('addchat').hidden = chats.length >= MAXCHAT;
 }
 function check(){
   const total = chats.reduce((a, c) => a + c.rounds, 0);
-  $('sum').textContent = `合計 ${total} / ${MIN} 回合`;
+  $('sum').textContent = tr('sum', total, MIN);
   $('barI').style.width = Math.min(100, total / MIN * 100) + '%';
   $('meter').classList.toggle('ok', total >= MIN);
   let why = '';
   const id = $('cid').value.trim(), no = $('cno').value.trim().replace(/^No\.?/i, '');
-  if (!id) why = '請填鴨答 ID';
-  else if (!/^\d{4}$/.test(no)) why = '號碼是抽獎卡上的 4 位數字';
-  else if (chats.some(c => !c.name)) why = '每個角色都要填名字';
-  else if (chats.some(c => !c.rounds)) why = '每個角色都要填回合數';
-  else if (chats.some(c => !c.files.length)) why = '每個角色都要附截圖';
-  else if (total < MIN) why = `回合數加起來還差 ${MIN - total} 回合`;
-  else if (!$('agree').checked) why = '請勾選同意活動辦法';
+  if (!id) why = tr('e_id');
+  else if (!/^\d{4}$/.test(no)) why = tr('e_no');
+  else if (chats.some(c => !c.name)) why = tr('e_name');
+  else if (chats.some(c => !c.rounds)) why = tr('e_rd');
+  else if (chats.some(c => !c.files.length)) why = tr('e_img');
+  else if (total < MIN) why = tr('e_more', MIN - total);
+  else if (!$('agree').checked) why = tr('e_agree');
   $('why').textContent = why;
   $('go').disabled = !!why;
   return !why;
@@ -214,6 +223,7 @@ $('cid').addEventListener('input', check);
 $('cno').addEventListener('input', check);
 $('agree').addEventListener('change', check);
 $('addchat').addEventListener('click', addChat);
+document.addEventListener('langchange', () => { relabel(); check(); });
 addChat();
 
 // 截圖壓成 JPEG，長邊最多 1600px
@@ -233,15 +243,6 @@ function shrink(file){
   });
 }
 
-const WHY = {
-  nomatch: '號碼和鴨答 ID 對不上抽獎紀錄，請檢查一下有沒有打錯',
-  rounds: '回合數加起來要 100 回合以上',
-  incomplete: '每個角色都要填名字、回合數，並附截圖',
-  nochat: '請至少填一個角色的聊天室',
-  badinput: '請確認鴨答 ID 和 4 位數號碼',
-  error: '送出時出了點問題，請再試一次',
-  net: '連線出了點問題，請再試一次',
-};
 $('go').addEventListener('click', async () => {
   if (!check()) return;
   document.body.classList.add('loading');
@@ -258,12 +259,13 @@ $('go').addEventListener('click', async () => {
       r = await resp.json();
     } catch (e) { r = { ok: false, reason: 'net' }; }
     if (r.ok){
-      $('doneT').textContent = `收到了！${r.prize || ''}`;
-      $('doneP').innerHTML = `合計 ${r.total} 回合。抹茶確認完就會發 ${r.amt ? Number(r.amt).toLocaleString('en-US') + ' 翅' : '翅膀'} 給你，請耐心等等。`;
+      const tier = { 50000: 5, 30000: 4, 10000: 3, 5000: 2, 2000: 1 }[r.amt];
+      $('doneT').textContent = tr('okT', tier ? tr('tier' + tier) : (r.prize || ''));
+      $('doneP').innerHTML = tr('okP', r.total, Number(r.amt).toLocaleString('en-US'));
       document.body.classList.add('sent');
       scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      $('why').textContent = WHY[r.reason] || WHY.error;
+      $('why').textContent = tr('c_' + r.reason) || tr('c_error');
     }
   } finally {
     document.body.classList.remove('loading');

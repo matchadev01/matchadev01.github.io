@@ -30,6 +30,14 @@ body{font-family:'Noto Sans TC',system-ui,sans-serif;color:var(--ink);overflow-x
   background-attachment:fixed}
 button,input{font-family:inherit}
 
+html:lang(ko) body{word-break:keep-all}
+.lang{position:absolute;right:12px;z-index:30;appearance:none;font:900 13px/1.4 'Noto Sans TC',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 13px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.lang{top:calc(44px + env(safe-area-inset-top))}
+body.drawing .lang{visibility:hidden}
+html:not([lang^=zh]) .badge{letter-spacing:.02em}
+@media(max-width:700px){.lang{width:38px;height:38px;padding:0 0 0 8px;font-size:17px;line-height:33px;overflow:hidden;text-overflow:clip;white-space:nowrap}
+html:not([lang^=zh]) .badge{font-size:11px;padding:6px 9px}}
+@media(max-width:350px){.badge{position:relative;left:16px}}
 /* ---------- 上方 ---------- */
 .top{text-align:center;padding:calc(52px + env(safe-area-inset-top)) 16px 0;transition:opacity .4s,transform .4s}
 .badge{display:inline-block;font:900 12px/1 'Noto Sans TC';letter-spacing:.12em;color:#fff;background:#e2557f;border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
@@ -248,14 +256,15 @@ body.drawing .mine{display:none}
   <button id="bMusic" type="button" aria-label="背景音樂" title="背景音樂"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l12-2v12.5a2.5 2.5 0 1 1-2-2.45V6.4L9 7.7z"/></svg></button>
   <button id="bSfx" type="button" aria-label="音效" title="音效"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
 </div>
-<div class="ticker" id="ticker" aria-live="polite"><span class="tag">出爐快報</span><div class="lane"><div class="run" id="run"></div></div></div>
-<button class="skip" id="skip" type="button">略過 ›</button>
+<select class="lang" id="lang" aria-label="Language"><option value="zh">🌏 中文</option><option value="en">🌏 English</option><option value="ko">🌏 한국어</option><option value="ja">🌏 日本語</option><option value="es">🌏 Español</option></select>
+<div class="ticker" id="ticker" aria-live="polite"><span class="tag" data-t="tag">出爐快報</span><div class="lane"><div class="run" id="run"></div></div></div>
+<button class="skip" id="skip" type="button" data-t="skip">略過 ›</button>
 
 <main class="layout">
 <header class="top">
-  <span class="badge">色戀營業中 100K 感謝祭</span>
-  <h1><span>抹茶烤箱抽獎</span></h1>
-  <p>把鴨答 ID 放進烤箱，烤出你的翅膀。<br>50 份獎品全部有獎，抽完為止。</p>
+  <span class="badge" data-t="badge">色戀營業中 100K 感謝祭</span>
+  <h1><span data-t="h1">抹茶烤箱抽獎</span></h1>
+  <p data-t="intro">把鴨答 ID 放進烤箱，烤出你的翅膀。<br>50 份獎品全部有獎，抽完為止。</p>
 </header>
 
 <section class="stage" id="stage">
@@ -317,33 +326,33 @@ body.drawing .mine{display:none}
         <path d="M244 214 c-7 -9 -20 -2 -14 8 l14 13 l14 -13 c6 -10 -7 -17 -14 -8z" fill="#ff8fb8" stroke="#3a2433" stroke-width="4" stroke-linejoin="round" transform="rotate(12 244 220)"/>
       </g>
     </svg>
-    <span class="tapme" id="tapme">輸入 ID 再按下面的按鈕</span>
+    <span class="tapme" id="tapme" data-t="tapme">輸入 ID 再按下面的按鈕</span>
   </div>
 </section>
 
 <section class="form" id="form">
-  <div class="field"><label for="cid">鴨答 ID</label><input id="cid" placeholder="例如 Matcha_" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="field"><label for="cid" data-t="cid">鴨答 ID</label><input id="cid" data-tp="cidPh" placeholder="例如 Matcha_" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   <button class="go" id="go" type="button" disabled>開始烘烤！</button>
   <p class="hint" id="hint">每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。</p>
-  <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="458"></a><figcaption><b>ID 填哪個？</b>填你個人頁上 @ 後面那段，像範例就是填 Matcha_</figcaption></figure>
-  <button class="mine" id="mine" type="button" hidden>再看一次我的獎卡</button>
+  <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg?v=2" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="348"></a><figcaption data-t="idg"><b>ID 填哪個？</b>填你個人頁上 @ 後面那段，像範例就是填 Matcha_</figcaption></figure>
+  <button class="mine" id="mine" data-t="mine" type="button" hidden>再看一次我的獎卡</button>
 </section>
 
 <section class="prizes">
-  <h2>今日出爐</h2>
+  <h2 data-t="today">今日出爐</h2>
   <div id="plist"></div>
-  <h2 id="rules" style="margin-top:26px">活動辦法</h2>
+  <h2 id="rules" data-t="rules" style="margin-top:26px">活動辦法</h2>
   <ol class="rules">
-    <li><b>活動內容</b>：色戀營業中 100K 感謝抽獎，共 50 份獎品，全部有獎，先抽先得，抽完為止。</li>
-    <li><b>活動時間</b>：即日起到 12/26（六）23:59（台灣時間），限時 3 天。50 份提早抽完的話，就提前結束。</li>
-    <li><b>參加方式</b>：輸入自己的鴨答 ID，按「開始烘烤」，當場開獎。</li>
-    <li><b>參加次數</b>：每人限抽一次。同一個鴨答 ID、同一台裝置都只能抽一次。</li>
-    <li><b>保存號碼</b>：抽到的卡片上有 4 位數號碼，是領獎的唯一憑證。請截圖保存。號碼是開獎當下隨機產生的，抹茶事先也不知道。</li>
-    <li><b>領獎方式</b>：到<a href="./claim.html">領獎頁</a>回傳鴨答 ID、號碼和聊天室證明。聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上，每個角色都要附看得到回合數的截圖。領獎到 1/2（六）23:59（台灣時間）為止，逾期視同放棄。</li>
-    <li><b>資格審核</b>：抹茶會核對號碼、鴨答 ID 和聊天紀錄。號碼和 ID 對不上、回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格，該獎項由抹茶重新抽出。</li>
-    <li><b>候補</b>：50 份抽完後還來的人，按「登記候補」就能留下 ID。有人資格不符時，抹茶會從候補名單重抽，抽中另行通知。</li>
-    <li><b>發獎</b>：審核通過後，由抹茶發放翅膀。</li>
-    <li>活動如有未盡事宜，抹茶保留調整的權利。</li>
+    <li data-t="r1"><b>活動內容</b>：色戀營業中 100K 感謝抽獎，共 50 份獎品，全部有獎，先抽先得，抽完為止。</li>
+    <li data-t="r2"><b>活動時間</b>：即日起到 12/26（六）23:59（台灣時間），限時 3 天。50 份提早抽完的話，就提前結束。</li>
+    <li data-t="r3"><b>參加方式</b>：輸入自己的鴨答 ID，按「開始烘烤」，當場開獎。</li>
+    <li data-t="r4"><b>參加次數</b>：每人限抽一次。同一個鴨答 ID、同一台裝置都只能抽一次。</li>
+    <li data-t="r5"><b>保存號碼</b>：抽到的卡片上有 4 位數號碼，是領獎的唯一憑證。請截圖保存。號碼是開獎當下隨機產生的，抹茶事先也不知道。</li>
+    <li data-t="r6"><b>領獎方式</b>：到<a href="./claim.html">領獎頁</a>回傳鴨答 ID、號碼和聊天室證明。聊天室可以混搭，最多 3 個抹茶的角色，回合數加起來要 100 回合以上，每個角色都要附看得到回合數的截圖。領獎到 1/2（六）23:59（台灣時間）為止，逾期視同放棄。</li>
+    <li data-t="r7"><b>資格審核</b>：抹茶會核對號碼、鴨答 ID 和聊天紀錄。號碼和 ID 對不上、回合數不足、冒用別人的號碼、用多個帳號重複參加，或沒在期限內回傳，都會取消得獎資格，該獎項由抹茶重新抽出。</li>
+    <li data-t="r8"><b>候補</b>：50 份抽完後還來的人，按「登記候補」就能留下 ID。有人資格不符時，抹茶會從候補名單重抽，抽中另行通知。</li>
+    <li data-t="r9"><b>發獎</b>：審核通過後，由抹茶發放翅膀。</li>
+    <li data-t="r10">活動如有未盡事宜，抹茶保留調整的權利。</li>
   </ol>
 </section>
 
@@ -372,14 +381,15 @@ body.drawing .mine{display:none}
     <div class="shine"></div>
   </div>
   <div class="after">
-    <p>請截圖保存這張卡。<br>領獎時要回傳號碼和聊天室證明（最多 3 個角色，合計 100 回合以上）。</p>
+    <p data-t="after">請截圖保存這張卡。<br>領獎時要回傳號碼和聊天室證明（最多 3 個角色，合計 100 回合以上）。</p>
     <div class="row">
-      <a class="btn g" id="formBtn" href="./claim.html">去填領獎表單</a>
-      <button class="btn" id="again" type="button" hidden>再抽一次（測試）</button><button class="btn" id="close" type="button">回到烤箱</button>
+      <a class="btn g" id="formBtn" data-t="toForm" href="./claim.html">去填領獎表單</a>
+      <button class="btn" id="again" type="button" hidden>再抽一次（測試）</button><button class="btn" id="close" data-t="close" type="button">回到烤箱</button>
     </div>
   </div>
 </section>
 
+<script src="./i18n.js?v=1"></script>
 <script src="./sound.js?v=4"></script>
 <script>
 (function(){
@@ -390,6 +400,6 @@ body.drawing .mine{display:none}
   sync();
 })();
 </script>
-<script type="module" src="./app.js?v=13"></script>
+<script type="module" src="./app.js?v=14"></script>
 </body>
 </html>
