@@ -45,6 +45,10 @@ input.t:focus{box-shadow:0 0 0 4px #d6f2a8}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:900 12px/1 sans-serif;cursor:pointer;padding:0}
 .or{font:700 12px/1 'Noto Sans TC';opacity:.55;margin:10px 0 0}
+.idg{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:10px;border:2.5px solid var(--ink);border-radius:14px;background:#f3fbe4;text-align:left}
+.idg a{flex:0 0 190px}.idg img{display:block;width:190px;height:auto;border:2.5px solid var(--ink);border-radius:10px}
+.idg figcaption{font:700 13px/1.65 'Noto Sans TC'}.idg b{display:block;font-weight:900;font-size:14.5px}
+@media(max-width:420px){.idg a{flex-basis:150px}.idg img{width:150px}}
 .eg{display:flex;gap:14px;align-items:center;margin:12px 0 0;padding:12px;border:2.5px solid var(--ink);border-radius:14px;background:#f3fbe4}
 .eg a{flex:0 0 118px}.eg img{display:block;width:118px;height:auto;border:2.5px solid var(--ink);border-radius:10px}
 .eg figcaption{font:700 13.5px/1.7 'Noto Sans TC'}.eg b{display:block;font-weight:900;font-size:15px}
@@ -89,6 +93,7 @@ body.loading .busy{display:grid}
         <div><label class="f" for="cid">鴨答 ID</label><input class="t" id="cid" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="抽獎時填的 ID"></div>
         <div><label class="f" for="cno">號碼</label><input class="t" id="cno" inputmode="numeric" maxlength="8" placeholder="例如 4829"></div>
       </div>
+      <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="458"></a><figcaption><b>ID 填哪個？</b>和抽獎時填的一樣，就是個人頁上 @ 後面那段</figcaption></figure>
     </section>
 
     <section class="box">

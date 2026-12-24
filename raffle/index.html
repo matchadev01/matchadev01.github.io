@@ -80,6 +80,10 @@ button,input{font-family:inherit}
 .go{display:block;width:100%;margin-top:14px;padding:13px 0 14px;font:900 20px/1 'Noto Sans TC';letter-spacing:.12em;color:var(--ink);background:var(--matcha);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s,filter .2s}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 .go:disabled{filter:grayscale(.7) opacity(.6);cursor:not-allowed}
+.idg{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:10px;border:2.5px solid var(--ink);border-radius:14px;background:#f3fbe4;text-align:left}
+.idg a{flex:0 0 190px}.idg img{display:block;width:190px;height:auto;border:2.5px solid var(--ink);border-radius:10px}
+.idg figcaption{font:700 13px/1.65 'Noto Sans TC'}.idg b{display:block;font-weight:900;font-size:14.5px}
+@media(max-width:420px){.idg a{flex-basis:150px}.idg img{width:150px}}
 .hint{margin:10px 0 0;text-align:center;font:500 12px/1.5 'Noto Sans TC';opacity:.65}
 
 /* ---------- 獎項列表 ---------- */
@@ -321,6 +325,7 @@ body.drawing .mine{display:none}
   <div class="field"><label for="cid">鴨答 ID</label><input id="cid" placeholder="例如 Matcha_" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   <button class="go" id="go" type="button" disabled>開始烘烤！</button>
   <p class="hint" id="hint">每個鴨答 ID 只能抽一次。抽到的畫面請截圖保存。</p>
+  <figure class="idg"><a href="./example-id.jpg" target="_blank"><img src="./example-id.jpg" alt="鴨答 ID 範例：個人頁上 @ 後面的 Matcha_ 就是 ID" width="1044" height="458"></a><figcaption><b>ID 填哪個？</b>填你個人頁上 @ 後面那段，像範例就是填 Matcha_</figcaption></figure>
   <button class="mine" id="mine" type="button" hidden>再看一次我的獎卡</button>
 </section>
 
