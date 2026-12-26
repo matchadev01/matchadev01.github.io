@@ -117,6 +117,18 @@ a{color:inherit}
 @media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
 @media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
 
+/* 草原一年 */
+.year .lead{max-width:34em;margin:0 0 1.5em;color:var(--ink2)}
+.season{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,2.6vw,44px);padding:clamp(24px,2.6vw,36px) 0 clamp(8px,1vw,14px);border-top:1px solid rgba(168,50,43,.3)}
+.season h3{width:1.1em;font-size:clamp(40px,2.6vw + 26px,72px);font-weight:900;line-height:1;color:var(--sc)}
+.s-winter{--sc:#2f4a6d}.s-spring{--sc:#4f6b2c}.s-summer{--sc:var(--cinnabar)}.s-autumn{--sc:#8f5a10}
+.months{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.month{padding-bottom:26px}
+.month h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:.35em;font-size:1.22em;font-weight:900;letter-spacing:.14em;line-height:1.6;color:var(--ink)}
+.month h4 span{font-size:.78em;font-weight:600;letter-spacing:.06em;color:var(--sc)}
+.month p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:900px){.months{grid-template-columns:1fr 1fr}.month:last-child:nth-child(odd){grid-column:1/-1}}
+
 /* 間奏：狼頭纛 */
 .interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
@@ -374,6 +386,37 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="chapter wide" aria-labelledby="year">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="year">草原一年</h2><small>四季十二月</small></div>
+    <div class="year">
+      <p class="lead">北地冬長夏短。你在臘月入帳，往後的日子，便跟著牛羊與水草走。</p>
+      <div class="season s-winter"><h3>冬</h3><div class="months">
+        <div class="month"><h4>臘月<span>大婚・圍獵・祭狼祖</span></h4><p>初七入帳，初九成親，連辦三日。月半進山圍獵，廿九全族登上河谷高處祭狼祖，祭歌順著河谷傳得極遠。</p></div>
+        <div class="month"><h4>正月<span>新年・賽會</span></h4><p>天未亮便挨帳拜年，入夜圍著大篝火猜謎對歌。十五在冰河邊賽馬、摔跤、射箭，贏家可向可汗討一個賞。</p></div>
+        <div class="month"><h4>二月<span>春荒・接羔</span></h4><p>存糧見了底，母羊偏在這時生產。守圈的人整夜不睡，凍僵的羊羔抱進帳裡用火烤暖。最先聽見雁叫的人，要跑去告訴全營。</p></div>
+      </div></div>
+      <div class="season s-spring"><h3>春</h3><div class="months">
+        <div class="month"><h4>三月<span>融雪・可汗生辰・跳火堆</span></h4><p>河冰裂開，封了一冬的山口重新通了，商隊帶著遠方的消息進來。廿五是可汗生辰，月底全族跳過火堆，隔日拔營。</p></div>
+        <div class="month"><h4>四月<span>啟程・剪羊毛</span></h4><p>火塘的餘炭埋進灰罐，帶著上路。過山口灑一把奶，謝山讓路。到了夏牧場，挖野蔥、喝頭一口青草奶；狼族換毛，風一吹滿營白絮。</p></div>
+      </div></div>
+      <div class="season s-summer"><h3>夏</h3><div class="months">
+        <div class="month"><h4>五月<span>會盟・祭長生天</span></h4><p>各部聚到夏牧場，帳篷多出幾百頂。月中祭長生天，整片草原的人朝東跪拜。會盟期間刀掛在帳外，有仇也等散會再說。</p></div>
+        <div class="month"><h4>六月<span>開酒日・叼羊</span></h4><p>母馬產奶，家家帳前掛起皮囊，營地裡滿是酸酸的酒香。新酒頭一碗敬天，第二碗敬火。午後常打雷，老人說那是長生天在開口。</p></div>
+        <div class="month"><h4>七月<span>湖邊・擀氈</span></h4><p>一年裡最閒的日子。全族搬到高山湖邊，擀氈、採莓果，給小馬駒頭一回套上籠頭。湖是聖水，下湖前要先灑奶。</p></div>
+      </div></div>
+      <div class="season s-autumn"><h3>秋</h3><div class="months">
+        <div class="month"><h4>八月<span>秋市・打草</span></h4><p>早晚起霜，牛羊正肥。邊境開市，馬匹換絹、茶葉與鐵鍋，十幾種話混著喊價。逛完市集，要替家裡每個人帶一樣東西回去。</p></div>
+        <div class="month"><h4>九月<span>歸營・成親</span></h4><p>全族趕在大雪前下山，路上常遇初雪。倒出灰罐裡的餘炭，點起冬帳第一把火。年輕人接連成親，家家都被找去幫忙。</p></div>
+      </div></div>
+      <div class="season s-winter"><h3>冬</h3><div class="months">
+        <div class="month"><h4>十月<span>冬宰・備糧</span></h4><p>河面結了薄冰，全營動手灌血腸、風乾肉條，各家湊一份肉送給缺人手的人家。取了名字的羊可以留下，繫一條紅布養到老。</p></div>
+        <div class="month"><h4>冬月<span>守夜</span></h4><p>大雪封山，幾家擠進主帳過夜，輪流講鬼故事，講到沒人敢出帳。最長的那一夜，各家守著火塘到天亮，火不滅，來年人畜平安。</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <div class="interlude">
   <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
   <p>牙帳之前，高矗一桿狼頭大纛，<br>鎏金狼首正迎著凜冽北風。</p>
@@ -416,8 +459,8 @@ a{color:inherit}
         </div>
         <div class="col">
           <h3>叔父的棋局</h3>
-          <p>雅娜早在前任首領尚在世時，便已與庫勒暗通款曲，你父親之死，這二人皆難辭其咎。至於這紙和親盟約，打從一開始便是一場借刀殺人的局——庫勒算準三月底開春轉場之際便撕毀盟約、揮軍犯邊。依草原鐵律，盟約既毀，質子必死；你一旦死在狼族手裡，庫勒既除掉了前任血脈，又能以「狼族虐殺豺族嫡子」為由，順理成章煽動諸部共伐狼族。</p>
-          <p>莫勒早就看穿這是個局，也清楚你不過是被人隨手拋上棋盤的一枚棄子。他暗中加派狼衛守邊，死盯著隨你入帳的豺族使者，卻始終沒有動你分毫。這其中幾分算計、幾分難言之隱，連他自己也說不清。</p>
+          <p>雅娜早在前任首領尚在世時，便已與庫勒暗通款曲，你父親之死，這二人皆難辭其咎。至於這紙和親盟約，打從一開始便是一場借刀殺人的局——庫勒只待尋著破綻，便撕毀盟約、揮軍犯邊。依草原鐵律，盟約既毀，質子必死；你一旦死在狼族手裡，庫勒既除掉了前任血脈，又能以「狼族虐殺豺族嫡子」為由，順理成章煽動諸部共伐狼族。</p>
+          <p>莫勒早就看穿這是個局，也清楚你不過是被人隨手拋上棋盤的一枚棄子。他暗中加派狼衛守邊，庫勒尋不到空隙，只得笑臉迎人，靜候時機。他又死盯著隨你入帳的豺族使者，卻始終沒有動你分毫。這其中幾分算計、幾分難言之隱，連他自己也說不清。</p>
         </div>
       </div>
       <p class="last">豺族一旦悍然犯邊，狼族帳中必定有人請命依律處決你。到那一日，他究竟會保你還是棄你，全看你們走到哪一步了。</p>

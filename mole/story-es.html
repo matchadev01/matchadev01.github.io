@@ -117,6 +117,18 @@ a{color:inherit}
 @media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
 @media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
 
+/* 草原一年 */
+.year .lead{max-width:34em;margin:0 0 1.5em;color:var(--ink2)}
+.season{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,2.6vw,44px);padding:clamp(24px,2.6vw,36px) 0 clamp(8px,1vw,14px);border-top:1px solid rgba(168,50,43,.3)}
+.season h3{width:1.1em;font-size:clamp(40px,2.6vw + 26px,72px);font-weight:900;line-height:1;color:var(--sc)}
+.s-winter{--sc:#2f4a6d}.s-spring{--sc:#4f6b2c}.s-summer{--sc:var(--cinnabar)}.s-autumn{--sc:#8f5a10}
+.months{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.month{padding-bottom:26px}
+.month h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:.35em;font-size:1.22em;font-weight:900;letter-spacing:.14em;line-height:1.6;color:var(--ink)}
+.month h4 span{font-size:.78em;font-weight:600;letter-spacing:.06em;color:var(--sc)}
+.month p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:900px){.months{grid-template-columns:1fr 1fr}.month:last-child:nth-child(odd){grid-column:1/-1}}
+
 /* 間奏：狼頭纛 */
 .interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
@@ -248,6 +260,10 @@ a{color:inherit}
 .c-title small{letter-spacing:.12em;padding-top:0}
 .custom{grid-template-columns:1fr}
 .custom h3{font-size:clamp(22px,.8vw + 18px,30px);letter-spacing:.02em;margin-bottom:.35em}
+.season{grid-template-columns:1fr}
+.season h3{width:auto;font-size:clamp(28px,1.4vw + 20px,42px);letter-spacing:.02em;margin-bottom:.5em}
+.month h4{letter-spacing:.02em}
+.month p{text-align:left;hyphens:auto}
 .interlude p{max-width:15em;letter-spacing:.03em;line-height:1.9}
 .band-h h2,.letter summary h2,.core-title h2{letter-spacing:.05em;padding-left:0}
 .person h3,.parent h3,.vow h3,.truth h3,.side-name,.link-card b,.open-btn,.person .role,.parent h3 span{letter-spacing:.08em}
@@ -398,6 +414,37 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="chapter wide" aria-labelledby="year">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="year">Un año en la estepa</h2><small>Los doce meses</small></div>
+    <div class="year">
+      <p class="lead">En el Norte el invierno es largo y el verano, breve. Llegas a las tiendas en el duodécimo mes, y desde entonces la vida sigue a los rebaños, el agua y la hierba.</p>
+      <div class="season s-winter"><h3>Invierno</h3><div class="months">
+        <div class="month"><h4>Duodécimo mes<span>Boda, gran cacería, ritos del Lobo Ancestro</span></h4><p>Llegas el día siete, y la boda empieza el nueve y dura tres días. A mediados de mes los cazadores suben a las montañas. El veintinueve toda la tribu asciende sobre el valle para honrar al Lobo Ancestro, y el himno se oye río abajo, muy lejos.</p></div>
+        <div class="month"><h4>Primer mes<span>Año Nuevo, los juegos</span></h4><p>Antes del alba se va de tienda en tienda a felicitar el año, y de noche hay adivinanzas y cantos alrededor de una gran hoguera. El día quince se compite junto al río helado en carreras de caballos, lucha y tiro con arco, y quien gana puede pedirle un premio al Kan.</p></div>
+        <div class="month"><h4>Segundo mes<span>Escasez, nacimiento de los corderos</span></h4><p>Las reservas se agotan justo cuando empiezan a parir las ovejas. Quien vigila el redil pasa la noche en vela, y los corderos medio helados se llevan a la tienda para calentarlos junto al fuego. Quien oye primero a los gansos salvajes debe correr a avisar a todo el campamento.</p></div>
+      </div></div>
+      <div class="season s-spring"><h3>Primavera</h3><div class="months">
+        <div class="month"><h4>Tercer mes<span>Deshielo, cumpleaños del Kan, salto del fuego</span></h4><p>Se quiebra el hielo del río y vuelven a abrirse los pasos, y con ellos llegan caravanas y noticias de lejos. El veinticinco es el cumpleaños del Kan. A fin de mes todos saltan la hoguera, y al día siguiente se levanta el campamento.</p></div>
+        <div class="month"><h4>Cuarto mes<span>La partida, la esquila</span></h4><p>Las brasas del hogar viajan enterradas en una vasija de ceniza. En cada paso se derrama un poco de leche para agradecer a la montaña. Ya en los pastos de verano se arrancan cebollas silvestres y se bebe la primera leche de hierba fresca; los lobos mudan el pelo, y el viento llena el campamento de pelusa blanca.</p></div>
+      </div></div>
+      <div class="season s-summer"><h3>Verano</h3><div class="months">
+        <div class="month"><h4>Quinto mes<span>La gran asamblea, ritos del Cielo Eterno</span></h4><p>Las tribus se reúnen en los pastos de verano y se alzan cientos de tiendas más. A mediados de mes se honra al Cielo Eterno, y por toda la estepa la gente se arrodilla hacia el este. Los cuchillos quedan colgados fuera de las tiendas, y las rencillas esperan hasta que termine la asamblea.</p></div>
+        <div class="month"><h4>Sexto mes<span>Kumis nuevo, disputa del cordero</span></h4><p>Las yeguas dan leche, cuelgan odres ante cada tienda y todo el campamento huele a kumis fresco y ácido. El primer cuenco es para el cielo y el segundo, para el fuego. Casi todas las tardes truena, y los ancianos dicen que es el Cielo Eterno quien habla.</p></div>
+        <div class="month"><h4>Séptimo mes<span>El lago, el fieltro</span></h4><p>Los días más ociosos del año. La tribu se muda a orillas de un lago de montaña para hacer fieltro, recoger bayas y poner la primera cabezada a los potros. El lago es agua sagrada, así que antes de entrar se le ofrece leche.</p></div>
+      </div></div>
+      <div class="season s-autumn"><h3>Otoño</h3><div class="months">
+        <div class="month"><h4>Octavo mes<span>Mercado de otoño, siega del heno</span></h4><p>Hay escarcha al amanecer y al anochecer, y el ganado está en su mejor momento. Abre el mercado de la frontera: se cambian caballos por seda, té y ollas de hierro, y se regatea en una docena de lenguas. Nadie vuelve sin algo para cada persona de la familia.</p></div>
+        <div class="month"><h4>Noveno mes<span>El regreso, las bodas</span></h4><p>La tribu baja antes de las grandes nevadas y a menudo encuentra la primera nieve en el camino. Con las brasas de la vasija se enciende el primer fuego de las tiendas de invierno. Se casa una pareja joven tras otra, y a todas las familias las llaman para ayudar.</p></div>
+      </div></div>
+      <div class="season s-winter"><h3>Invierno otra vez</h3><div class="months">
+        <div class="month"><h4>Décimo mes<span>Matanza de invierno, provisiones</span></h4><p>Una capa fina de hielo cubre el río. Todo el campamento hace morcillas y cuelga tiras de carne a secar, y cada familia aporta una parte para quienes tienen pocas manos. La oveja que ya tiene nombre puede quedarse, con una cinta roja al cuello, hasta hacerse vieja.</p></div>
+        <div class="month"><h4>Undécimo mes<span>La noche en vela</span></h4><p>La nieve cierra las montañas. Varias familias se apiñan en la tienda principal y se turnan para contar historias de fantasmas, hasta que nadie se atreve a salir. En la noche más larga cada hogar cuida su fuego hasta el alba; si no se apaga, personas y rebaños estarán a salvo el año siguiente.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <div class="interlude">
   <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
   <p>Ante la tienda real se alza un estandarte con cabeza de lobo;<br>el lobo dorado encara el viento helado del norte.</p>
@@ -440,8 +487,8 @@ a{color:inherit}
         </div>
         <div class="col">
           <h3>La partida del tío</h3>
-          <p>Yana ya era amante secreta de Kule cuando el antiguo jefe aún vivía, y los dos cargan con la culpa de la muerte de tu padre. En cuanto a este pacto matrimonial, desde el principio fue una trampa para matar con cuchillo ajeno. Kule planea romper el pacto a finales del tercer mes, cuando las tribus levantan el campamento en primavera, y cruzar la frontera con sus jinetes. Según la ley de hierro de la estepa, si un pacto se rompe, el rehén muere; y en cuanto mueras a manos de los lobos, Kule se habrá librado del antiguo linaje y podrá levantar a todas las tribus contra los lobos por haber asesinado al heredero de los chacales.</p>
-          <p>Mo Le descubrió la trampa hace mucho, y sabe bien que no eres más que una pieza desechada que alguien arrojó al tablero. En secreto ha enviado más guardias a la frontera y vigila sin descanso al enviado chacal que vino contigo, y aun así nunca te ha puesto un dedo encima. Cuánto hay en ello de cálculo y cuánto de algo que no sabe nombrar, ni él mismo podría decirlo.</p>
+          <p>Yana ya era amante secreta de Kule cuando el antiguo jefe aún vivía, y los dos cargan con la culpa de la muerte de tu padre. En cuanto a este pacto matrimonial, desde el principio fue una trampa para matar con cuchillo ajeno. Kule planea romper el pacto en cuanto encuentre un resquicio y cruzar la frontera con sus jinetes. Según la ley de hierro de la estepa, si un pacto se rompe, el rehén muere; y en cuanto mueras a manos de los lobos, Kule se habrá librado del antiguo linaje y podrá levantar a todas las tribus contra los lobos por haber asesinado al heredero de los chacales.</p>
+          <p>Mo Le descubrió la trampa hace mucho, y sabe bien que no eres más que una pieza desechada que alguien arrojó al tablero. En secreto ha enviado más guardias a la frontera, y Kule, sin encontrar un resquicio, solo puede sonreír y esperar su momento. Mo Le también vigila sin descanso al enviado chacal que vino contigo, y aun así nunca te ha puesto un dedo encima. Cuánto hay en ello de cálculo y cuánto de algo que no sabe nombrar, ni él mismo podría decirlo.</p>
         </div>
       </div>
       <p class="last">En cuanto los chacales crucen la frontera, alguien en las tiendas de los lobos pedirá que te ejecuten según la ley. Cuando llegue ese día, que él te proteja o te abandone dependerá de hasta dónde hayáis llegado los dos.</p>

@@ -117,6 +117,18 @@ a{color:inherit}
 @media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
 @media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
 
+/* 草原一年 */
+.year .lead{max-width:34em;margin:0 0 1.5em;color:var(--ink2)}
+.season{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,2.6vw,44px);padding:clamp(24px,2.6vw,36px) 0 clamp(8px,1vw,14px);border-top:1px solid rgba(168,50,43,.3)}
+.season h3{width:1.1em;font-size:clamp(40px,2.6vw + 26px,72px);font-weight:900;line-height:1;color:var(--sc)}
+.s-winter{--sc:#2f4a6d}.s-spring{--sc:#4f6b2c}.s-summer{--sc:var(--cinnabar)}.s-autumn{--sc:#8f5a10}
+.months{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.month{padding-bottom:26px}
+.month h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:.35em;font-size:1.22em;font-weight:900;letter-spacing:.14em;line-height:1.6;color:var(--ink)}
+.month h4 span{font-size:.78em;font-weight:600;letter-spacing:.06em;color:var(--sc)}
+.month p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:900px){.months{grid-template-columns:1fr 1fr}.month:last-child:nth-child(odd){grid-column:1/-1}}
+
 /* 間奏：狼頭纛 */
 .interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
@@ -248,6 +260,10 @@ a{color:inherit}
 .c-title small{letter-spacing:.12em;padding-top:0}
 .custom{grid-template-columns:1fr}
 .custom h3{font-size:clamp(22px,.8vw + 18px,30px);letter-spacing:.02em;margin-bottom:.35em}
+.season{grid-template-columns:1fr}
+.season h3{width:auto;font-size:clamp(28px,1.4vw + 20px,42px);letter-spacing:.02em;margin-bottom:.5em}
+.month h4{letter-spacing:.02em}
+.month p{text-align:left;hyphens:auto}
 .interlude p{max-width:15em;letter-spacing:.03em;line-height:1.9}
 .band-h h2,.letter summary h2,.core-title h2{letter-spacing:.05em;padding-left:0}
 .person h3,.parent h3,.vow h3,.truth h3,.side-name,.link-card b,.open-btn,.person .role,.parent h3 span{letter-spacing:.08em}
@@ -398,6 +414,37 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="chapter wide" aria-labelledby="year">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="year">A Year on the Steppe</h2><small>Twelve Months</small></div>
+    <div class="year">
+      <p class="lead">In the Northland the winters are long and the summers short. You come to the tents in the twelfth month, and from then on life follows the herds, the water, and the grass.</p>
+      <div class="season s-winter"><h3>Winter</h3><div class="months">
+        <div class="month"><h4>Twelfth Month<span>Wedding, great hunt, Wolf Ancestor rites</span></h4><p>You arrive on the seventh, and the wedding begins on the ninth and lasts three days. Mid-month the hunters ride into the mountains. On the twenty-ninth the whole tribe climbs above the valley to honor the Wolf Ancestor, and the hymn carries far down the river.</p></div>
+        <div class="month"><h4>First Month<span>New Year, the games</span></h4><p>Before dawn people go from tent to tent with New Year greetings, and at night they trade riddles and songs around a great bonfire. On the fifteenth there is racing, wrestling, and archery by the frozen river, and winners may ask the Khan for a reward.</p></div>
+        <div class="month"><h4>Second Month<span>Lean days, lambing</span></h4><p>The stores run low just as the ewes begin to give birth. Those on watch go without sleep, and half-frozen lambs are carried inside to warm by the fire. Whoever first hears the wild geese must run and tell the whole camp.</p></div>
+      </div></div>
+      <div class="season s-spring"><h3>Spring</h3><div class="months">
+        <div class="month"><h4>Third Month<span>Thaw, the Khan’s birthday, fire leaping</span></h4><p>The river ice cracks and the mountain passes open again, bringing caravans and news from far away. The Khan’s birthday falls on the twenty-fifth. At month’s end everyone leaps the bonfire, and the next day they break camp.</p></div>
+        <div class="month"><h4>Fourth Month<span>The move, shearing</span></h4><p>Embers from the hearth travel in a jar of ash. At each pass, a splash of milk thanks the mountain for letting them through. On the summer pasture there are wild onions to dig and the first grass-fed milk to drink, and the wolves shed so much that white fluff drifts through camp.</p></div>
+      </div></div>
+      <div class="season s-summer"><h3>Summer</h3><div class="months">
+        <div class="month"><h4>Fifth Month<span>The gathering, rites of the Eternal Sky</span></h4><p>The tribes meet on the summer pasture, and hundreds of new tents go up. Mid-month they honor the Eternal Sky, and all across the grassland people kneel to the east. Blades hang outside the tents, and any feud must wait until the gathering is over.</p></div>
+        <div class="month"><h4>Sixth Month<span>New kumis, the goat-snatching race</span></h4><p>The mares are in milk. Leather bags hang by every door, and the camp smells of sour, fresh kumis. The first bowl goes to the sky, the second to the fire. Thunder comes most afternoons, and the elders say it is the Eternal Sky speaking.</p></div>
+        <div class="month"><h4>Seventh Month<span>The lake, felt making</span></h4><p>The idlest days of the year. The tribe moves beside a mountain lake to roll felt, pick berries, and halter the foals for the first time. The lake is holy water, so milk is offered before anyone wades in.</p></div>
+      </div></div>
+      <div class="season s-autumn"><h3>Autumn</h3><div class="months">
+        <div class="month"><h4>Eighth Month<span>Autumn market, haymaking</span></h4><p>Frost comes at dawn and dusk, and the herds are at their fattest. The border market opens, horses are traded for silk, tea, and iron pots, and people haggle in a dozen tongues. No one goes home without something for each member of the family.</p></div>
+        <div class="month"><h4>Ninth Month<span>Return, weddings</span></h4><p>The tribe comes down before the heavy snow and often meets the first flakes on the road. The embers in the jar light the first fire of the winter tents. One young couple after another marries, and every family is called on to help.</p></div>
+      </div></div>
+      <div class="season s-winter"><h3>Winter Again</h3><div class="months">
+        <div class="month"><h4>Tenth Month<span>Winter slaughter, laying in food</span></h4><p>Thin ice covers the river. The whole camp makes blood sausage and hangs strips of meat to dry, and every family gives a share to those short of hands. A sheep that has been given a name may be spared, with a red ribbon around its neck for the rest of its days.</p></div>
+        <div class="month"><h4>Eleventh Month<span>The long night</span></h4><p>Snow closes the mountains. Families crowd into the main tent and take turns telling ghost stories until no one dares step outside. On the longest night each household tends its fire until dawn; if it never goes out, people and herds will be safe in the coming year.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <div class="interlude">
   <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
   <p>Before the royal tent towers a wolf-head standard,<br>its gilded wolf facing the bitter north wind.</p>
@@ -440,8 +487,8 @@ a{color:inherit}
         </div>
         <div class="col">
           <h3>The Uncle’s Game</h3>
-          <p>Yana was already Kule’s secret lover while the former chief still lived, and both of them bear the guilt of your father’s death. As for this marriage pact, from the very first it was a scheme to kill with a borrowed blade. Kule means to tear up the pact at the end of the third month, when the tribes break camp for spring, and send his riders over the border. By iron steppe law, when a pact is broken, the hostage dies; and once you die at wolf hands, Kule will be rid of the old bloodline and can rally every tribe against the wolves for murdering the jackal heir.</p>
-          <p>Mo Le saw through the trap long ago, and knows full well that you are only a discarded piece someone tossed onto the board. He has quietly sent more Wolf Guards to the border and watches the jackal envoy who came with you like a hawk, yet he has never once laid a hand on you. How much of that is calculation and how much is something he cannot name, even he cannot say.</p>
+          <p>Yana was already Kule’s secret lover while the former chief still lived, and both of them bear the guilt of your father’s death. As for this marriage pact, from the very first it was a scheme to kill with a borrowed blade. Kule means to tear up the pact the moment he finds an opening, and send his riders over the border. By iron steppe law, when a pact is broken, the hostage dies; and once you die at wolf hands, Kule will be rid of the old bloodline and can rally every tribe against the wolves for murdering the jackal heir.</p>
+          <p>Mo Le saw through the trap long ago, and knows full well that you are only a discarded piece someone tossed onto the board. He has quietly sent more Wolf Guards to the border, so Kule finds no opening and can only smile and bide his time. Mo Le also watches the jackal envoy who came with you like a hawk, yet he has never once laid a hand on you. How much of that is calculation and how much is something he cannot name, even he cannot say.</p>
         </div>
       </div>
       <p class="last">The moment the jackals cross the border, someone in the wolf tents will demand that you be put to death by law. When that day comes, whether he shields you or lets you go will depend on how far the two of you have come.</p>

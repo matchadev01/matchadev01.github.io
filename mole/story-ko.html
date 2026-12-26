@@ -117,6 +117,18 @@ a{color:inherit}
 @media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
 @media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
 
+/* 草原一年 */
+.year .lead{max-width:34em;margin:0 0 1.5em;color:var(--ink2)}
+.season{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,2.6vw,44px);padding:clamp(24px,2.6vw,36px) 0 clamp(8px,1vw,14px);border-top:1px solid rgba(168,50,43,.3)}
+.season h3{width:1.1em;font-size:clamp(40px,2.6vw + 26px,72px);font-weight:900;line-height:1;color:var(--sc)}
+.s-winter{--sc:#2f4a6d}.s-spring{--sc:#4f6b2c}.s-summer{--sc:var(--cinnabar)}.s-autumn{--sc:#8f5a10}
+.months{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.month{padding-bottom:26px}
+.month h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:.35em;font-size:1.22em;font-weight:900;letter-spacing:.14em;line-height:1.6;color:var(--ink)}
+.month h4 span{font-size:.78em;font-weight:600;letter-spacing:.06em;color:var(--sc)}
+.month p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:900px){.months{grid-template-columns:1fr 1fr}.month:last-child:nth-child(odd){grid-column:1/-1}}
+
 /* 間奏：狼頭纛 */
 .interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
@@ -239,6 +251,10 @@ a{color:inherit}
 
 body{word-break:keep-all}
 .prose p,.parent p,.custom p,.truth p{text-align:left}
+.season{grid-template-columns:1fr}
+.season h3{width:auto;font-size:clamp(30px,1.6vw + 22px,46px);margin-bottom:.4em}
+.month h4{letter-spacing:.04em}
+.month p{text-align:left}
 
 /* 語言切換 */
 .langs{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;font:600 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em}
@@ -377,6 +393,37 @@ body{word-break:keep-all}
   </div>
 </section>
 
+<section class="chapter wide" aria-labelledby="year">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="year">초원의 한 해</h2><small>사계절 열두 달</small></div>
+    <div class="year">
+      <p class="lead">북방의 겨울은 길고 여름은 짧다. 당신이 천막에 들어온 것은 섣달. 그 뒤의 나날은 양과 말, 물과 풀을 따라 흘러간다.</p>
+      <div class="season s-winter"><h3>겨울</h3><div class="months">
+        <div class="month"><h4>섣달<span>혼례 · 겨울 사냥 · 늑대 조상 제사</span></h4><p>초이레에 천막에 들고, 초아흐레부터 사흘 동안 혼례를 올린다. 보름께 산으로 사냥을 떠나고, 스무아흐레에는 온 부족이 골짜기 위로 올라 늑대 조상에게 제사를 지낸다. 제가는 골짜기를 따라 아주 멀리 퍼진다.</p></div>
+        <div class="month"><h4>정월<span>설 · 정월 대회</span></h4><p>동트기 전부터 천막마다 돌며 세배하고, 밤이면 큰 모닥불에 둘러앉아 수수께끼를 풀고 노래를 주고받는다. 보름에는 얼어붙은 강가에서 말달리기, 씨름, 활쏘기를 겨루고, 이긴 사람은 칸에게 상을 하나 청할 수 있다.</p></div>
+        <div class="month"><h4>이월<span>춘궁기 · 새끼 양 받기</span></h4><p>곡식이 바닥날 무렵 하필 어미 양들이 새끼를 낳는다. 우리를 지키는 이는 밤을 꼬박 새우고, 꽁꽁 언 새끼 양은 천막에 안고 들어와 불가에서 녹인다. 기러기 소리를 맨 먼저 들은 사람은 온 진영에 달려가 알려야 한다.</p></div>
+      </div></div>
+      <div class="season s-spring"><h3>봄</h3><div class="months">
+        <div class="month"><h4>삼월<span>눈 녹는 철 · 칸의 생일 · 불 뛰어넘기</span></h4><p>강 얼음이 갈라지고 겨우내 막혔던 고갯길이 다시 열려, 상단이 먼 곳의 소식을 싣고 온다. 스무닷새는 칸의 생일이다. 그믐께 온 부족이 불을 뛰어넘고, 이튿날 천막을 걷어 길을 떠난다.</p></div>
+        <div class="month"><h4>사월<span>이동 · 양털 깎기</span></h4><p>화덕의 남은 불씨는 재를 담은 항아리에 묻어 가져간다. 고개를 넘을 때는 젖을 한 줌 뿌려 길을 내준 산에 감사한다. 여름 목초지에 닿으면 들파를 캐고 풀 먹인 첫 젖을 마신다. 늑대족이 털갈이를 해 바람만 불면 온 진영에 하얀 솜털이 날린다.</p></div>
+      </div></div>
+      <div class="season s-summer"><h3>여름</h3><div class="months">
+        <div class="month"><h4>오월<span>회맹 · 하늘 제사</span></h4><p>여러 부족이 여름 목초지로 모여들어 천막이 수백 채나 늘어난다. 보름께 영원한 하늘에 제사를 올리고, 온 초원 사람이 동쪽을 향해 무릎을 꿇는다. 회맹 동안 칼은 천막 밖에 걸어 두고, 원한이 있어도 끝날 때까지 미룬다.</p></div>
+        <div class="month"><h4>유월<span>마유주 여는 날 · 양 빼앗기 경주</span></h4><p>암말의 젖이 돌면 집집마다 천막 앞에 가죽 부대를 걸고, 온 진영에 새콤한 술 냄새가 퍼진다. 새 술의 첫 사발은 하늘에, 둘째 사발은 불에 바친다. 오후면 천둥이 잦은데, 노인들은 영원한 하늘이 말씀하시는 것이라 한다.</p></div>
+        <div class="month"><h4>칠월<span>호숫가 · 펠트 만들기</span></h4><p>한 해 가운데 가장 한가한 때. 온 부족이 높은 산의 호숫가로 옮겨 가 펠트를 밀고, 산딸기를 따고, 망아지에게 처음 굴레를 씌운다. 호수는 성스러운 물이라 들어가기 전에 먼저 젖을 뿌린다.</p></div>
+      </div></div>
+      <div class="season s-autumn"><h3>가을</h3><div class="months">
+        <div class="month"><h4>팔월<span>가을 장터 · 풀 베기</span></h4><p>아침저녁으로 서리가 내리고 가축은 살이 오른다. 국경에 장이 서면 말을 비단과 차, 무쇠솥으로 바꾸고, 열 가지가 넘는 말이 뒤섞여 흥정이 벌어진다. 장을 보고 돌아갈 때는 식구마다 하나씩 선물을 챙겨 간다.</p></div>
+        <div class="month"><h4>구월<span>겨울 숙영지 귀환 · 혼례</span></h4><p>큰눈이 오기 전에 산을 내려오는데, 길에서 첫눈을 만나는 일이 많다. 항아리에 묻어 온 불씨로 겨울 천막의 첫 불을 지핀다. 젊은이들이 잇달아 혼례를 올려 집집마다 일손을 거들러 불려 간다.</p></div>
+      </div></div>
+      <div class="season s-winter"><h3>다시 겨울</h3><div class="months">
+        <div class="month"><h4>시월<span>겨울 도축 · 양식 마련</span></h4><p>강에 살얼음이 끼면 온 진영이 나서서 피순대를 만들고 고기를 길게 썰어 말린다. 일손이 모자란 집에는 집집마다 고기를 한 몫씩 나눠 준다. 이름을 지어 준 양은 잡지 않아도 된다. 목에 붉은 천을 매어 늙을 때까지 기른다.</p></div>
+        <div class="month"><h4>동짓달<span>긴 밤 불 지키기</span></h4><p>큰눈이 산길을 막으면 여러 집이 큰 천막에 모여 함께 잔다. 돌아가며 귀신 이야기를 하다 보면 아무도 밖에 나갈 엄두를 못 낸다. 가장 긴 밤에는 집집마다 날이 샐 때까지 화덕을 지킨다. 불이 꺼지지 않으면 이듬해 사람도 가축도 무사하다고 한다.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <div class="interlude">
   <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
   <p>칸의 천막 앞, 늑대머리 큰 깃발이 높이 솟아<br>금빛 늑대 머리가 매서운 북풍을 마주하고 있다.</p>
@@ -419,8 +466,8 @@ body{word-break:keep-all}
         </div>
         <div class="col">
           <h3>숙부의 판</h3>
-          <p>야나는 선대 족장이 살아 있을 때부터 이미 쿨레와 몰래 정을 통하고 있었으니, 당신 아버지의 죽음에 두 사람 모두 죄를 피할 수 없다. 그리고 이 화친의 맹약은 처음부터 남의 칼을 빌려 사람을 죽이는 덫이었다. 쿨레는 삼월 말 봄 이동 무렵에 맹약을 찢고 군사를 일으켜 국경을 넘을 속셈이다. 초원의 철칙에 따르면 맹약이 깨지면 볼모는 반드시 죽는다. 당신이 늑대족의 손에 죽기만 하면, 쿨레는 선대의 핏줄을 없애는 동시에 “늑대족이 승냥이족의 적자를 참살했다”는 명분으로 여러 부족을 부추겨 늑대족을 칠 수 있다.</p>
-          <p>막륵은 진작에 이것이 덫임을 꿰뚫어 보았고, 당신이 누군가 판 위에 아무렇게나 던져 놓은 버림받은 말 하나에 불과하다는 것도 잘 안다. 그는 남몰래 국경에 친위대를 늘리고, 당신을 따라 천막에 들어온 승냥이족 사신에게서 눈을 떼지 않는다. 그러면서도 당신에게는 손끝 하나 대지 않았다. 그중 얼마가 계산이고 얼마가 말 못 할 사정인지는, 그 자신조차 알지 못한다.</p>
+          <p>야나는 선대 족장이 살아 있을 때부터 이미 쿨레와 몰래 정을 통하고 있었으니, 당신 아버지의 죽음에 두 사람 모두 죄를 피할 수 없다. 그리고 이 화친의 맹약은 처음부터 남의 칼을 빌려 사람을 죽이는 덫이었다. 쿨레는 빈틈이 보이는 대로 맹약을 찢고 군사를 일으켜 국경을 넘을 속셈이다. 초원의 철칙에 따르면 맹약이 깨지면 볼모는 반드시 죽는다. 당신이 늑대족의 손에 죽기만 하면, 쿨레는 선대의 핏줄을 없애는 동시에 “늑대족이 승냥이족의 적자를 참살했다”는 명분으로 여러 부족을 부추겨 늑대족을 칠 수 있다.</p>
+          <p>막륵은 진작에 이것이 덫임을 꿰뚫어 보았고, 당신이 누군가 판 위에 아무렇게나 던져 놓은 버림받은 말 하나에 불과하다는 것도 잘 안다. 그는 남몰래 국경에 친위대를 늘렸다. 쿨레는 빈틈을 찾지 못해 웃는 얼굴로 때를 기다릴 뿐이다. 막륵은 또 당신을 따라 천막에 들어온 승냥이족 사신에게서 눈을 떼지 않는다. 그러면서도 당신에게는 손끝 하나 대지 않았다. 그중 얼마가 계산이고 얼마가 말 못 할 사정인지는, 그 자신조차 알지 못한다.</p>
         </div>
       </div>
       <p class="last">승냥이족이 국경을 넘는 순간, 늑대족의 천막에서는 반드시 법도대로 당신을 처형하자는 이가 나온다. 그날이 오면 그가 당신을 지킬지 버릴지는, 두 사람이 어디까지 걸어왔느냐에 달려 있다.</p>

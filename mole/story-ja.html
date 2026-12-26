@@ -117,6 +117,18 @@ a{color:inherit}
 @media (min-width:640px){.customs{grid-template-columns:1fr 1fr}}
 @media (min-width:1180px){.customs{grid-template-columns:repeat(3,1fr)}}
 
+/* 草原一年 */
+.year .lead{max-width:34em;margin:0 0 1.5em;color:var(--ink2)}
+.season{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(18px,2.6vw,44px);padding:clamp(24px,2.6vw,36px) 0 clamp(8px,1vw,14px);border-top:1px solid rgba(168,50,43,.3)}
+.season h3{width:1.1em;font-size:clamp(40px,2.6vw + 26px,72px);font-weight:900;line-height:1;color:var(--sc)}
+.s-winter{--sc:#2f4a6d}.s-spring{--sc:#4f6b2c}.s-summer{--sc:var(--cinnabar)}.s-autumn{--sc:#8f5a10}
+.months{display:grid;grid-template-columns:1fr;gap:0 clamp(28px,3.4vw,56px)}
+.month{padding-bottom:26px}
+.month h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:.35em;font-size:1.22em;font-weight:900;letter-spacing:.14em;line-height:1.6;color:var(--ink)}
+.month h4 span{font-size:.78em;font-weight:600;letter-spacing:.06em;color:var(--sc)}
+.month p{margin:0;color:var(--ink2);text-align:justify}
+@media (min-width:900px){.months{grid-template-columns:1fr 1fr}.month:last-child:nth-child(odd){grid-column:1/-1}}
+
 /* 間奏：狼頭纛 */
 .interlude{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,7vw,120px) 20px}
 .interlude img{width:clamp(140px,22vw,360px);filter:drop-shadow(0 14px 20px rgba(60,40,20,.28))}
@@ -374,6 +386,37 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="chapter wide" aria-labelledby="year">
+  <div class="ch-grid">
+    <div class="c-title"><h2 id="year">草原の一年</h2><small>四季と十二の月</small></div>
+    <div class="year">
+      <p class="lead">北地の冬は長く、夏は短い。あなたが天幕に入るのは臘月。それからの日々は、羊や馬、水と草とともに巡っていく。</p>
+      <div class="season s-winter"><h3>冬</h3><div class="months">
+        <div class="month"><h4>臘月<span>婚礼・巻狩り・狼祖の祭り</span></h4><p>七日に天幕へ入り、九日から三日続けて婚礼。月半ばには山で巻狩りをし、廿九日には一族そろって河谷の高みで狼祖を祀る。祭歌は谷を伝って遠くまで響く。</p></div>
+        <div class="month"><h4>正月<span>新年・競技会</span></h4><p>夜明け前から天幕を回って年始の挨拶を交わし、夜は大きな篝火を囲んで謎かけと歌の掛け合い。十五日は凍った川のほとりで競馬、角力、弓を競い、勝者は可汗に褒美をねだることができる。</p></div>
+        <div class="month"><h4>二月<span>春の飢え・羊の出産</span></h4><p>蓄えが底をつく頃に、母羊の出産が始まる。羊囲いの番は夜通し眠らず、凍えた子羊は天幕に抱き入れて火で温める。雁の声を最初に聞いた者は、営じゅうに知らせて走る。</p></div>
+      </div></div>
+      <div class="season s-spring"><h3>春</h3><div class="months">
+        <div class="month"><h4>三月<span>雪解け・可汗の誕生日・火跳び</span></h4><p>川の氷が割れ、冬のあいだ閉ざされた峠がまた通じ、隊商が遠くの便りを運んでくる。廿五日は可汗の誕生日。月末には皆で篝火を跳び、翌日に営を畳む。</p></div>
+        <div class="month"><h4>四月<span>旅立ち・羊の毛刈り</span></h4><p>火塘の残り火は灰の壺に埋めて持っていく。峠では乳をひと振りし、山に通してもらう礼をする。夏の牧地に着いたら野葱を掘り、青草で出た最初の乳を飲む。狼族は毛が生え替わり、風が吹くと営じゅうに白い綿毛が舞う。</p></div>
+      </div></div>
+      <div class="season s-summer"><h3>夏</h3><div class="months">
+        <div class="month"><h4>五月<span>会盟・長生天の祭り</span></h4><p>諸部が夏の牧地に集まり、天幕が何百も増える。月半ばに長生天を祀り、草原じゅうの人が東を向いてひざまずく。会盟のあいだ刀は天幕の外に掛け、恨みごとも散会まで持ち越す。</p></div>
+        <div class="month"><h4>六月<span>馬乳酒の口開け・羊の奪い合い</span></h4><p>雌馬の乳が出はじめ、どの天幕の前にも革袋が下がり、営は甘酸っぱい酒の香りに包まれる。新しい酒は一椀目を天に、二椀目を火に捧げる。午後はよく雷が鳴り、年寄りはそれを長生天の声だと言う。</p></div>
+        <div class="month"><h4>七月<span>湖のほとり・フェルト作り</span></h4><p>一年でいちばんのんびりした頃。皆で山の湖のほとりへ移り、フェルトを巻き、木の実を摘み、子馬に初めて頭絡をつける。湖は聖なる水なので、入る前にまず乳を捧げる。</p></div>
+      </div></div>
+      <div class="season s-autumn"><h3>秋</h3><div class="months">
+        <div class="month"><h4>八月<span>秋の市・草刈り</span></h4><p>朝晩に霜が降り、家畜はよく肥える。国境に市が立ち、馬が絹や茶や鉄鍋に換わり、十いくつもの言葉で値切る声が飛び交う。帰りには、家族一人ひとりに土産を持ち帰る。</p></div>
+        <div class="month"><h4>九月<span>冬営地へ・婚礼</span></h4><p>大雪の前に山を下り、道中で初雪に遭うことも多い。灰の壺の残り火で、冬の天幕の最初の火をともす。若者たちが次々に婚礼を挙げ、どの家も手伝いに呼ばれる。</p></div>
+      </div></div>
+      <div class="season s-winter"><h3>冬</h3><div class="months">
+        <div class="month"><h4>十月<span>冬の屠り・冬支度</span></h4><p>川に薄氷が張り、営を挙げて血の腸詰めを作り、肉を細く切って干す。人手の足りない家には、各家が肉を持ち寄って分ける。名前をつけた羊は残してよく、赤い布を結んで老いるまで飼う。</p></div>
+        <div class="month"><h4>冬月<span>夜守り</span></h4><p>大雪が山を閉ざし、幾家族もが主の天幕に集まって眠る。代わるがわる怪談を語り、しまいには誰も外へ出られなくなる。一年でいちばん長い夜は、家ごとに朝まで火を守る。火が消えなければ、来年は人も家畜も無事だという。</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <div class="interlude">
   <img src="https://matchadev01.github.io/assets/jinwu/wolf-standard.webp" alt="" width="1024" height="1536" loading="lazy">
   <p>牙帳の前に、狼頭の大纛が高くそびえる。<br>鍍金の狼の首は、凍てつく北風をまっすぐに迎えている。</p>
@@ -416,8 +459,8 @@ a{color:inherit}
         </div>
         <div class="col">
           <h3>叔父の盤上</h3>
-          <p>ヤナは先代首領がまだ存命のうちから、すでにクレとひそかに通じていた。あなたの父の死について、この二人はどちらも罪を免れない。そしてこの和親の盟約もまた、初めから他人の刀を借りて人を殺すための罠であった。クレは三月の末、春の移動の時期を見計らって盟約を破り、兵を率いて国境を侵すつもりでいる。草原の鉄の掟では、盟約が破れれば人質は必ず死ぬ。あなたが狼族の手で死ねば、クレは先代の血筋を除けるうえに、「狼族が豺族の嫡子を惨殺した」ことを口実に、諸部を煽って狼族を討つことができるのだ。</p>
-          <p>莫勒はとうにそれが罠だと見抜いており、あなたが盤上に無造作に投げ出された捨て駒にすぎないことも承知している。彼はひそかに国境へ狼衛を増やし、あなたに付き従ってきた豺族の使者から目を離さずにいる。それでいて、あなたには指一本触れていない。そのうちどれほどが計算で、どれほどが言葉にできぬ想いなのか、彼自身にも分からない。</p>
+          <p>ヤナは先代首領がまだ存命のうちから、すでにクレとひそかに通じていた。あなたの父の死について、この二人はどちらも罪を免れない。そしてこの和親の盟約もまた、初めから他人の刀を借りて人を殺すための罠であった。クレは隙を見つけしだい盟約を破り、兵を率いて国境を侵すつもりでいる。草原の鉄の掟では、盟約が破れれば人質は必ず死ぬ。あなたが狼族の手で死ねば、クレは先代の血筋を除けるうえに、「狼族が豺族の嫡子を惨殺した」ことを口実に、諸部を煽って狼族を討つことができるのだ。</p>
+          <p>莫勒はとうにそれが罠だと見抜いており、あなたが盤上に無造作に投げ出された捨て駒にすぎないことも承知している。彼はひそかに国境へ狼衛を増やした。クレは付け入る隙を見つけられず、笑顔のまま時機を待つほかない。莫勒はまた、あなたに付き従ってきた豺族の使者から目を離さずにいる。それでいて、あなたには指一本触れていない。そのうちどれほどが計算で、どれほどが言葉にできぬ想いなのか、彼自身にも分からない。</p>
         </div>
       </div>
       <p class="last">豺族がひとたび国境を侵せば、狼族の天幕には必ず、掟どおりあなたを処刑せよと願い出る者が現れる。その日が来たとき、彼があなたを守るのか、それとも見捨てるのかは、二人がどこまで歩んできたかにかかっている。</p>
