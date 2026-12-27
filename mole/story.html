@@ -85,6 +85,13 @@ a{color:inherit}
 .trailer{padding-top:clamp(56px,7vw,110px);margin:0 auto}
 .trailer video{display:block;width:100%;height:auto;max-width:960px;margin:0 auto;aspect-ratio:1280/866;background:#16244f;border-radius:18px;box-shadow:0 26px 50px -26px rgba(20,30,60,.6)}
 .trailer figcaption{margin-top:.9em;text-align:center;font-size:.9em;letter-spacing:.22em;color:var(--mut)}
+.films{padding-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:1fr;gap:clamp(34px,8vw,48px) clamp(20px,2.4vw,32px);align-items:start}
+.films .trailer{padding:0;margin:0;width:100%}
+.films .trailer video{max-width:none}
+.films .award video{aspect-ratio:2/3;max-width:min(100%,360px)}
+.trailer figcaption small{display:block;margin-top:.15em;font-size:max(14px,.86em);line-height:1.75;letter-spacing:.06em}
+.films .thanks{text-align:center;color:var(--ink2);text-wrap:balance}
+@media (min-width:760px){.films{grid-template-columns:1280fr 577fr}.films .award video{max-width:none}.films .thanks{grid-column:1/-1}}
 .farewell img{width:100%;border-radius:18px;box-shadow:0 26px 50px -26px rgba(20,30,60,.6)}
 .farewell figcaption{margin-top:.9em;text-align:center;font-size:.9em;letter-spacing:.22em;color:var(--mut)}
 .cairn-row{display:grid;grid-template-columns:1fr;align-items:center;gap:6px 28px;margin:1.6em 0}
@@ -276,12 +283,21 @@ a{color:inherit}
 
 <main>
 
-<figure class="trailer wide">
+<div class="films wide">
+<figure class="trailer">
   <video controls playsinline preload="metadata" poster="https://matchadev01.github.io/assets/jinwu/mol-trailer.webp" width="1280" height="866" aria-label="莫勒宣傳片">
     <source src="https://matchadev01.github.io/assets/jinwu/mol-trailer.mp4" type="video/mp4">
   </video>
   <figcaption>你不該越過那條線。</figcaption>
 </figure>
+<figure class="trailer award">
+  <video controls playsinline preload="metadata" poster="https://matchadev01.github.io/assets/jinwu/award/poster.jpg" width="1080" height="1620" aria-label="莫勒的得獎感言">
+    <source src="https://matchadev01.github.io/assets/jinwu/award/award-zh.mp4" type="video/mp4">
+  </video>
+  <figcaption>莫勒的得獎感言<small>鴨答第22屆 Remake 徵稿活動　獲獎作品</small><small>配樂: jonasblakewood</small></figcaption>
+</figure>
+<p class="thanks">謝謝每一位陪他走過那個冬天的人。</p>
+</div>
 
 <section class="chapter wide" aria-labelledby="c1">
   <div class="ch-grid">
@@ -502,6 +518,7 @@ a{color:inherit}
 </main>
 <script>(function(){var el=document.querySelector(".hang");if(!el)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add("in");io.disconnect()}})},{threshold:.15});io.observe(el)})();</script>
 
+<script>(function(){var v=document.querySelectorAll(".films video");v.forEach(function(a){a.addEventListener("play",function(){v.forEach(function(b){if(b!==a)b.pause()})})})})();</script>
 <a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script>
 </body>
 </html>
