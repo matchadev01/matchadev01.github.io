@@ -215,6 +215,14 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 .qa .a p{margin:0 0 .6em}
 .qa .a ul{margin:.2em 0 .6em 1.2em}
 
+/* ===== 影片 ===== */
+.film{width:min(100vw - 24px,1000px);margin:28px 0 0 calc(50% - min(50vw - 12px,500px))}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.film video::cue{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:rgba(0,0,0,.45);color:#fff}
+.cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:14px;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.cc button{font:inherit;min-height:38px;padding:0 12px;color:var(--muted);background:none;border:1px solid rgba(233,238,244,.25);border-radius:2px;cursor:pointer}
+.cc button[aria-pressed=true]{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+
 /* ===== 淡入 ===== */
 .fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease}
 .fade.in{opacity:1;transform:none}
@@ -338,6 +346,50 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
   <p>那幾天，他把要說的話練到半夜，一句一句寫在手心，寫滿了洗掉，洗掉又重寫。他在授與所挑了很久，挑出一個最適合你的御守，放在最順手的位置。他決定裝成第一次見面，像對普通的參拜客那樣，等你提著行李走上石階，再對你說一聲：「……歡迎。」</p>
   <p>鎮上的老人說，明神有兩張臉。天色陰沉時出來的是荒魂，脾氣壞，說話衝；雲縫裡透下光時出來的是和魂，又溫柔又慈悲。這幾十年大家只見過荒魂，年輕人都說和魂是老人家編出來的。</p>
   <p class="lead">荒魂是凪。和魂，是你一來，就慢慢醒過來的寄神。</p>
+  </div>
+</section>
+
+<section id="trailer">
+  <div class="chap fade"><div class="tag"><span>預告</span></div><h2>汐目明神社<small>幾百年前的那一夜・54 秒</small></h2></div>
+  <div class="film fade">
+    <video controls playsinline preload="none" poster="../trailer/poster.jpg">
+      <source src="../trailer/trailer.mp4" type="video/mp4">
+      <track kind="captions" src="../trailer/en.vtt" srclang="en" label="English">
+      <track kind="captions" src="../trailer/ko.vtt" srclang="ko" label="한국어">
+      <track kind="captions" src="../trailer/es.vtt" srclang="es" label="Español">
+    </video>
+    <div class="cc" role="group" aria-label="字幕">
+      <span>字幕</span>
+      <button type="button" data-t="-1" aria-pressed="true">中文・日本語</button>
+      <button type="button" data-t="0" aria-pressed="false">English</button>
+      <button type="button" data-t="1" aria-pressed="false">한국어</button>
+      <button type="button" data-t="2" aria-pressed="false">Español</button>
+    </div>
+  </div>
+</section>
+
+<section id="ep1">
+  <div class="chap fade"><div class="tag"><span>第一話</span></div><h2>別看<small>你來到汐目的那一天・動畫 2 分 36 秒</small></h2></div>
+  <div class="film fade">
+    <video controls playsinline preload="none" poster="../ep1/poster.jpg">
+      <source src="../ep1/ep1.mp4" type="video/mp4">
+      <track kind="captions" src="../ep1/zh.vtt" srclang="zh-Hant" label="中文" default>
+      <track kind="captions" src="../ep1/zh-ja.vtt" srclang="zh" label="中日對照">
+      <track kind="captions" src="../ep1/ja.vtt" srclang="ja" label="日本語">
+      <track kind="captions" src="../ep1/en.vtt" srclang="en" label="English">
+      <track kind="captions" src="../ep1/ko.vtt" srclang="ko" label="한국어">
+      <track kind="captions" src="../ep1/es.vtt" srclang="es" label="Español">
+    </video>
+    <div class="cc" role="group" aria-label="字幕">
+      <span>字幕</span>
+      <button type="button" data-t="0" aria-pressed="true">中文</button>
+      <button type="button" data-t="1" aria-pressed="false">中日對照</button>
+      <button type="button" data-t="2" aria-pressed="false">日本語</button>
+      <button type="button" data-t="3" aria-pressed="false">English</button>
+      <button type="button" data-t="4" aria-pressed="false">한국어</button>
+      <button type="button" data-t="5" aria-pressed="false">Español</button>
+      <button type="button" data-t="-1" aria-pressed="false">關閉</button>
+    </div>
   </div>
 </section>
 
@@ -500,6 +552,28 @@ function enter(){
 }
 document.getElementById('enter').addEventListener('click',enter);
 gateBox.addEventListener('click',enter);
+
+/* 影片：播放時背景音樂和另一支影片先停，停下或播完再接回音樂；字幕可切換 */
+const films=[...document.querySelectorAll('.film')].map(el=>({v:el.querySelector('video'),btns:[...el.querySelectorAll('.cc button')]}));
+const lang=(navigator.language||'zh').slice(0,2).toLowerCase();
+let bgmBack=false;
+mbtn.addEventListener('click',()=>{bgmBack=false;});
+films.forEach(({v,btns})=>{
+  const tracks=[...v.textTracks];
+  const mark=()=>{const n=tracks.findIndex(t=>t.mode==='showing');btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===n)));};
+  const pick=n=>{tracks.forEach((t,i)=>{t.mode=i===n?'showing':'disabled';});mark();};
+  v.addEventListener('play',()=>{
+    films.forEach(f=>{if(f.v!==v)f.v.pause();});
+    if(!bgm.paused){bgmBack=true;setMusic(false);}
+  });
+  v.addEventListener('pause',()=>setTimeout(()=>{
+    if(bgmBack&&films.every(f=>f.v.paused&&!f.v.seeking)){bgmBack=false;setMusic(true);}
+  },800));
+  btns.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.t)));
+  v.textTracks.addEventListener('change',mark);
+  /* 依瀏覽器語言選字幕，沒有對應的就用第一個按鈕 */
+  window.addEventListener('load',()=>{const n=tracks.findIndex(t=>t.language===lang&&lang!=='zh');pick(n<0?+btns[0].dataset.t:n);});
+});
 
 const nameBox=document.getElementById('nameBox');
 function draw(){
