@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>第一話 別看｜汐目明神社</title>
+<meta property="og:title" content="第一話 別看">
+<meta property="og:description" content="汐目明神社，2 分 36 秒的短篇動畫">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://matchadev01.github.io/kishin/ep1/">
+<meta property="og:image" content="https://matchadev01.github.io/kishin/ep1/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#05070c;color:#e7eef6;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0}
+main{width:min(100%,1280px,calc((100vh - 130px)*16/9))}
+@media (max-width:640px){main{width:100%}}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+video::cue{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:rgba(0,0,0,.45);color:#fff}
+.b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:space-between;padding:16px}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.12em}
+.c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+button{font:inherit;min-height:40px;padding:0 13px;color:#b9c7d6;background:none;border:1px solid #33435a;border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{color:#05070c;background:#e7eef6;border-color:#e7eef6}
+button:focus-visible{outline:2px solid #7fc4e8;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<video id="v" controls playsinline preload="metadata" poster="poster.jpg">
+<source src="ep1.mp4" type="video/mp4">
+<track kind="captions" src="zh.vtt" srclang="zh-Hant" label="中文" default>
+<track kind="captions" src="zh-ja.vtt" srclang="zh" label="中日對照">
+<track kind="captions" src="ja.vtt" srclang="ja" label="日本語">
+</video>
+<div class="b">
+<h1>第一話　別看</h1>
+<div class="c" role="group" aria-label="CC 字幕">
+<span>CC 字幕</span>
+<button type="button" data-t="0" aria-pressed="true">中文</button>
+<button type="button" data-t="1" aria-pressed="false">中日對照</button>
+<button type="button" data-t="2" aria-pressed="false">日本語</button>
+<button type="button" data-t="-1" aria-pressed="false">關閉</button>
+</div>
+</div>
+</main>
+<script>
+var v=document.getElementById('v'),B=[].slice.call(document.querySelectorAll('button')),T=v.textTracks;
+function mark(){var n=-1;for(var i=0;i<T.length;i++)if(T[i].mode==='showing')n=i;B.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.t===n))})}
+function pick(n){for(var i=0;i<T.length;i++)T[i].mode=i===n?'showing':'disabled';mark()}
+B.forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.t)})});
+T.addEventListener&&T.addEventListener('change',mark);
+window.addEventListener('load',function(){pick(0)});
+</script>
+</body>
+</html>
