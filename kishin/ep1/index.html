@@ -33,15 +33,21 @@ button:focus-visible{outline:2px solid #7fc4e8;outline-offset:2px}
 <track kind="captions" src="zh.vtt" srclang="zh-Hant" label="中文" default>
 <track kind="captions" src="zh-ja.vtt" srclang="zh" label="中日對照">
 <track kind="captions" src="ja.vtt" srclang="ja" label="日本語">
+<track kind="captions" src="en.vtt" srclang="en" label="English">
+<track kind="captions" src="ko.vtt" srclang="ko" label="한국어">
+<track kind="captions" src="es.vtt" srclang="es" label="Español">
 </video>
 <div class="b">
-<h1>第一話　別看</h1>
+<h1 id="h">第一話　別看</h1>
 <div class="c" role="group" aria-label="CC 字幕">
-<span>CC 字幕</span>
+<span>CC</span>
 <button type="button" data-t="0" aria-pressed="true">中文</button>
 <button type="button" data-t="1" aria-pressed="false">中日對照</button>
 <button type="button" data-t="2" aria-pressed="false">日本語</button>
-<button type="button" data-t="-1" aria-pressed="false">關閉</button>
+<button type="button" data-t="3" aria-pressed="false" lang="en">English</button>
+<button type="button" data-t="4" aria-pressed="false" lang="ko">한국어</button>
+<button type="button" data-t="5" aria-pressed="false" lang="es">Español</button>
+<button type="button" data-t="-1" aria-pressed="false">關閉 OFF</button>
 </div>
 </div>
 </main>
@@ -51,7 +57,11 @@ function mark(){var n=-1;for(var i=0;i<T.length;i++)if(T[i].mode==='showing')n=i
 function pick(n){for(var i=0;i<T.length;i++)T[i].mode=i===n?'showing':'disabled';mark()}
 B.forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.t)})});
 T.addEventListener&&T.addEventListener('change',mark);
-window.addEventListener('load',function(){pick(0)});
+var H=['第一話　別看','第一話　別看','第一話　見るな',"Episode 1: Don't Look",'제1화 보지 마','Episodio 1: No mires'];
+function title(n){if(H[n])document.getElementById('h').textContent=H[n]}
+B.forEach(function(b){b.addEventListener('click',function(){title(+b.dataset.t)})});
+var q=(new URLSearchParams(location.search).get('lang')||navigator.language||'zh').slice(0,2).toLowerCase(),S={zh:0,ja:2,en:3,ko:4,es:5}[q];if(S===undefined)S=3;
+title(S);window.addEventListener('load',function(){pick(S)});
 </script>
 </body>
 </html>
