@@ -223,6 +223,17 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 .cc button{font:inherit;min-height:38px;padding:0 12px;color:var(--muted);background:none;border:1px solid rgba(233,238,244,.25);border-radius:2px;cursor:pointer}
 .cc button[aria-pressed=true]{color:var(--ink);background:var(--paper);border-color:var(--paper)}
 
+/* ===== 鎮民、伏筆 ===== */
+.folk{display:grid;gap:14px;margin-top:8px}
+.folk article{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;padding:18px;background:rgba(244,236,220,.06);border-left:3px solid var(--paper-dim);border-radius:2px}
+.folk img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.folk h3{font-size:18px;letter-spacing:.2em;line-height:1.6;color:var(--paper);margin-bottom:6px}
+.folk h3 small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.1em;margin-left:6px}
+.folk p{font-size:15px;margin:0}
+.folk .month{writing-mode:vertical-rl;justify-self:center;font-size:20px;font-weight:900;letter-spacing:.3em;color:var(--teal);line-height:1.4}
+.folk.year article{grid-template-columns:44px 1fr}
+@media (max-width:640px){.folk article{grid-template-columns:68px 1fr;gap:14px;padding:16px 14px}.folk img{width:68px;height:68px}}
+
 /* ===== 淡入 ===== */
 .fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease}
 .fade.in{opacity:1;transform:none}
@@ -268,13 +279,16 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
 <section id="c0">
   <div class="chap fade"><div class="tag"><span>序</span></div><h2>公開的傳說<small>鎮上每個人都聽過的版本</small></h2></div>
   <div class="story fade">
-  <p>很久很久以前，一條青白色的龍從海上漂來，擱淺在汐目的岸邊。</p>
+  <p>很久很久以前，還沒有汐目這個名字，村子在山和海的中間。</p>
+  <p>有一年大旱，一批人收拾家當搬到海邊，靠捕魚過日子。留下來的人送了一位新娘上山，求山裡的神下雨。</p>
+  <p>搬到海邊的人安頓下來以後，有一天，一條青白色的龍從海上漂來，擱淺在岸邊。</p>
   <p>龍渾身是傷，青白色的鱗片沾滿了沙子和碎海草，被太陽一曬，邊緣一片一片翹起來，像晾乾的貝殼。祂閉著眼睛，只有鼻孔前的沙粒偶爾被吹動一下，才看得出還有氣。大人們遠遠站著不敢靠近，小孩被拉回屋裡關上門，整個村子安靜得只剩浪聲。</p>
   <p>有個人，每天提海水照顧祂。天剛亮就提著木桶走到岸邊，舀起海水往祂身上澆，一桶，又一桶。</p>
   </div>
   <figure class="fade"><img src="../dragon.webp" alt="擱淺的龍" loading="lazy"></figure>
   <div class="story fade">
   <p>龍活了下來，從此守護這片海。某年海嘯撲向村子，祂擋在村子前面，浪全打碎在祂身上，退去的時候，祂也少了一隻眼睛。鎮上的人蓋了神社，稱祂為汐目明神。</p>
+  <p>後來山邊和海邊的人又合在一起，成了現在的汐目。所以鎮上的人，山裡的神也拜，海裡的神也拜。</p>
   <p class="dim">鎮上的老人講這個故事，總是講到這裡就停了。提海水的是誰，龍後來又怎麼了，問他們，他們只會搖搖頭，說太久了，記不得了。</p>
   </div>
 </section>
@@ -426,6 +440,20 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
   </div>
 </section>
 
+<section id="folk">
+  <div class="chap fade"><div class="tag"><span>鎮民</span></div><h2>鎮民藏著的事<small>他們自己也不曉得那代表什麼</small></h2></div>
+  <div class="folk">
+    <article class="fade"><img src="../npc/chizuru.webp" alt="宮下千鶴" loading="lazy"><div><h3>宮下千鶴<small>鎮公所觀光課</small></h3><p>你來汐目住一個月的體驗方案，是她承辦的。送印之前她數過，能去的地方有五個，印出來卻是六個。多出來的第六行寫著「汐目明神社」，字跡很端正，課裡沒有人這樣寫字。她怕被罵，一直沒有說。</p></div></article>
+    <article class="fade"><img src="../npc/riku.webp" alt="小田切陸" loading="lazy"><div><h3>小田切陸<small>郵差</small></h3><p>郵局有一封送不出去的信，歷代送信的人一個交給一個。信封上寫著「提海水的人收」，沒有寄件人，摸起來永遠是濕的。裡面只有一句話，字跡一樣端正。那封信，是寫給你的。</p></div></article>
+    <article class="fade"><img src="../npc/sota.webp" alt="梶蒼太" loading="lazy"><div><h3>梶蒼太<small>青年會會長</small></h3><p>三年前他在大霧裡迷了航，一團比海水還冷的黑霧把船推回港口。他沒有跟任何人說，只在每個月初，把最好的一條魚放到神社的石階下。問凪，凪只說那艘船擋路。</p></div></article>
+    <article class="fade"><img src="../npc/fukumaru.webp" alt="福丸" loading="lazy"><div><h3>福丸<small>會變成人的狸</small></h3><p>所有妖怪都躲著凪的那些年，只有牠在石階下放了一顆橡實，放完就跑。隔天，橡實旁邊多了一個飯糰。牠到現在還天天來蹭飯，凪嘴上趕牠，煮飯永遠多一份。凪不知道，這就叫朋友。</p></div></article>
+  </div>
+  <div class="story fade" style="margin-top:28px">
+  <p>凪的字很醜，寫錯了就塗掉重來。名單上和信封上的字，都不是他的。</p>
+  <p class="lead">那是<span class="hl">寄神</span>的字。</p>
+  </div>
+</section>
+
 <section id="c6">
   <div class="chap fade"><div class="tag"><span>第伍籤</span></div><h2>汐夢<small>夜裡來找你的神</small></h2></div>
   <div class="story fade">
@@ -469,6 +497,15 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
   </div>
 </section>
 
+<section id="year">
+  <div class="chap fade"><div class="tag"><span>第捌籤</span></div><h2>一年裡的伏筆<small>留在汐目久一點，才會遇到</small></h2></div>
+  <div class="folk year">
+    <article class="fade"><div class="month">八月</div><div><h3>逆著潮回來的燈</h3><p>盂蘭盆的晚上，鎮民到白濱放水燈，每盞寫一個名字。凪每年都放一盞沒寫名字的，今年他說不用了，因為那個人已經回來了。所有的燈都往外漂，只有一盞逆著潮，漂回你的腳邊。裡面有半句話，是寄神的字。</p></div></article>
+    <article class="fade"><div class="month">一月</div><div><h3>沙裡的水桶</h3><p>冬天的大潮夜，海水退得很遠。最遠的沙裡，露出一只很舊的提水桶，桶底刻著一道一道的痕跡，像有人在數日子。凪看見了，蹲下來，很久沒有說話。</p></div></article>
+    <article class="fade"><div class="month">三月</div><div><h3>兩位新郎</h3><p>雛祭那天，神社的倉庫裡也擺好了一組娃娃，一位新娘，兩位新郎，上面沒有一點灰塵。凪說，不是他擺的。</p></div></article>
+  </div>
+</section>
+
 <section id="c9">
   <div class="chap fade"><div class="tag"><span>結</span></div><h2>神嫁<small>被神看上的人</small></h2></div>
   <div class="story fade">
@@ -490,7 +527,7 @@ footer{text-align:center;padding:40px 20px 90px;color:var(--muted);font-size:12p
   <p>嫁過去的人，會分到一點他們的靈力。從那天起，你的時間就停在那裡，不會再老去。</p>
   <p>往後的日子還很長，長得像他們等你的那幾百年。</p>
   <p>最後，還有一件事。</p>
-  <p>當年把你引到海邊、讓風浪停下、讓凪愛上你，又在香火將盡的那一夜，站在石階頂端等黑霧上來，這一切全是寄神安排好的。祂借凪的身體撐了好幾百年，就為了等你轉世回來。祂跟你說這些的時候，臉上一直帶著溫和的笑，語氣輕得像在說天氣。說完了，還順手替你把茶倒滿。</p>
+  <p>當年把你引到海邊、讓風浪停下、讓凪愛上你，又在香火將盡的那一夜，站在石階頂端等黑霧上來，這一切全是寄神安排好的。祂借凪的身體撐了好幾百年，就為了等你轉世回來。名單上多出來的那一行、郵局裡那封濕掉的信，也都是祂寫的。連你會來汐目，都是祂安排的。祂跟你說這些的時候，臉上一直帶著溫和的笑，語氣輕得像在說天氣。說完了，還順手替你把茶倒滿。</p>
   </div>
 </section>
 
